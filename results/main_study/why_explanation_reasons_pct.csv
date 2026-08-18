@@ -1,0 +1,17 @@
+branch,reason_code,n_selected,n_respondents,reason_label,pct
+Did not see / unsure (MC1 = no/notsure),focused_reading,18,35,I was mainly focused on reading the articles themselves,51.4
+Did not see / unsure (MC1 = no/notsure),not_notice,17,35,I didn't notice this feature was available,48.6
+Did not see / unsure (MC1 = no/notsure),trusted_no_need,16,35,I trusted the recommendations and didn't feel I needed an explanation,45.7
+Did not see / unsure (MC1 = no/notsure),button_unclear,10,35,The button didn't seem clear or obvious to me,28.6
+Did not see / unsure (MC1 = no/notsure),forgot,4,35,I forgot the feature was there,11.4
+Did not see / unsure (MC1 = no/notsure),not_useful,4,35,I didn't think it would be useful to me,11.4
+Did not see / unsure (MC1 = no/notsure),assumed_uninformative,2,35,I assumed the explanation wouldn't be very informative,5.7
+Did not see / unsure (MC1 = no/notsure),no_particular_reason,2,35,No particular reason,5.7
+Did not see / unsure (MC1 = no/notsure),too_much_effort,2,35,It seemed like it would take too much time or effort,5.7
+Did not see / unsure (MC1 = no/notsure),other,1,35,Other,2.9
+Saw explanations (MC1 = yes),curious,71,96,I was curious about why articles were being recommended to me,74
+Saw explanations (MC1 = yes),check_sense,51,96,I wanted to check whether the recommendation made sense to me,53.1
+Saw explanations (MC1 = yes),influence_future,21,96,I wanted to see if I could influence my future recommendations,21.9
+Saw explanations (MC1 = yes),suspicious,12,96,I was suspicious about why a particular article was being shown to me,12.5
+Saw explanations (MC1 = yes),no_particular_reason,9,96,No particular reason,9.4
+Saw explanations (MC1 = yes),other,1,96,Other,1

@@ -1,0 +1,38 @@
+  TITLE:  EFA Newsflow
+  DATA:
+    FILE IS newsflow_data.txt;
+
+  VARIABLE:
+    names are id	has_explanation	has_control	age	education_eqf	
+    news_frequency	rs_familiarity	english_comfort	
+    nfc1	nfc2	aacr1	aacr2	aacr3	
+    personalization_importance	tr1	tr2	tr3	tr4	ss1	ss2	ss3	ss4	
+    t1	t2	t3	a1	a2	a3	a4	pp1	pp2	pp3	pp4	pp5	
+    attchk	manipchk	
+    view	remove	refresh	clicks	seen	
+    dwellsec	task_completion_seconds	mean_click_rank
+																						
+;
+    USEOBSERVATIONS are attchk EQ 1;
+
+    USEVARIABLES are  
+    tr1	tr2	tr3	tr4	ss1	ss2	ss3	ss4	
+    t1	t2	t3	a1	a3	a4	a2	
+    pp1	pp2	pp3	pp4	pp5
+    ;
+
+    MISSING ARE ALL (9999);
+    
+    CATEGORICAL = 	tr1	tr2	tr3	tr4	ss1	ss2	ss3	ss4	
+    t1	t2	t3	a1	a3	a4	 a2	
+    pp1	pp2	pp3	pp4	pp5
+    ;
+    
+    !CLUSTER = sess_id;
+
+  ANALYSIS: type = efa 3 5;
+    
+     
+  
+
+OUTPUT:      modindices(3.84)

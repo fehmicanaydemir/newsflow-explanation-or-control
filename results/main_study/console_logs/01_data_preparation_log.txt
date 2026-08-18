@@ -1,0 +1,541 @@
+── Attaching core tidyverse packages ──────────────────────── tidyverse 2.0.0 ──
+✔ dplyr     1.1.4     ✔ readr     2.1.5
+✔ forcats   1.0.0     ✔ stringr   1.5.2
+✔ ggplot2   3.5.2     ✔ tibble    3.3.0
+✔ lubridate 1.9.5     ✔ tidyr     1.3.1
+✔ purrr     1.1.0     
+── Conflicts ────────────────────────────────────────── tidyverse_conflicts() ──
+✖ dplyr::filter() masks stats::filter()
+✖ dplyr::lag()    masks stats::lag()
+ℹ Use the conflicted package (<http://conflicted.r-lib.org/>) to force all conflicts to become errors
+Warning message:
+package ‘lubridate’ was built under R version 4.5.2 
+
+Attaching package: ‘jsonlite’
+
+The following object is masked from ‘package:purrr’:
+
+    flatten
+
+Loading raw data...
+Total events post-launch: 12190
+Valid sessions (completed + consented): 258
+
+Event catalogue:
+# A tibble: 22 × 2
+   event                         n
+   <chr>                     <int>
+ 1 article_seen               5537
+ 2 article_click              1151
+ 3 article_read_time          1150
+ 4 category_filter             382
+ 5 completion_code_generated   259
+ 6 retro_consent               259
+ 7 demographics                258
+ 8 session_start               258
+ 9 survey_complete             258
+10 survey_order                258
+11 task_complete               258
+12 task_gate_modal_closed      258
+13 task_gate_reached           258
+14 topics_selected             258
+15 warmup_complete             257
+16 explanation_viewed          215
+17 feed_refreshed              111
+18 recommendations_fetched     111
+19 history_remove               69
+20 warmup_refresh               52
+21 explanation_closed           45
+22 cf_history_link_clicked       9
+
+Parsing survey responses...
+
+Item recovery check (n non-NA per item):
+# A tibble: 24 × 2
+   item  n_nonmissing
+   <chr>        <int>
+ 1 tr1            258
+ 2 tr2            258
+ 3 tr3            258
+ 4 tr4            258
+ 5 ss1            258
+ 6 ss2            258
+ 7 ss3            258
+ 8 ss4            258
+ 9 t1             258
+10 t2             258
+11 t3             258
+12 a1             258
+13 a2             258
+14 a3             258
+15 a4             258
+16 pp1            258
+17 pp2            258
+18 pp3            258
+19 pp4            258
+20 pp5            258
+21 nfc1           258
+22 nfc2           258
+23 att1           258
+24 att2           257
+
+Complete construct scores: 258 / 258
+
+Manipulation check pass rates by condition:
+# A tibble: 4 × 8
+  cond      n mc1_pass mc1_pct att_pass att_pct comp_e_pass comp_c_pass
+  <chr> <int>    <int> <chr>      <int> <chr>         <int>       <int>
+1 A        65       45 4500%         59 5900%             0           0
+2 B        67       52 5200%         64 6400%            53           0
+3 C        62       46 4600%         56 5600%             0          52
+4 D        64       44 4400%         63 6300%            47          57
+
+MC1 response distribution by condition:
+# A tibble: 4 × 4
+  cond     no notsure   yes
+  <chr> <int>   <int> <int>
+1 A        25      20    20
+2 B        11       4    52
+3 C        31      15    16
+4 D        11       9    44
+
+MC2 response distribution by condition:
+# A tibble: 4 × 3
+  cond     no   yes
+  <chr> <int> <int>
+1 A        64     1
+2 B        64     3
+3 C        49    13
+4 D        49    15
+
+Attention check pass rates:
+# A tibble: 3 × 4
+  att1_pass att2_pass att_pass     n
+  <lgl>     <lgl>     <lgl>    <int>
+1 FALSE     TRUE      FALSE        2
+2 TRUE      FALSE     FALSE       14
+3 TRUE      TRUE      TRUE       242
+
+Parsing demographics...
+
+aacr item recovery check (n non-NA per item, out of demographics events):
+# A tibble: 4 × 2
+  item  n_nonmissing
+  <chr>        <int>
+1 aacr1          258
+2 aacr2          258
+3 aacr3          258
+4 aacr           258
+
+Participants missing demographics entirely:
+# A tibble: 0 × 2
+# ℹ 2 variables: sid <chr>, cond <chr>
+
+Participants with partial demographics (missing news_freq):
+# A tibble: 0 × 3
+# ℹ 3 variables: sid <chr>, familiarity <dbl>, english_comfort <dbl>
+
+Raw news_freq values that did not match recode:
+# A tibble: 5 × 2
+  news_freq_str     n
+  <chr>         <int>
+1 daily           152
+2 several-week     78
+3 rarely           17
+4 weekly           10
+5 never             1
+
+Parsing behavioural events...
+
+Participants with article clicks but missing rank values:
+# A tibble: 0 × 2
+# ℹ 2 variables: sid <chr>, raw <chr>
+
+Explanation events: 260 total (viewed=215, closed=45)
+Note: viewed > closed is expected — participants may view without closing
+
+Removal events: 69 removes, 0 restores
+
+Warmup: 257 sessions with warmup_complete event
+Warmup selection summary:
+# A tibble: 1 × 4
+  M_selected SD_selected M_refreshes n_refreshed_at_all
+       <dbl>       <dbl>       <dbl>              <int>
+1       13.8         5.5         0.2                 30
+
+Joining all data...
+
+=== PARTICIPANT EXCLUSIONS ===
+Before exclusions: N = 258
+Excluded: 0 participant(s)
+After exclusions: N = 258
+
+Candidate exclusions (failed ATT + no demographics + zero engagement):
+# A tibble: 0 × 6
+# ℹ 6 variables: sid <chr>, condition <fct>, Trust <dbl>, Satisfaction <dbl>,
+#   Agency <dbl>, Personalisation <dbl>
+Condition breakdown after exclusions:
+# A tibble: 4 × 3
+  condition     n pct  
+  <fct>     <int> <chr>
+1 A            65 25%  
+2 B            67 26%  
+3 C            62 24%  
+4 D            64 25%  
+
+df_full: N = 258
+df_mc:   N = 187 (MC1 filtered)
+df_att:  N = 242 (attention filtered)
+
+By condition (full sample):
+
+ A  B  C  D 
+65 67 62 64 
+
+By condition (MC1 filtered):
+
+ A  B  C  D 
+45 52 46 44 
+
+By condition (attention filtered):
+
+ A  B  C  D 
+59 64 56 63 
+
+=== MISSING VALUE REPORT ===
+# A tibble: 9 × 2
+  variable           n_missing
+  <chr>                  <int>
+1 comp_c                   132
+2 why_control              132
+3 comp_c_pass              132
+4 comp_e                   129
+5 comp_e_pass              129
+6 why_explanation          127
+7 att2                       1
+8 warmup_article_ids         1
+9 warmup_total_shown         1
+
+Expected missing values (not data quality issues):
+  comp_e/comp_e_pass: NA for conditions A and C — not shown to these conditions
+  comp_c/comp_c_pass: NA for conditions A and B — not shown to these conditions
+  why_explanation:    NA for conditions A and C — explanation feature not shown
+  why_control:        NA for conditions A and B — removal feature not available
+  mean_rank etc:      NA for participants with zero article clicks
+  Demographic fields: NA for the one participant missing demographics event
+  aacr1/aacr2/aacr3/aacr: NA for anyone missing the demographics event
+
+=== DEMOGRAPHICS SUMMARY ===
+
+Full sample:
+  N = 258
+  Age: M=38.2, SD=11.9, range=18-80, n=258
+
+Gender distribution:
+# A tibble: 3 × 3
+  gender        n pct  
+  <chr>     <int> <chr>
+1 female      136 52.7%
+2 male        121 46.9%
+3 nonbinary     1 0.4% 
+
+Education distribution:
+# A tibble: 7 × 4
+  edu_num     n label                   pct  
+    <dbl> <int> <chr>                   <chr>
+1       2    15 EQF2 Lower secondary    5.8% 
+2       3    27 EQF3 Upper secondary    10.5%
+3       4    31 EQF4 Post-secondary     12.0%
+4       5    10 EQF5 Short-cycle higher 3.9% 
+5       6    92 EQF6 Bachelor           35.7%
+6       7    73 EQF7 Master             28.3%
+7       8    10 EQF8 PhD                3.9% 
+
+News frequency (1=never, 5=daily): M=4.41, SD=0.87, n=258
+RS familiarity (1-7): M=3.38, SD=1.69, n=258
+English comfort (1-7): M=6.85, SD=0.48, n=258
+NFC (1-7): M=4.58, SD=1.29, n=258
+Personalisation importance (1-7): M=5.18, SD=1.21, n=258
+Attitude Toward Personalization / aacr (rescaled 1-7): M=4.42, SD=1.61, n=258
+
+Reading style distribution:
+# A tibble: 4 × 3
+  reading_style     n pct  
+  <chr>         <int> <chr>
+1 mixed            76 29.5%
+2 deep             74 28.7%
+3 broad            65 25.2%
+4 quick            43 16.7%
+
+News type preference distribution:
+# A tibble: 4 × 3
+  news_type     n pct  
+  <chr>     <int> <chr>
+1 breaking    139 53.9%
+2 analysis     54 20.9%
+3 nopref       47 18.2%
+4 features     18 7.0% 
+
+Prior RS control experience:
+# A tibble: 4 × 3
+  prior_rs_control     n pct  
+  <chr>            <int> <chr>
+1 sometimes          126 48.8%
+2 never               65 25.2%
+3 regularly           61 23.6%
+4 unaware              6 2.3% 
+
+Why viewed/not viewed explanations (conditions B, D only):
+# A tibble: 53 × 3
+   condition why_explanation                                                   n
+   <fct>     <chr>                                                         <int>
+ 1 B         "yes; c(\"curious\", \"check_sense\"); c(\"I was curious abo…    18
+ 2 B         "yes; curious; I was curious about why articles were being r…    14
+ 3 B         "yes; no_particular_reason; No particular reason; NULL"           5
+ 4 B         "yes; c(\"curious\", \"check_sense\", \"suspicious\"); c(\"I…     3
+ 5 B         "yes; c(\"curious\", \"influence_future\", \"check_sense\");…     3
+ 6 B         "yes; influence_future; I wanted to see if I could influence…     3
+ 7 B         "no; c(\"trusted_no_need\", \"focused_reading\"); c(\"I trus…     2
+ 8 B         "no; not_notice; I didn't notice this feature was available;…     2
+ 9 B         "no; trusted_no_need; I trusted the recommendations and didn…     2
+10 B         "yes; check_sense; I wanted to check whether the recommendat…     2
+11 B         "no; c(\"button_unclear\", \"focused_reading\"); c(\"The but…     1
+12 B         "no; c(\"not_notice\", \"button_unclear\", \"forgot\"); c(\"…     1
+13 B         "no; c(\"trusted_no_need\", \"not_notice\", \"button_unclear…     1
+14 B         "no; c(\"trusted_no_need\", \"not_notice\", \"focused_readin…     1
+15 B         "no; c(\"trusted_no_need\", \"not_notice\", \"not_useful\", …     1
+16 B         "notsure; c(\"not_notice\", \"focused_reading\"); c(\"この機能があ…     1
+17 B         "notsure; c(\"trusted_no_need\", \"not_useful\", \"too_much_…     1
+18 B         "notsure; no_particular_reason; No particular reason; NULL"       1
+19 B         "notsure; not_notice; I didn't notice this feature was avail…     1
+20 B         "yes; c(\"curious\", \"influence_future\"); c(\"I was curiou…     1
+21 B         "yes; c(\"curious\", \"influence_future\", \"suspicious\"); …     1
+22 B         "yes; c(\"curious\", \"suspicious\", \"no_particular_reason\…     1
+23 B         "yes; c(\"influence_future\", \"check_sense\", \"suspicious\…     1
+24 D         "yes; curious; I was curious about why articles were being r…    11
+25 D         "yes; c(\"curious\", \"check_sense\"); c(\"I was curious abo…     8
+26 D         "yes; check_sense; I wanted to check whether the recommendat…     6
+27 D         "yes; c(\"curious\", \"influence_future\", \"check_sense\");…     5
+28 D         "yes; c(\"curious\", \"check_sense\", \"suspicious\"); c(\"I…     3
+29 D         "yes; no_particular_reason; No particular reason; NULL"           3
+30 D         "no; not_notice; I didn't notice this feature was available;…     2
+31 D         "yes; c(\"curious\", \"influence_future\"); c(\"I was curiou…     2
+32 D         "yes; c(\"influence_future\", \"check_sense\", \"suspicious\…     2
+33 D         "yes; influence_future; I wanted to see if I could influence…     2
+34 D         "no; c(\"assumed_uninformative\", \"focused_reading\"); c(\"…     1
+35 D         "no; c(\"not_notice\", \"button_unclear\", \"focused_reading…     1
+36 D         "no; c(\"not_notice\", \"focused_reading\"); c(\"I didn't no…     1
+37 D         "no; c(\"not_notice\", \"focused_reading\", \"forgot\"); c(\…     1
+38 D         "no; c(\"trusted_no_need\", \"button_unclear\", \"focused_re…     1
+39 D         "no; c(\"trusted_no_need\", \"not_notice\", \"button_unclear…     1
+40 D         "no; c(\"trusted_no_need\", \"not_notice\", \"button_unclear…     1
+41 D         "no; other; Other; when i clicked, nothing came up"               1
+42 D         "no; trusted_no_need; I trusted the recommendations and didn…     1
+43 D         "notsure; c(\"button_unclear\", \"focused_reading\"); c(\"Th…     1
+44 D         "notsure; c(\"focused_reading\", \"forgot\"); c(\"I was main…     1
+45 D         "notsure; c(\"not_useful\", \"assumed_uninformative\"); c(\"…     1
+46 D         "notsure; c(\"trusted_no_need\", \"button_unclear\"); c(\"I …     1
+47 D         "notsure; c(\"trusted_no_need\", \"not_notice\", \"focused_r…     1
+48 D         "notsure; c(\"trusted_no_need\", \"too_much_effort\", \"focu…     1
+49 D         "notsure; not_notice; I didn't notice this feature was avail…     1
+50 D         "notsure; not_useful; I didn't think it would be useful to m…     1
+51 D         "notsure; trusted_no_need; I trusted the recommendations and…     1
+52 D         "yes; c(\"curious\", \"influence_future\", \"suspicious\"); …     1
+53 D         "yes; other; Other; Interested in topic. However, the articl…     1
+
+Why removed/not removed articles (conditions C, D only):
+# A tibble: 78 × 3
+   condition why_control                                                       n
+   <fct>     <chr>                                                         <int>
+ 1 C         "no; satisfied_as_is; I was satisfied with my recommendation…    10
+ 2 C         "no; unsure_why_remove; I wasn't sure why I would want to re…     5
+ 3 C         "no; not_notice; I didn't notice this feature was available;…     4
+ 4 C         "yes; curiosity; I clicked it out of curiosity, to see what …     4
+ 5 C         "no; c(\"satisfied_as_is\", \"not_useful\", \"focused_readin…     3
+ 6 C         "yes; test_change; I wanted to see if it would change my rec…     3
+ 7 C         "no; c(\"satisfied_as_is\", \"didnt_want_undo\"); c(\"I was …     2
+ 8 C         "no; didnt_want_undo; I didn't want to undo a choice I'd alr…     2
+ 9 C         "no; forgot; I forgot the feature was there; NULL"                2
+10 C         "no; no_particular_reason; No particular reason; NULL"            2
+11 C         "yes; more_control; I wanted more control over what I was be…     2
+12 C         "no; button_unclear; The button didn't seem clear or obvious…     1
+13 C         "no; c(\"didnt_want_undo\", \"not_useful\"); c(\"I didn't wa…     1
+14 C         "no; c(\"not_notice\", \"button_unclear\"); c(\"I didn't not…     1
+15 C         "no; c(\"not_notice\", \"not_useful\", \"button_unclear\", \…     1
+16 C         "no; c(\"not_useful\", \"button_unclear\", \"focused_reading…     1
+17 C         "no; c(\"not_useful\", \"no_particular_reason\"); c(\"I didn…     1
+18 C         "no; c(\"not_useful\", \"too_much_effort\"); c(\"I didn't th…     1
+19 C         "no; c(\"satisfied_as_is\", \"button_unclear\", \"too_much_e…     1
+20 C         "no; c(\"satisfied_as_is\", \"focused_reading\"); c(\"I was …     1
+21 C         "no; c(\"satisfied_as_is\", \"focused_reading\", \"forgot\")…     1
+22 C         "no; c(\"satisfied_as_is\", \"worried_worse\", \"focused_rea…     1
+23 C         "no; c(\"satisfied_as_is\", \"worried_worse\", \"not_useful\…     1
+24 C         "no; c(\"unsure_why_remove\", \"satisfied_as_is\"); c(\"I wa…     1
+25 C         "no; c(\"unsure_why_remove\", \"satisfied_as_is\", \"button_…     1
+26 C         "no; c(\"unsure_why_remove\", \"satisfied_as_is\", \"button_…     1
+27 C         "no; c(\"unsure_why_remove\", \"satisfied_as_is\", \"not_not…     1
+28 C         "no; c(\"unsure_why_remove\", \"satisfied_as_is\", \"not_use…     1
+29 C         "no; c(\"unsure_why_remove\", \"satisfied_as_is\", \"worried…     1
+30 C         "no; c(\"worried_worse\", \"focused_reading\"); c(\"I was wo…     1
+31 C         "yes; c(\"no_longer_relevant\", \"curiosity\", \"no_longer_w…     1
+32 C         "yes; c(\"test_change\", \"curiosity\"); c(\"I wanted to see…     1
+33 C         "yes; c(\"test_change\", \"more_control\"); c(\"I wanted to …     1
+34 C         "yes; c(\"test_change\", \"no_longer_relevant\", \"no_longer…     1
+35 D         "no; satisfied_as_is; I was satisfied with my recommendation…     9
+36 D         "no; unsure_why_remove; I wasn't sure why I would want to re…     4
+37 D         "no; no_particular_reason; No particular reason; NULL"            3
+38 D         "no; button_unclear; The button didn't seem clear or obvious…     2
+39 D         "no; c(\"satisfied_as_is\", \"didnt_want_undo\"); c(\"I was …     2
+40 D         "no; c(\"satisfied_as_is\", \"focused_reading\"); c(\"I was …     2
+41 D         "no; list(); list(); NULL"                                        2
+42 D         "no; not_notice; I didn't notice this feature was available;…     2
+43 D         "yes; c(\"test_change\", \"no_longer_wanted_topic\"); c(\"I …     2
+44 D         "yes; more_control; I wanted more control over what I was be…     2
+45 D         "no; c(\"button_unclear\", \"focused_reading\", \"forgot\");…     1
+46 D         "no; c(\"didnt_want_undo\", \"not_useful\", \"focused_readin…     1
+47 D         "no; c(\"didnt_want_undo\", \"worried_worse\"); c(\"I didn't…     1
+48 D         "no; c(\"didnt_want_undo\", \"worried_worse\", \"not_useful\…     1
+49 D         "no; c(\"didnt_want_undo\", \"worried_worse\", \"not_useful\…     1
+50 D         "no; c(\"not_notice\", \"button_unclear\"); c(\"I didn't not…     1
+51 D         "no; c(\"not_notice\", \"focused_reading\"); c(\"I didn't no…     1
+52 D         "no; c(\"not_notice\", \"focused_reading\", \"other\"); c(\"…     1
+53 D         "no; c(\"satisfied_as_is\", \"button_unclear\", \"focused_re…     1
+54 D         "no; c(\"satisfied_as_is\", \"didnt_want_undo\", \"worried_w…     1
+55 D         "no; c(\"satisfied_as_is\", \"focused_reading\", \"forgot\")…     1
+56 D         "no; c(\"satisfied_as_is\", \"not_notice\"); c(\"I was satis…     1
+57 D         "no; c(\"satisfied_as_is\", \"not_notice\", \"button_unclear…     1
+58 D         "no; c(\"satisfied_as_is\", \"not_notice\", \"focused_readin…     1
+59 D         "no; c(\"satisfied_as_is\", \"too_much_effort\", \"focused_r…     1
+60 D         "no; c(\"satisfied_as_is\", \"worried_worse\"); c(\"I was sa…     1
+61 D         "no; c(\"too_much_effort\", \"focused_reading\"); c(\"It see…     1
+62 D         "no; c(\"unsure_why_remove\", \"didnt_want_undo\", \"worried…     1
+63 D         "no; c(\"unsure_why_remove\", \"not_useful\", \"too_much_eff…     1
+64 D         "no; c(\"unsure_why_remove\", \"satisfied_as_is\", \"didnt_w…     1
+65 D         "no; c(\"unsure_why_remove\", \"worried_worse\"); c(\"I wasn…     1
+66 D         "no; focused_reading; I was mainly focused on reading the ar…     1
+67 D         "no; other; Other; in case wanted to read article again"          1
+68 D         "yes; c(\"more_control\", \"no_longer_relevant\"); c(\"I wan…     1
+69 D         "yes; c(\"more_control\", \"no_longer_relevant\", \"no_longe…     1
+70 D         "yes; c(\"no_longer_relevant\", \"no_longer_wanted_topic\");…     1
+71 D         "yes; c(\"test_change\", \"more_control\", \"curiosity\", \"…     1
+72 D         "yes; c(\"test_change\", \"more_control\", \"no_longer_relev…     1
+73 D         "yes; c(\"test_change\", \"more_control\", \"no_longer_relev…     1
+74 D         "yes; c(\"test_change\", \"more_control\", \"no_longer_wante…     1
+75 D         "yes; c(\"test_change\", \"no_longer_relevant\"); c(\"I want…     1
+76 D         "yes; curiosity; I clicked it out of curiosity, to see what …     1
+77 D         "yes; no_longer_relevant; An article I had picked earlier no…     1
+78 D         "yes; test_change; I wanted to see if it would change my rec…     1
+
+=== RANDOMISATION BALANCE CHECKS ===
+
+Construct means by condition:
+# A tibble: 4 × 14
+  condition     n Trust_M Trust_SD Satisfaction_M Satisfaction_SD Transparency_M
+  <fct>     <int>   <dbl>    <dbl>          <dbl>           <dbl>          <dbl>
+1 A            65    4.79     1.28           5.23            1.31           5.28
+2 B            67    4.71     1.24           5.14            1.22           5.46
+3 C            62    4.55     1.32           5.18            1.25           4.98
+4 D            64    4.5      1.31           4.84            1.36           5.36
+  Transparency_SD Agency_M Agency_SD Person_M Person_SD aacr_M aacr_SD
+            <dbl>    <dbl>     <dbl>    <dbl>     <dbl>  <dbl>   <dbl>
+1            1.14     4.61      1.17     5.27      1.04   4.52    1.6 
+2            1.09     4.5       1.14     4.95      1.3    4.49    1.47
+3            1.61     4.71      1.38     4.96      1.33   4.33    1.67
+4            1.03     4.77      1.09     4.8       1.27   4.34    1.7 
+
+Demographics by condition:
+# A tibble: 4 × 11
+  condition     n age_M age_SD pct_female edu_M news_freq_M familiarity_M
+  <fct>     <int> <dbl>  <dbl> <chr>      <dbl>       <dbl>         <dbl>
+1 A            65  39.6   12   55%          5.8        4.45          3.32
+2 B            67  36.6   13.1 55%          5.2        4.36          3.25
+3 C            62  37.7   11.4 55%          5.5        4.32          3.56
+4 D            64  38.7   11.3 45%          5.7        4.5           3.41
+  eng_comfort_M nfc_M pers_imp_M
+          <dbl> <dbl>      <dbl>
+1          6.86  4.73       5.2 
+2          6.81  4.54       5.28
+3          6.87  4.44       5.1 
+4          6.86  4.59       5.12
+
+ANOVA balance checks (p > .05 = balanced):
+# A tibble: 8 × 4
+  variable            F     p balanced
+  <chr>           <dbl> <dbl> <chr>   
+1 age             0.734 0.532 OK      
+2 edu_num         1.57  0.196 OK      
+3 news_freq       0.545 0.652 OK      
+4 familiarity     0.399 0.754 OK      
+5 english_comfort 0.246 0.864 OK      
+6 NFC             0.545 0.652 OK      
+7 pers_importance 0.309 0.819 OK      
+8 aacr            0.244 0.865 OK      
+
+Chi-square balance checks for categorical variables:
+Gender:
+  chi2=4.990, df=6, p=0.545
+Warning message:
+In chisq.test(table(df_full$condition, df_full$gender)) :
+  Chi-squared approximation may be incorrect
+Reading style:
+  chi2=6.403, df=9, p=0.699
+News type:
+  chi2=12.613, df=9, p=0.181
+Warning message:
+In chisq.test(table(df_full$condition, df_full$news_type)) :
+  Chi-squared approximation may be incorrect
+
+=== DATA VALIDATION SUMMARY ===
+N total:            258
+By condition: A=65, B=67, C=62, D=64
+MC1 pass:           187/258 (72.5%)
+ATT pass:           242/258 (93.8%)
+COMP-E pass (B+D):  100/129
+COMP-C pass (C+D):  109/126
+
+Construct score descriptives (full sample):
+# A tibble: 6 × 6
+  construct           M    SD   Min   Max  Miss
+  <chr>           <dbl> <dbl> <dbl> <dbl> <int>
+1 Trust            4.64  1.28     1     7     0
+2 Satisfaction     5.1   1.29     1     7     0
+3 Transparency     5.28  1.24     1     7     0
+4 Agency           4.64  1.19     1     7     0
+5 Personalisation  4.99  1.25     1     7     0
+6 aacr             4.42  1.61     1     7     0
+
+Behavioural descriptives by condition:
+# A tibble: 4 × 8
+  condition     n exp_views removals refreshes clicks dwell_s task_s
+  <fct>     <int>     <dbl>    <dbl>     <dbl>  <dbl>   <dbl>  <dbl>
+1 A            65      0        0         0.4    4.58    0      295.
+2 B            67      1.61     0         0.37   4.66    1.76   267 
+3 C            62      0        0.37      0.47   4.24    0      343.
+4 D            64      1.67     0.72      0.48   4.34    3.15   296.
+
+All construct scores within valid 1-7 range. OK.
+
+Saving outputs...
+
+=== Script 01 complete ===
+Output directory:     output/
+Primary sample:       N = 258
+MC1 filtered:         N = 187
+Attention filtered:   N = 242
+
+Key objects saved:
+  df_full            — primary analysis dataframe (N=258)
+  df_mc              — MC1 filtered dataframe
+  df_att             — attention filtered dataframe
+  df_items           — item-level scores
+  events             — all parsed events
+  explanation_events — article-level explanation data
+  removal_events     — article-level removal/restore data
+  clicked_articles   — click sequences with ranks
+  seen_articles      — exposure sequences
+  warmup_summary     — warmup article selections
+  session_starts     — first event timestamps
+  dwell_data         — explanation dwell times
+  balance_results    — randomisation balance checks
+
+Next: run Script 02 — Descriptives and Reliability

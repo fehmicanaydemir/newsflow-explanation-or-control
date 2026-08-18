@@ -1,0 +1,1157 @@
+── Attaching core tidyverse packages ──────────────────────── tidyverse 2.0.0 ──
+✔ dplyr     1.1.4     ✔ readr     2.1.5
+✔ forcats   1.0.0     ✔ stringr   1.5.2
+✔ ggplot2   3.5.2     ✔ tibble    3.3.0
+✔ lubridate 1.9.5     ✔ tidyr     1.3.1
+✔ purrr     1.1.0     
+── Conflicts ────────────────────────────────────────── tidyverse_conflicts() ──
+✖ dplyr::filter() masks stats::filter()
+✖ dplyr::lag()    masks stats::lag()
+ℹ Use the conflicted package (<http://conflicted.r-lib.org/>) to force all conflicts to become errors
+Warning message:
+package ‘lubridate’ was built under R version 4.5.2 
+
+Attaching package: ‘psych’
+
+The following objects are masked from ‘package:ggplot2’:
+
+    %+%, alpha
+
+Warning message:
+package ‘psych’ was built under R version 4.5.2 
+
+Attaching package: ‘effectsize’
+
+The following object is masked from ‘package:psych’:
+
+    phi
+
+Warning message:
+package ‘ggpubr’ was built under R version 4.5.2 
+Script 02 — Descriptives, Reliability, and Factor Structure
+============================================================
+Full sample: N = 258
+MC1 filtered: N = 187
+
+=== 1b. DEMOGRAPHICS SUMMARY ===
+
+Full sample demographics:
+  N = 258
+  Age: M=38.2, SD=11.9, range=18-80
+
+Gender:
+# A tibble: 3 × 3
+  gender        n pct  
+  <chr>     <int> <chr>
+1 female      136 52.7%
+2 male        121 46.9%
+3 nonbinary     1 0.4% 
+
+Education:
+# A tibble: 7 × 4
+  edu_num     n label                   pct  
+    <dbl> <int> <chr>                   <chr>
+1       2    15 EQF2 Lower secondary    5.8% 
+2       3    27 EQF3 Upper secondary    10.5%
+3       4    31 EQF4 Post-secondary     12.0%
+4       5    10 EQF5 Short-cycle higher 3.9% 
+5       6    92 EQF6 Bachelor           35.7%
+6       7    73 EQF7 Master             28.3%
+7       8    10 EQF8 PhD                3.9% 
+
+News frequency (1-5): M=4.41, SD=0.87
+RS familiarity (1-7): M=3.38, SD=1.69
+English comfort (1-7): M=6.85, SD=0.48
+NFC (1-7): M=4.58, SD=1.29
+Personalisation importance (1-7): M=5.18, SD=1.21
+
+Reading style:
+# A tibble: 4 × 3
+  reading_style     n pct  
+  <chr>         <int> <chr>
+1 mixed            76 29.5%
+2 deep             74 28.7%
+3 broad            65 25.2%
+4 quick            43 16.7%
+
+News type preference:
+# A tibble: 4 × 3
+  news_type     n pct  
+  <chr>     <int> <chr>
+1 breaking    139 53.9%
+2 analysis     54 20.9%
+3 nopref       47 18.2%
+4 features     18 7.0% 
+
+Prior RS control experience:
+# A tibble: 4 × 3
+  prior_rs_control     n pct  
+  <chr>            <int> <chr>
+1 sometimes          126 48.8%
+2 never               65 25.2%
+3 regularly           61 23.6%
+4 unaware              6 2.3% 
+
+Demographics by condition:
+# A tibble: 4 × 11
+  condition     n age_M age_SD pct_female edu_M news_freq_M familiarity_M
+  <fct>     <int> <dbl>  <dbl> <chr>      <dbl>       <dbl>         <dbl>
+1 A            65  39.6   12   55%          5.8        4.45          3.32
+2 B            67  36.6   13.1 55%          5.2        4.36          3.25
+3 C            62  37.7   11.4 55%          5.5        4.32          3.56
+4 D            64  38.7   11.3 45%          5.7        4.5           3.41
+  eng_comfort_M nfc_M aacr_M
+          <dbl> <dbl>  <dbl>
+1          6.86  4.73   4.52
+2          6.81  4.54   4.49
+3          6.87  4.44   4.33
+4          6.86  4.59   4.34
+
+ANOVA balance checks (p > .05 = balanced):
+# A tibble: 9 × 4
+  variable            F     p balanced
+  <chr>           <dbl> <dbl> <chr>   
+1 age             0.734 0.532 OK      
+2 edu_num         1.57  0.196 OK      
+3 news_freq       0.545 0.652 OK      
+4 familiarity     0.399 0.754 OK      
+5 english_comfort 0.246 0.864 OK      
+6 NFC             0.545 0.652 OK      
+7 pers_importance 0.309 0.819 OK      
+8 aacr            0.244 0.865 OK      
+9 mc3             0.95  0.417 OK      
+
+Chi-square balance checks:
+  gender: chi2=4.990, df=6, p=0.545 OK
+  reading_style: chi2=6.403, df=9, p=0.699 OK
+  news_type: chi2=12.613, df=9, p=0.181 OK
+
+=== 2b. DEMOGRAPHICS AND DESCRIPTIVES ===
+
+--- OVERALL SAMPLE (N=258) ---
+
+Age:
+  M=38.16, SD=11.95, Mdn=36, range=18-80
+
+Gender:
+  female               n=136 (52.7%)
+  male                 n=121 (46.9%)
+  nonbinary            n=1 (0.4%)
+
+Education (numeric scale):
+  M=5.53, SD=1.62, Mdn=6
+
+AI/News familiarity:
+  4                                        n=47 (18.2%)
+  5                                        n=47 (18.2%)
+  1                                        n=46 (17.8%)
+  2                                        n=45 (17.4%)
+  3                                        n=43 (16.7%)
+  6                                        n=25 (9.7%)
+  7                                        n=5 (1.9%)
+
+News frequency (1-7):
+  M=4.41, SD=0.87, Mdn=5
+
+English comfort (1-7):
+  M=6.85, SD=0.48, Mdn=7
+
+Need for Cognition (1-7):
+  M=4.58, SD=1.29, Mdn=4
+
+Personalisation importance (1-7):
+  M=5.18, SD=1.21, Mdn=5
+
+Prior RS control experience (numeric):
+  M=2.06, SD=0.76, Mdn=2
+
+Topics selected:
+  M=6.95, SD=4.03, Mdn=6, range=3-20
+
+--- QUALITY FLAGS ---
+
+  Attention checks passed (att_pass):  242 / 258 (93.8%)
+  MC1 passed (mc1_pass):               187 / 258 (72.5%)
+  MC2 correct (mc2_correct):           156 / 258 (60.5%)
+  Comp_E passed (comp_e_pass):         100 / 258 (77.5%)
+  Comp_C passed (comp_c_pass):         109 / 258 (86.5%)
+
+--- OVERALL BEHAVIOURAL DESCRIPTIVES ---
+
+Variable                           M      SD     Mdn     Min     Max
+----------------------------------------------------------------- 
+Task time (s)                 299.46  157.14  241.00  182.00 1260.00
+Total dwell time (s)            1.54    8.02    0.00    0.00  101.00
+Mean dwell per exp (s)          1.24    7.48    0.00    0.00  101.00
+Articles seen (feed)           21.46   15.02   16.00    4.00  126.00
+Unique articles seen           21.46   15.02   16.00    4.00  126.00
+Article clicks                  4.46    2.50    3.00    3.00   18.00
+Unique articles clicked         4.31    2.41    3.00    3.00   18.00
+Explanation views               0.83    1.72    0.00    0.00   12.00
+Explanations closed             0.17    0.63    0.00    0.00    6.00
+History removals                0.27    1.00    0.00    0.00    7.00
+History restores                0.00    0.00    0.00    0.00    0.00
+Feed refreshes                  0.43    1.06    0.00    0.00    9.00
+CF link clicks                  0.03    0.20    0.00    0.00    2.00
+Mean click rank                 7.60    7.12    5.33    1.80   56.00
+First click rank                3.75    4.44    2.00    1.00   38.00
+Max click rank                 13.08   12.02    8.00    2.00  100.00
+% clicks in top 3               0.36    0.27    0.33    0.00    1.00
+% clicks in top 5               0.52    0.31    0.56    0.00    1.00
+Warmup articles selected       13.78    5.59   11.00    0.00   45.00
+Warmup refreshes                0.20    0.63    0.00    0.00    3.00
+Warmup articles shown          60.12   31.48   50.00   50.00  200.00
+
+--- BEHAVIOURAL DESCRIPTIVES BY CONDITION ---
+
+Task time (s):
+  Cond             M      SD     Mdn       n
+  ----------------------------------------
+  A           295.31  153.33  236.00      65
+  B           267.03  111.98  223.00      67
+  C           342.81  208.47  269.00      62
+  D           295.64  136.50  255.00      64
+
+Total dwell time (s):
+  Cond             M      SD     Mdn       n
+  ----------------------------------------
+  A             0.00    0.00    0.00      65
+  B             2.45    7.74    0.00      67
+  C             0.00    0.00    0.00      62
+  D             3.66   13.76    0.00      64
+
+Mean dwell per exp (s):
+  Cond             M      SD     Mdn       n
+  ----------------------------------------
+  A             0.00    0.00    0.00      65
+  B             1.76    6.12    0.00      67
+  C             0.00    0.00    0.00      62
+  D             3.15   13.48    0.00      64
+
+Articles seen (feed):
+  Cond             M      SD     Mdn       n
+  ----------------------------------------
+  A            21.15   13.80   18.00      65
+  B            20.88   12.88   16.00      67
+  C            23.16   14.97   20.00      62
+  D            20.73   18.22   16.00      64
+
+Unique articles seen:
+  Cond             M      SD     Mdn       n
+  ----------------------------------------
+  A            21.15   13.80   18.00      65
+  B            20.88   12.88   16.00      67
+  C            23.16   14.97   20.00      62
+  D            20.73   18.22   16.00      64
+
+Article clicks:
+  Cond             M      SD     Mdn       n
+  ----------------------------------------
+  A             4.58    2.63    4.00      65
+  B             4.66    2.86    4.00      67
+  C             4.24    2.04    3.00      62
+  D             4.34    2.42    3.00      64
+
+Unique articles clicked:
+  Cond             M      SD     Mdn       n
+  ----------------------------------------
+  A             4.43    2.60    3.00      65
+  B             4.45    2.67    3.00      67
+  C             4.11    1.93    3.00      62
+  D             4.22    2.39    3.00      64
+
+Explanation views:
+  Cond             M      SD     Mdn       n
+  ----------------------------------------
+  A             0.00    0.00    0.00      65
+  B             1.61    1.65    1.00      67
+  C             0.00    0.00    0.00      62
+  D             1.67    2.54    0.50      64
+
+Explanations closed:
+  Cond             M      SD     Mdn       n
+  ----------------------------------------
+  A             0.00    0.00    0.00      65
+  B             0.39    0.97    0.00      67
+  C             0.00    0.00    0.00      62
+  D             0.30    0.73    0.00      64
+
+History removals:
+  Cond             M      SD     Mdn       n
+  ----------------------------------------
+  A             0.00    0.00    0.00      65
+  B             0.00    0.00    0.00      67
+  C             0.37    0.89    0.00      62
+  D             0.72    1.71    0.00      64
+
+History restores:
+  Cond             M      SD     Mdn       n
+  ----------------------------------------
+  A             0.00    0.00    0.00      65
+  B             0.00    0.00    0.00      67
+  C             0.00    0.00    0.00      62
+  D             0.00    0.00    0.00      64
+
+Feed refreshes:
+  Cond             M      SD     Mdn       n
+  ----------------------------------------
+  A             0.40    1.10    0.00      65
+  B             0.37    1.03    0.00      67
+  C             0.47    0.84    0.00      62
+  D             0.48    1.25    0.00      64
+
+CF link clicks:
+  Cond             M      SD     Mdn       n
+  ----------------------------------------
+  A             0.00    0.00    0.00      65
+  B             0.10    0.35    0.00      67
+  C             0.00    0.00    0.00      62
+  D             0.03    0.18    0.00      64
+
+Mean click rank:
+  Cond             M      SD     Mdn       n
+  ----------------------------------------
+  A             6.44    4.33    5.33      65
+  B             7.49    6.06    5.33      67
+  C             9.05    9.22    5.67      62
+  D             7.51    7.98    4.90      64
+
+First click rank:
+  Cond             M      SD     Mdn       n
+  ----------------------------------------
+  A             3.51    3.04    2.00      65
+  B             3.94    5.05    2.00      67
+  C             4.15    5.55    2.50      62
+  D             3.42    3.78    2.00      64
+
+Max click rank:
+  Cond             M      SD     Mdn       n
+  ----------------------------------------
+  A            10.82    7.71    8.00      65
+  B            12.75    9.06    8.00      67
+  C            15.13   13.98   10.00      62
+  D            13.75   15.62    8.00      64
+
+% clicks in top 3:
+  Cond             M      SD     Mdn       n
+  ----------------------------------------
+  A             0.38    0.29    0.33      65
+  B             0.33    0.24    0.33      67
+  C             0.36    0.28    0.33      62
+  D             0.38    0.28    0.40      64
+
+% clicks in top 5:
+  Cond             M      SD     Mdn       n
+  ----------------------------------------
+  A             0.55    0.34    0.50      65
+  B             0.51    0.29    0.56      67
+  C             0.46    0.31    0.50      62
+  D             0.58    0.28    0.67      64
+
+Warmup articles selected:
+  Cond             M      SD     Mdn       n
+  ----------------------------------------
+  A            14.46    5.91   11.00      65
+  B            12.90    3.47   11.00      67
+  C            14.40    5.72   12.00      62
+  D            13.39    6.78   10.00      64
+
+Warmup refreshes:
+  Cond             M      SD     Mdn       n
+  ----------------------------------------
+  A             0.14    0.46    0.00      65
+  B             0.24    0.76    0.00      67
+  C             0.29    0.71    0.00      62
+  D             0.14    0.53    0.00      64
+
+Warmup articles shown:
+  Cond             M      SD     Mdn       n
+  ----------------------------------------
+  A            56.92   23.18   50.00      65
+  B            61.94   38.03   50.00      67
+  C            64.52   35.51   50.00      62
+  D            57.14   26.73   50.00      63
+
+--- SURVEY CONSTRUCT DESCRIPTIVES ---
+
+Construct                M      SD     Mdn     Min     Max
+------------------------------------------------------- 
+Trust                 4.64    1.28    4.75    1.00    7.00
+Satisfaction          5.10    1.29    5.25    1.00    7.00
+Transparency          5.28    1.24    5.67    1.00    7.00
+Agency                4.64    1.19    4.67    1.00    7.00
+Personalisation       4.99    1.25    5.20    1.00    7.00
+
+Survey constructs by condition:
+
+Construct               M_A      M_B      M_C      M_D
+-------------------------------------------------- 
+Trust                  4.79     4.71     4.55     4.50
+Satisfaction           5.23     5.14     5.18     4.84
+Transparency           5.28     5.46     4.98     5.36
+Agency                 4.61     4.50     4.71     4.77
+Personalisation        5.27     4.95     4.96     4.80
+
+--- DEMOGRAPHICS BY CONDITION ---
+
+Cond           n   M_age SD_age   M_edu    M_EC   M_NFC  M_news  M_pers
+------------------------------------------------------------------------ 
+A             65   39.57  11.96    5.77    6.86    4.73    4.45    5.20
+B             67   36.64  13.05    5.19    6.81    4.54    4.36    5.28
+C             62   37.74  11.36    5.53    6.87    4.44    4.32    5.10
+D             64   38.73  11.34    5.66    6.86    4.59    4.50    5.12
+
+Gender by condition:
+# A tibble: 4 × 4
+  condition female   male     nonbinary
+  <fct>     <chr>    <chr>    <chr>    
+1 A         36 (55%) 28 (43%) 1 (2%)   
+2 B         37 (55%) 30 (45%) 0 (0%)   
+3 C         34 (55%) 28 (45%) 0 (0%)   
+4 D         29 (45%) 35 (55%) 0 (0%)   
+
+--- BALANCE CHECKS (one-way ANOVA across conditions) ---
+
+Variable                             F       p   sig
+---------------------------------------------------- 
+Age                              0.734   0.532      
+Education (numeric)              1.573   0.196      
+English comfort                  0.246   0.864      
+Need for Cognition               0.545   0.652      
+News frequency                   0.545   0.652      
+Personalisation importance       0.309   0.819      
+Prior RS control exp.            1.535   0.206      
+Topics selected                  0.040   0.989      
+Warmup articles selected         1.244   0.294      
+Warmup articles shown            0.888   0.448      
+
+Note: non-significant balance checks confirm successful randomisation.
+
+--- QUALITY FLAGS BY CONDITION ---
+
+Cond           n   att_pass   mc1_pass   mc2_corr     comp_e     comp_c
+----------------------------------------------------------------- 
+A             65   59 (91%)   45 (69%)   64 (98%)   0 (NaN%)   0 (NaN%)
+B             67   64 (96%)   52 (78%)   64 (96%)   53 (80%)   0 (NaN%)
+C             62   56 (90%)   46 (74%)   13 (21%)   0 (NaN%)   52 (84%)
+D             64   63 (98%)   44 (69%)   15 (23%)   47 (75%)   57 (89%)
+
+Saved: tables/22_descriptives_by_condition.csv
+
+=== 2. ITEM-LEVEL DESCRIPTIVES ===
+
+Item-level descriptive statistics:
+# A tibble: 19 × 9
+   Construct       Item      M    SD   Min   Max  Skew  Kurt  Miss
+   <chr>           <chr> <dbl> <dbl> <dbl> <dbl> <dbl> <dbl> <int>
+ 1 Trust           tr1    4.67  1.42     1     7 -0.44 -0.47     0
+ 2 Trust           tr2    4.67  1.37     1     7 -0.57 -0.23     0
+ 3 Trust           tr3    4.75  1.34     1     7 -0.54 -0.15     0
+ 4 Trust           tr4    4.47  1.47     1     7 -0.57 -0.17     0
+ 5 Satisfaction    ss1    5.02  1.42     1     7 -0.81  0.19     0
+ 6 Satisfaction    ss2    5.14  1.34     1     7 -0.75  0.13     0
+ 7 Satisfaction    ss3    4.96  1.51     1     7 -0.77 -0.06     0
+ 8 Satisfaction    ss4    5.27  1.26     1     7 -0.83  0.86     0
+ 9 Transparency    t1     5.47  1.27     1     7 -1.22  1.75     0
+10 Transparency    t2     5.26  1.34     1     7 -0.95  0.6      0
+11 Transparency    t3     5.09  1.46     1     7 -0.92  0.52     0
+12 Agency          a1     4.66  1.46     1     7 -0.6  -0.43     0
+13 Agency          a3     4.89  1.29     1     7 -0.55  0.15     0
+14 Agency          a4     4.39  1.57     1     7 -0.42 -0.74     0
+15 Personalisation pp1    5.14  1.26     1     7 -1.03  1.02     0
+16 Personalisation pp2    4.77  1.48     1     7 -0.67 -0.25     0
+17 Personalisation pp3    4.99  1.31     1     7 -0.81  0.39     0
+18 Personalisation pp4    5.05  1.35     1     7 -0.89  0.56     0
+19 Personalisation pp5    5.03  1.31     1     7 -0.95  0.83     0
+
+=== 3. CONSTRUCT-LEVEL DESCRIPTIVES BY CONDITION ===
+
+Construct means and SDs by condition (full sample):
+# A tibble: 4 × 12
+  condition     n Trust_M Trust_SD Satisfaction_M Satisfaction_SD Transparency_M
+  <fct>     <int>   <dbl>    <dbl>          <dbl>           <dbl>          <dbl>
+1 A            65    4.79     1.28           5.23            1.31           5.28
+2 B            67    4.71     1.24           5.14            1.22           5.46
+3 C            62    4.55     1.32           5.18            1.25           4.98
+4 D            64    4.5      1.31           4.84            1.36           5.36
+  Transparency_SD Agency_M Agency_SD Personalisation_M Personalisation_SD
+            <dbl>    <dbl>     <dbl>             <dbl>              <dbl>
+1            1.14     4.61      1.17              5.27               1.04
+2            1.09     4.5       1.14              4.95               1.3 
+3            1.61     4.71      1.38              4.96               1.33
+4            1.03     4.77      1.09              4.8                1.27
+
+Construct summary with 95% CIs:
+# A tibble: 20 × 8
+   construct       condition     n     M    SD    SE CI_low CI_high
+   <chr>           <fct>     <int> <dbl> <dbl> <dbl>  <dbl>   <dbl>
+ 1 Agency          A            65  4.61  1.17 0.145   4.33    4.89
+ 2 Agency          B            67  4.5   1.14 0.139   4.22    4.77
+ 3 Agency          C            62  4.71  1.38 0.176   4.37    5.05
+ 4 Agency          D            64  4.77  1.09 0.136   4.5     5.04
+ 5 Personalisation A            65  5.27  1.04 0.128   5.02    5.52
+ 6 Personalisation B            67  4.95  1.3  0.159   4.63    5.26
+ 7 Personalisation C            62  4.96  1.33 0.169   4.63    5.29
+ 8 Personalisation D            64  4.8   1.27 0.159   4.49    5.12
+ 9 Satisfaction    A            65  5.23  1.31 0.162   4.91    5.55
+10 Satisfaction    B            67  5.14  1.22 0.149   4.85    5.43
+11 Satisfaction    C            62  5.18  1.25 0.159   4.87    5.49
+12 Satisfaction    D            64  4.84  1.36 0.17    4.5     5.17
+13 Transparency    A            65  5.28  1.14 0.141   5       5.56
+14 Transparency    B            67  5.46  1.09 0.134   5.2     5.72
+15 Transparency    C            62  4.98  1.61 0.204   4.58    5.38
+16 Transparency    D            64  5.36  1.03 0.129   5.11    5.61
+17 Trust           A            65  4.79  1.28 0.159   4.48    5.1 
+18 Trust           B            67  4.71  1.24 0.152   4.41    5.01
+19 Trust           C            62  4.55  1.32 0.167   4.22    4.88
+20 Trust           D            64  4.5   1.31 0.163   4.18    4.82
+=== RS EXPERIENCE DESCRIPTIVES ===
+
+Overall distribution:
+# A tibble: 4 × 3
+  prior_rs_control     n pct  
+  <chr>            <int> <chr>
+1 never               65 25.2%
+2 regularly           61 23.6%
+3 sometimes          126 48.8%
+4 unaware              6 2.3% 
+
+By condition (mean RS experience score):
+# A tibble: 4 × 7
+  condition     n  M_rs SD_rs pct_reg pct_som pct_nev
+  <fct>     <int> <dbl> <dbl> <chr>   <chr>   <chr>  
+1 A            65  1.97  0.73 26%     52%     22%    
+2 B            67  2.15  0.84 24%     42%     34%    
+3 C            62  2.18  0.71 15%     56%     29%    
+4 D            64  1.95  0.74 30%     45%     25%    
+
+Balance ANOVA: F=1.535, p=0.206 — conditions balanced on RS experience.
+72.5% of participants have at least some RS experience.
+Condition D has the lowest mean RS experience (M=1.95), which if anything would attenuate effects in that condition.
+=== MC1 SELF-REPORT vs. BEHAVIORAL EXPLANATION VIEWING (conditions B/D) ===
+
+Cross-tabulation (n):
+# A tibble: 2 × 3
+  mc1_self_report     `Behavior: Never viewed` `Behavior: Viewed`
+  <chr>                                  <int>              <int>
+1 Reported: No/Unsure                       32                  3
+2 Reported: Yes                             20                 76
+
+Agreement: 108/131 (82.4%)
+  Said Yes, actually viewed (true positive):    76 (58.0%)
+  Said No/Unsure, never viewed (true negative):  32 (24.4%)
+  Said Yes, but NEVER viewed (false positive):   20 (15.3%)
+  Said No/Unsure, but DID view (false negative): 3 (2.3%)
+
+By condition:
+# A tibble: 2 × 5
+  cond      n pct_agree pct_false_positive pct_false_negative
+  <chr> <int>     <dbl>              <dbl>              <dbl>
+1 B        67      89.6                9                  1.5
+2 D        64      75                 21.9                3.1
+
+
+=== MC2 SELF-REPORT vs. BEHAVIORAL REMOVAL (conditions C/D) ===
+
+Cross-tabulation (n):
+# A tibble: 2 × 3
+  mc2_self_report `Behavior: Never removed` `Behavior: Removed`
+  <chr>                               <int>               <int>
+1 Reported: No                           96                   2
+2 Reported: Yes                           2                  26
+
+Agreement: 122/126 (96.8%)
+  Said Yes, actually removed (true positive):    26 (20.6%)
+  Said No, never removed (true negative):        96 (76.2%)
+  Said Yes, but NEVER removed (false positive):  2 (1.6%)
+  Said No, but DID remove (false negative):      2 (1.6%)
+
+By condition:
+# A tibble: 2 × 5
+  cond      n pct_agree pct_false_positive pct_false_negative
+  <chr> <int>     <dbl>              <dbl>              <dbl>
+1 C        62      96.8                1.6                1.6
+2 D        64      96.9                1.6                1.6
+
+Saved: 21_mc1_behavioral_validation.csv, 21b_mc2_behavioral_validation.csv
+mc1 echo mismatches: 0
+mc2 echo mismatches: 0
+
+whyExplanation — response rate by branch:
+Branch                                          Eligible  Responded    % Resp.
+------------------------------------------------------------------------------ 
+Did not see / unsure (MC1 = no/notsure)               35         35     100.0%
+Saw explanations (MC1 = yes)                          96         96     100.0%
+
+whyControl — response rate by branch:
+Branch                                          Eligible  Responded    % Resp.
+------------------------------------------------------------------------------ 
+Did not remove (MC2 = no)                             98         96      98.0%
+Removed articles (MC2 = yes)                          28         28     100.0%
+
+whyExplanation — reasons selected (% of respondents in that branch):
+
+  Did not see / unsure (MC1 = no/notsure) (n = 35 respondents):
+  Reason                                                                      n        %
+  --------------------------------------------------------------------------------------
+  I was mainly focused on reading the articles themselves                    18    51.4%
+  I didn't notice this feature was available                                 17    48.6%
+  I trusted the recommendations and didn't feel I needed an explanation      16    45.7%
+  The button didn't seem clear or obvious to me                              10    28.6%
+  I forgot the feature was there                                              4    11.4%
+  I didn't think it would be useful to me                                     4    11.4%
+  I assumed the explanation wouldn't be very informative                      2     5.7%
+  No particular reason                                                        2     5.7%
+  It seemed like it would take too much time or effort                        2     5.7%
+  Other                                                                       1     2.9%
+
+  Saw explanations (MC1 = yes) (n = 96 respondents):
+  Reason                                                                      n        %
+  --------------------------------------------------------------------------------------
+  I was curious about why articles were being recommended to me              71    74.0%
+  I wanted to check whether the recommendation made sense to me              51    53.1%
+  I wanted to see if I could influence my future recommendations             21    21.9%
+  I was suspicious about why a particular article was being shown to me      12    12.5%
+  No particular reason                                                        9     9.4%
+  Other                                                                       1     1.0%
+
+  'Other' free-text responses (n = 2):
+    [Saw explanations (MC1 = yes), cond D] Interested in topic. However, the article on Sam Altman was out-of-date
+    [Did not see / unsure (MC1 = no/notsure), cond D] when i clicked, nothing came up
+Warning message:
+Use of .data in tidyselect expressions was deprecated in tidyselect 1.2.0.
+ℹ Please use `all_of(var)` (or `any_of(var)`) instead of `.data[[var]]` 
+
+whyControl — reasons selected (% of respondents in that branch):
+
+  Did not remove (MC2 = no) (n = 96 respondents):
+  Reason                                                                      n        %
+  --------------------------------------------------------------------------------------
+  I was satisfied with my recommendations as they were                       48    50.0%
+  I was mainly focused on reading the articles themselves                    27    28.1%
+  I wasn't sure why I would want to remove something I had already picked myself     19    19.8%
+  I didn't notice this feature was available                                 15    15.6%
+  I didn't think it would be useful to me                                    15    15.6%
+  The button didn't seem clear or obvious to me                              14    14.6%
+  I didn't want to undo a choice I'd already made                            14    14.6%
+  I was worried removing something might make my recommendations worse       11    11.5%
+  I forgot the feature was there                                              6     6.2%
+  No particular reason                                                        6     6.2%
+  It seemed like it would take too much time or effort                        6     6.2%
+  Other                                                                       2     2.1%
+
+  Removed articles (MC2 = yes) (n = 28 respondents):
+  Reason                                                                      n        %
+  --------------------------------------------------------------------------------------
+  I wanted to see if it would change my recommendations                      14    50.0%
+  I wanted more control over what I was being shown                          11    39.3%
+  I clicked it out of curiosity, to see what would happen                     9    32.1%
+  An article I had picked earlier no longer felt relevant                     9    32.1%
+  I no longer wanted that topic recommended to me                             9    32.1%
+
+  'Other' free-text responses (n = 2):
+    [Did not remove (MC2 = no), cond D] For some news, I only read the headline and do not want to go into details. But I would still want to keep them in my preference.
+    [Did not remove (MC2 = no), cond D] in case wanted to read article again
+
+Saved: response rates, reason percentages (overall + by condition), other-text responses
+Overall feedback response rate: 64 / 258 (24.8%)
+
+Feedback response rate by condition:
+# A tibble: 4 × 4
+  cond      n n_responded   pct
+  <chr> <int>       <int> <dbl>
+1 A        65          19  29.2
+2 B        67          17  25.4
+3 C        62          14  22.6
+4 D        64          14  21.9
+
+=== ALL FEEDBACK RESPONSES ===
+
+[A | #1] The news I read was tailored however it is, and I recognise this, important to see opposing views on a somewhat regualr basis for balance and understanding. 
+
+[A | #2] felt the articles generated were particularly focused on one of the topics that I had selected to the detriment of a better range - would have been nice to see a more varied mix from the outset
+
+[A | #3] No.
+
+[A | #4] I saw too many news stories on same topic so I think I would need more varied options eg lots on covid and lots on Boris Johnston
+
+[A | #5] This study was engaging.
+
+[A | #6] No other comments or observations
+
+[A | #7] all good
+
+[A | #8] Great experience and very similar to the news articles which I seek on regular basis
+
+[A | #9] no
+
+[A | #10] I am interested in Scottish football especially but there was not an option for this and I got English football stories.
+
+[A | #11] No.
+
+[A | #12] I enjoy this thank you
+
+[A | #13] no thanks
+
+[A | #14] it was good but needs to be me more tailored. 
+
+[A | #15] The interface was easy to use and the recommendations generally matched the topic i selected. It was clear that my reading history influenced the feed and the browsing experience felt smooth.
+
+[A | #16] it was a good experience
+
+[A | #17] some of the news articles were empty so I couldnt read them
+
+[A | #18] THE EXPERIENCE WAS SMOOTH AND STRAIGHTFORWARD. EVERYTHING WAS EASY TO FOLLOW AND THE TASK WITH THE NEWS RECOMMENDER WAS ENGAGING THANK YOU
+
+[A | #19] nil
+
+[B | #20] No, this was great and there were no issues 
+
+[B | #21] None
+
+[B | #22] A very interesting and engaging study.
+
+[B | #23] I have always liked that algorythms take note of what i like and what i dont and tailor my feeds to it, the only thing that worries me in general is that having that sometimes can just give you one sided version of events, rather than showing you both sides sometimes. 
+
+[B | #24] I often think about the algorithm that leads me to the information I consume so this study was a good way to look at this in further detail. 
+
+[B | #25] It was generally ok experience. I felt the news articles were mostly focused on politics and global affairs, which were included as my selected interests, but it was the majority of news articles available to me
+
+[B | #26] no
+
+[B | #27] No. Thank you for inviting me to this study!
+
+[B | #28] no
+
+[B | #29] I can see it works but genuinely cant see the improvement over a news feed that displays based on keywords chosen in account settings. If an AI is \
+
+[B | #30] The study was easy to follow, and I appreciated reading different types of articles.
+
+[B | #31] I thought it was really interesting and I would definitely use it again.
+
+[B | #32] Worked well and was interactive
+
+[B | #33] it was an interesting study
+
+[B | #34] no thanks
+
+[B | #35] I found that even though I had selected football, UK news and politics - I did not see much football news and it was not on any of the tabs above. I did find this a bit strange and 90% of the articles were about politics. 
+
+[B | #36] NA
+
+[C | #37] Thanks for the opportunity to take part. 
+
+[C | #38] I would be more influenced by the recommendation if it provides analysis on the subjective (like emotion) of the article according to the most frequent use words or lexicon.
+
+[C | #39] I seemed to have a lot of recommendations about one particular subject (I'm a Celebrity, oddly), which struck me as odd and not really in keeping with what I had selected.
+
+[C | #40] Nothing
+
+[C | #41] no
+
+[C | #42] I would have liked to play around with the reccomender a bit more but I was running out of time and would be timed out of the study if I had done. The articles I had to read were long ones! :)
+
+[C | #43] nothing really, i am fully satisfied
+
+[C | #44] I liked that the recommender adapted based on my reading activity and allowed me to influence the articles shown.
+
+[C | #45] nothanks
+
+[C | #46] Despite my initial varied preferences it did seem to load a lot of politically heavy recommendations
+
+[C | #47] Its nice to see news presented with out advertisements. 
+
+[C | #48] n/a
+
+[C | #49] no
+
+[C | #50] Thank you
+
+[D | #51] no
+
+[D | #52] Limited choice of old headlines. 
+
+[D | #53] I found the experience clear and easy to follow. the browsing interface worked smoothly, and the explanations for recommendations were helpful. No issues on my end. Thank you
+
+[D | #54] I can definitely see the benefits in my feed/programming being more relevant to my personal interests, it saves time and allows me to go straight to what I want to hear/read about.
+
+[D | #55] it was fun!
+
+[D | #56] A lot were interesting and relevant but also a lot seemed just random even though I had chosen those categories 
+
+[D | #57] The layout looks a bit dull and boring. Adding some colours to the buttons or different pages would enhance the reading experience. 
+
+[D | #58] no
+
+[D | #59] found recommendations helpful 
+
+[D | #60] NICE SURVEY
+
+[D | #61] none
+
+[D | #62] n/a
+
+[D | #63] Very interesting and enjoyable.
+
+[D | #64] I removed the item that I chose originally (an article regarding which red wines were reccommeded to people with diabetes). Rhis is because it would have been an article that would pop up on my feed at one point but I'm a recovering alcoholic so I tend to remover things from my feed with alcohol to try and reset my algorythms so I don't have to see that all of the time. Also, I would like more options of what I am interested in as I take an interest in lot's of different things for examples 'the universe' or science etc. It's always good to know that's going on in that arena. Also, the main news I actually read, probably on a daily basis would be local news and that didn't appear to be on there either. Basically, maybe more otions to choose from.
+
+
+Saved: 64 feedback responses to 21_open_feedback.csv
+
+=== 4. RELIABILITY ANALYSIS ===
+
+
+Trust (4 items):
+  Cronbach alpha = 0.937 (Excellent)
+# A tibble: 4 × 9
+  Construct Item  Alpha Level     Item_Mean Item_SD   ITC Alpha_if_del Flag 
+  <chr>     <chr> <dbl> <chr>         <dbl>   <dbl> <dbl>        <dbl> <chr>
+1 Trust     tr1   0.937 Excellent      4.67    1.42 0.873        0.911 OK   
+2 Trust     tr2   0.937 Excellent      4.67    1.37 0.857        0.917 OK   
+3 Trust     tr3   0.937 Excellent      4.75    1.34 0.877        0.911 OK   
+4 Trust     tr4   0.937 Excellent      4.47    1.47 0.805        0.934 OK   
+
+Satisfaction (4 items):
+  Cronbach alpha = 0.947 (Excellent)
+# A tibble: 4 × 9
+  Construct    Item  Alpha Level     Item_Mean Item_SD   ITC Alpha_if_del Flag 
+  <chr>        <chr> <dbl> <chr>         <dbl>   <dbl> <dbl>        <dbl> <chr>
+1 Satisfaction ss1   0.947 Excellent      5.02    1.42 0.876        0.93  OK   
+2 Satisfaction ss2   0.947 Excellent      5.14    1.34 0.873        0.931 OK   
+3 Satisfaction ss3   0.947 Excellent      4.96    1.51 0.9          0.924 OK   
+4 Satisfaction ss4   0.947 Excellent      5.27    1.26 0.857        0.938 OK   
+
+Transparency (3 items):
+  Cronbach alpha = 0.903 (Excellent)
+# A tibble: 3 × 9
+  Construct    Item  Alpha Level     Item_Mean Item_SD   ITC Alpha_if_del Flag 
+  <chr>        <chr> <dbl> <chr>         <dbl>   <dbl> <dbl>        <dbl> <chr>
+1 Transparency t1    0.903 Excellent      5.47    1.27 0.79         0.877 OK   
+2 Transparency t2    0.903 Excellent      5.26    1.34 0.815        0.854 OK   
+3 Transparency t3    0.903 Excellent      5.09    1.46 0.824        0.849 OK   
+
+Agency (3 items):
+  Cronbach alpha = 0.767 (Acceptable)
+# A tibble: 3 × 9
+  Construct Item  Alpha Level      Item_Mean Item_SD   ITC Alpha_if_del Flag 
+  <chr>     <chr> <dbl> <chr>          <dbl>   <dbl> <dbl>        <dbl> <chr>
+1 Agency    a1    0.767 Acceptable      4.66    1.46 0.579        0.711 OK   
+2 Agency    a3    0.767 Acceptable      4.89    1.29 0.602        0.693 OK   
+3 Agency    a4    0.767 Acceptable      4.39    1.57 0.632        0.653 OK   
+
+Personalisation (5 items):
+  Cronbach alpha = 0.958 (Excellent)
+# A tibble: 5 × 9
+  Construct       Item  Alpha Level   Item_Mean Item_SD   ITC Alpha_if_del Flag 
+  <chr>           <chr> <dbl> <chr>       <dbl>   <dbl> <dbl>        <dbl> <chr>
+1 Personalisation pp1   0.958 Excell…      5.14    1.26 0.888        0.948 OK   
+2 Personalisation pp2   0.958 Excell…      4.77    1.48 0.833        0.959 OK   
+3 Personalisation pp3   0.958 Excell…      4.99    1.31 0.888        0.948 OK   
+4 Personalisation pp4   0.958 Excell…      5.05    1.35 0.905        0.945 OK   
+5 Personalisation pp5   0.958 Excell…      5.03    1.31 0.912        0.944 OK   
+
+NFC (2 items, nfc2 reversed):
+  Cronbach alpha = 0.652
+  Use as covariate only, interpret with caution
+
+Attitude Toward Personalization / aacr (3 items, native 1-5 scale):
+  Cronbach alpha = 0.925
+  Late addition to the instrument — not previously validated.
+  Item-total correlations:
+[1] 0.831 0.853 0.856
+
+--- Justification: Agency 4-item (original) vs 3-item (used) ---
+
+Original 4-item Agency (a1,a2,a3,a4):
+  Cronbach alpha = 0.799
+  Item-total correlations (a2's poor loading should show here):
+[1] 0.606 0.574 0.632 0.648
+
+3-item Agency, a2 excluded (a1,a3,a4) — USED THROUGHOUT PIPELINE:
+  Cronbach alpha = 0.767
+  Item-total correlations:
+[1] 0.579 0.602 0.632
+
+Alpha change from dropping a2: 0.799 -> 0.767 (decreased — worth double-checking the exclusion decision)
+
+=== 4b. MANIPULATION AND ATTENTION CHECKS ===
+
+Manipulation and attention check pass rates by condition:
+# A tibble: 4 × 12
+  condition     n mc1_pass_n mc1_pass_pct att1_pass_n att2_pass_n att_pass_n
+  <fct>     <int>      <int> <chr>              <int>       <int>      <int>
+1 A            65         45 69%                   63          61         59
+2 B            67         52 78%                   67          64         64
+3 C            62         46 74%                   62          56         56
+4 D            64         44 69%                   64          63         63
+  att_pass_pct comp_e_pass_n comp_e_pct comp_c_pass_n comp_c_pct
+  <chr>                <int> <chr>              <int> <chr>     
+1 91%                      0 NaN%                   0 NaN%      
+2 96%                     53 80%                    0 NaN%      
+3 90%                      0 NaN%                  52 84%       
+4 98%                     47 75%                   57 89%       
+
+MC1 response distribution by condition:
+# A tibble: 4 × 4
+  condition    no notsure   yes
+  <fct>     <int>   <int> <int>
+1 A            25      20    20
+2 B            11       4    52
+3 C            31      15    16
+4 D            11       9    44
+
+MC2 response distribution by condition:
+# A tibble: 4 × 3
+  condition    no   yes
+  <fct>     <int> <int>
+1 A            64     1
+2 B            64     3
+3 C            49    13
+4 D            49    15
+
+MC3 (warmup diagnostic) by condition:
+# A tibble: 4 × 3
+  condition mc3_M mc3_SD
+  <fct>     <dbl>  <dbl>
+1 A          5.49   1.38
+2 B          5.21   1.46
+3 C          5.42   1.15
+4 D          5.56   1.04
+
+Note: MC2 is behavioural, not an exclusion criterion.
+Participants in C/D may answer 'no' if they chose not to remove.
+MC1 is the only manipulation check used for exclusion.
+
+CFA subsample: N = 180
+
+=== 4c. RELIABILITY ANALYSIS (CFA SUBSAMPLE, N = 180) ===
+
+
+Trust (4 items):
+  Cronbach alpha = 0.933 (Excellent)
+
+Satisfaction (4 items):
+  Cronbach alpha = 0.946 (Excellent)
+
+Transparency (3 items):
+  Cronbach alpha = 0.903 (Excellent)
+
+Agency (3 items):
+  Cronbach alpha = 0.770 (Acceptable)
+
+Personalisation (5 items):
+  Cronbach alpha = 0.957 (Excellent)
+
+--- Agency 4-item vs 3-item (CFA subsample, N = 180) ---
+
+Original 4-item Agency (a1,a2,a3,a4):
+  Cronbach alpha = 0.796
+
+3-item Agency, a2 excluded (a1,a3,a4):
+  Cronbach alpha = 0.770
+
+Alpha change from dropping a2 (CFA subsample): 0.796 -> 0.770
+
+=== 7c. AVERAGE VARIANCE EXTRACTED (CFA SUBSAMPLE, N = 180) ===
+
+Reliability and AVE summary (CFA subsample, N = 180):
+# A tibble: 5 × 7
+  Construct           K Alpha   AVE Min_Loading Max_Loading Status
+  <chr>           <int> <dbl> <dbl>       <dbl>       <dbl> <chr> 
+1 Trust               4 0.933 0.835       0.874       0.93  OK    
+2 Satisfaction        4 0.946 0.864       0.911       0.943 OK    
+3 Transparency        3 0.903 0.838       0.905       0.927 OK    
+4 Agency              3 0.77  0.686       0.806       0.856 OK    
+5 Personalisation     5 0.957 0.857       0.892       0.948 OK    
+
+=== 5. INTER-ITEM CORRELATION MATRICES ===
+
+Trust inter-item correlations:
+  tr1 x tr2: r = 0.809*
+  tr1 x tr3: r = 0.854*
+  tr1 x tr4: r = 0.757*
+  tr2 x tr1: r = 0.809*
+  tr2 x tr3: r = 0.817*
+  tr2 x tr4: r = 0.758*
+  tr3 x tr1: r = 0.854*
+  tr3 x tr2: r = 0.817*
+  tr3 x tr4: r = 0.755*
+  tr4 x tr1: r = 0.757*
+  tr4 x tr2: r = 0.758*
+  tr4 x tr3: r = 0.755*
+
+Satisfaction inter-item correlations:
+  ss1 x ss2: r = 0.810*
+  ss1 x ss3: r = 0.846*
+  ss1 x ss4: r = 0.810*
+  ss2 x ss1: r = 0.810*
+  ss2 x ss3: r = 0.853*
+  ss2 x ss4: r = 0.796*
+  ss3 x ss1: r = 0.846*
+  ss3 x ss2: r = 0.853*
+  ss3 x ss4: r = 0.818*
+  ss4 x ss1: r = 0.810*
+  ss4 x ss2: r = 0.796*
+  ss4 x ss3: r = 0.818*
+
+Transparency inter-item correlations:
+  t1 x t2: r = 0.739*
+  t1 x t3: r = 0.752*
+  t2 x t1: r = 0.739*
+  t2 x t3: r = 0.783*
+  t3 x t1: r = 0.752*
+  t3 x t2: r = 0.783*
+
+Agency inter-item correlations:
+  a1 x a3: r = 0.489*
+  a1 x a4: r = 0.531*
+  a3 x a1: r = 0.489*
+  a3 x a4: r = 0.563*
+  a4 x a1: r = 0.531*
+  a4 x a3: r = 0.563*
+
+Personalisation inter-item correlations:
+  pp1 x pp2: r = 0.787*
+  pp1 x pp3: r = 0.825*
+  pp1 x pp4: r = 0.848*
+  pp1 x pp5: r = 0.853*
+  pp2 x pp1: r = 0.787*
+  pp2 x pp3: r = 0.772*
+  pp2 x pp4: r = 0.795*
+  pp2 x pp5: r = 0.789*
+  pp3 x pp1: r = 0.825*
+  pp3 x pp2: r = 0.772*
+  pp3 x pp4: r = 0.847*
+  pp3 x pp5: r = 0.870*
+  pp4 x pp1: r = 0.848*
+  pp4 x pp2: r = 0.795*
+  pp4 x pp3: r = 0.847*
+  pp4 x pp5: r = 0.875*
+  pp5 x pp1: r = 0.853*
+  pp5 x pp2: r = 0.789*
+  pp5 x pp3: r = 0.870*
+  pp5 x pp4: r = 0.875*
+
+=== 6. CONSTRUCT CORRELATION MATRIX ===
+Discriminant validity: all correlations should be < .85
+
+Construct correlation matrix:
+                Trust Satisfaction Transparency Agency Personalisation
+Trust           1.000        0.807        0.641  0.429           0.775
+Satisfaction    0.807        1.000        0.658  0.418           0.817
+Transparency    0.641        0.658        1.000  0.520           0.646
+Agency          0.429        0.418        0.520  1.000           0.401
+Personalisation 0.775        0.817        0.646  0.401           1.000
+# A tibble: 10 × 6
+   Construct1      Construct2          r    p_val sig   flag 
+   <chr>           <chr>           <dbl>    <dbl> <chr> <chr>
+ 1 Satisfaction    Trust           0.807 2.02e-60 ***   OK   
+ 2 Satisfaction    Transparency    0.658 1.92e-33 ***   OK   
+ 3 Transparency    Trust           0.641 2.71e-31 ***   OK   
+ 4 Agency          Trust           0.429 5.80e-13 ***   OK   
+ 5 Agency          Satisfaction    0.418 2.35e-12 ***   OK   
+ 6 Agency          Transparency    0.520 2.62e-19 ***   OK   
+ 7 Agency          Personalisation 0.401 2.27e-11 ***   OK   
+ 8 Personalisation Trust           0.775 6.13e-53 ***   OK   
+ 9 Personalisation Satisfaction    0.817 4.41e-63 ***   OK   
+10 Personalisation Transparency    0.646 6.34e-32 ***   OK   
+
+=== 7. AVERAGE VARIANCE EXTRACTED (AVE) ===
+AVE > .50 = acceptable convergent validity
+
+Reliability and AVE summary:
+# A tibble: 5 × 7
+  Construct           K Alpha   AVE Min_Loading Max_Loading Status
+  <chr>           <int> <dbl> <dbl>       <dbl>       <dbl> <chr> 
+1 Trust               4 0.937 0.844       0.894       0.931 OK    
+2 Satisfaction        4 0.947 0.867       0.915       0.948 OK    
+3 Transparency        3 0.903 0.839       0.9         0.929 OK    
+4 Agency              3 0.767 0.685       0.806       0.858 OK    
+5 Personalisation     5 0.958 0.861       0.899       0.944 OK    
+
+=== 7c. AVERAGE VARIANCE EXTRACTED (CFA SUBSAMPLE, N = 180) ===
+
+Reliability and AVE summary (CFA subsample, N = 180):
+# A tibble: 5 × 7
+  Construct           K Alpha   AVE Min_Loading Max_Loading Status
+  <chr>           <int> <dbl> <dbl>       <dbl>       <dbl> <chr> 
+1 Trust               4 0.933 0.835       0.874       0.93  OK    
+2 Satisfaction        4 0.946 0.864       0.911       0.943 OK    
+3 Transparency        3 0.903 0.838       0.905       0.927 OK    
+4 Agency              3 0.77  0.686       0.806       0.856 OK    
+5 Personalisation     5 0.957 0.857       0.892       0.948 OK    
+
+=== SIDE-BY-SIDE: FULL SAMPLE (N=258) vs CFA SUBSAMPLE (N=180) ===
+
+# A tibble: 5 × 5
+  Construct       Alpha_full AVE_full Alpha_cfa AVE_cfa
+  <chr>                <dbl>    <dbl>     <dbl>   <dbl>
+1 Trust                0.937    0.844     0.933   0.835
+2 Satisfaction         0.947    0.867     0.946   0.864
+3 Transparency         0.903    0.839     0.903   0.838
+4 Agency               0.767    0.685     0.77    0.686
+5 Personalisation      0.958    0.861     0.957   0.857
+
+=== 8. CONVERGENT VALIDITY ===
+Each item should load highest on its own construct
+
+Item-construct correlations:
+# A tibble: 19 × 10
+   Construct       Item  Trust_r Satisfaction_r Transparency_r Agency_r
+   <chr>           <chr>   <dbl>          <dbl>          <dbl>    <dbl>
+ 1 Trust           tr1     0.931          0.804          0.603    0.414
+ 2 Trust           tr2     0.919          0.742          0.588    0.398
+ 3 Trust           tr3     0.93           0.769          0.601    0.421
+ 4 Trust           tr4     0.894          0.652          0.565    0.346
+ 5 Satisfaction    ss1     0.763          0.932          0.634    0.431
+ 6 Satisfaction    ss2     0.746          0.928          0.627    0.356
+ 7 Satisfaction    ss3     0.768          0.948          0.605    0.384
+ 8 Satisfaction    ss4     0.725          0.915          0.586    0.386
+ 9 Transparency    t1      0.547          0.572          0.9      0.473
+10 Transparency    t2      0.581          0.601          0.918    0.486
+11 Transparency    t3      0.629          0.633          0.929    0.472
+12 Agency          a1      0.303          0.366          0.417    0.817
+13 Agency          a3      0.356          0.335          0.428    0.806
+14 Agency          a4      0.404          0.339          0.447    0.858
+15 Personalisation pp1     0.704          0.773          0.614    0.428
+16 Personalisation pp2     0.701          0.715          0.573    0.354
+17 Personalisation pp3     0.721          0.775          0.578    0.386
+18 Personalisation pp4     0.739          0.752          0.617    0.319
+19 Personalisation pp5     0.729          0.778          0.619    0.376
+# ℹ 4 more variables: Personalisation_r <dbl>, Own_Construct_r <dbl>,
+#   Highest_Loading <chr>, Status <chr>
+
+=== 10. GENERATING FIGURES ===
+
+Figure 5 saved: item distributions
+
+=== 11. RESULTS SUMMARY ===
+
+RELIABILITY SUMMARY:
+# A tibble: 5 × 7
+  Construct           K Alpha   AVE Min_Loading Max_Loading Status
+  <chr>           <int> <dbl> <dbl>       <dbl>       <dbl> <chr> 
+1 Trust               4 0.937 0.844       0.894       0.931 OK    
+2 Satisfaction        4 0.947 0.867       0.915       0.948 OK    
+3 Transparency        3 0.903 0.839       0.9         0.929 OK    
+4 Agency              3 0.767 0.685       0.806       0.858 OK    
+5 Personalisation     5 0.958 0.861       0.899       0.944 OK    
+
+NFC alpha = 0.652
+aacr alpha = 0.925 (late addition, 3 items)
+
+CONVERGENT VALIDITY:
+  19/19 items load highest on own construct
+
+DISCRIMINANT VALIDITY:
+  Maximum construct correlation: r = 0.817
+  Status: OK
+
+=== Script 02 complete ===
+  00_demographics_summary.csv
+  01_demographics_by_condition.csv
+  01b_balance_checks.csv
+  03_manipulation_checks.csv
+Output directory: output/
+
+Next: run Script 03 — ANOVA and Pairwise Comparisons

@@ -1,0 +1,16 @@
+Sample,Construct,df_b,df_w,F,p,eta2,sig,interpretation
+Full (N=70),Trust,3,66,3.025349,0.035634,0.120891,*,Medium
+Full (N=70),Satisfaction,3,66,1.415519,0.246088,0.060452,,Medium
+Full (N=70),Transparency,3,66,3.534681,0.019375,0.138427,*,Medium
+Full (N=70),Agency,3,66,1.125343,0.345256,0.048663,,Small
+Full (N=70),Personalisation,3,66,0.865394,0.463565,0.037847,,Small
+MC1 filtered (N=59),Trust,3,55,2.636972,0.058669,0.125748,.,Medium
+MC1 filtered (N=59),Satisfaction,3,55,1.577989,0.205099,0.079251,,Medium
+MC1 filtered (N=59),Transparency,3,55,4.850125,0.004586,0.209206,**,Large
+MC1 filtered (N=59),Agency,3,55,1.327701,0.27472,0.06753,,Medium
+MC1 filtered (N=59),Personalisation,3,55,0.945946,0.424833,0.049065,,Small
+ATT filtered (N=59),Trust,3,55,2.723201,0.052994,0.129328,.,Medium
+ATT filtered (N=59),Satisfaction,3,55,1.923813,0.13642,0.09497,,Medium
+ATT filtered (N=59),Transparency,3,55,3.942069,0.012817,0.17697,*,Large
+ATT filtered (N=59),Agency,3,55,1.816214,0.15492,0.090137,,Medium
+ATT filtered (N=59),Personalisation,3,55,1.838435,0.150907,0.091139,,Medium

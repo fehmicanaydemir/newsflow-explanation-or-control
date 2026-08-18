@@ -1,0 +1,269 @@
+Warning message:
+package ‘lubridate’ was built under R version 4.5.2 
+Script 03 — ANOVA, Factorial Effects, and Pairwise Comparisons
+=============================================================
+Project directory:  [project root path removed for review]
+Full sample:        N = 70
+MC1 filtered:       N = 59
+Attention filtered: N = 59
+
+=== 4. NORMALITY CHECKS: ONE-WAY ANOVA RESIDUALS ===
+
+# A tibble: 5 × 5
+  Construct       SW_W_residuals SW_p_residuals max_abs_std_residual
+  <chr>                    <dbl> <chr>                         <dbl>
+1 Trust                    0.986 .601                           2.18
+2 Satisfaction             0.96  .027                           1.95
+3 Transparency             0.946 .005                           2.80
+4 Agency                   0.941 .003                           2.76
+5 Personalisation          0.974 .147                           2.24
+# ℹ 1 more variable: n_abs_std_residual_gt3 <int>
+
+Interpret Shapiro-Wilk tests together with the Q-Q plots; p > .05 is not proof of normality.
+
+=== 5. ONE-WAY ANOVA (FULL SAMPLE, N=70) ===
+
+Full-sample one-way ANOVA results:
+# A tibble: 5 × 6
+  Construct       df        F p      eta2 Effect
+  <chr>           <chr> <dbl> <chr> <dbl> <chr> 
+1 Trust           3, 66 3.02  .036  0.121 Medium
+2 Satisfaction    3, 66 1.42  .246  0.06  Medium
+3 Transparency    3, 66 3.54  .019  0.138 Medium
+4 Agency          3, 66 1.12  .345  0.049 Small 
+5 Personalisation 3, 66 0.865 .464  0.038 Small 
+
+=== 6. TUKEY HSD POST-HOC COMPARISONS ===
+
+Key Tukey HSD comparisons:
+# A tibble: 15 × 7
+   Construct       Comparison  diff    lwr   upr p_tukey sig  
+   <chr>           <chr>      <dbl>  <dbl> <dbl> <chr>   <chr>
+ 1 Trust           D-A        0.976  0.004  1.95 .049    "*"  
+ 2 Trust           D-B        0.154 -0.829  1.14 .976    ""   
+ 3 Trust           D-C        0.429 -0.619  1.48 .704    ""   
+ 4 Satisfaction    D-A        1.07  -0.319  2.46 .187    ""   
+ 5 Satisfaction    D-B        0.516 -0.889  1.92 .768    ""   
+ 6 Satisfaction    D-C        0.512 -0.986  2.01 .804    ""   
+ 7 Transparency    D-A        1.38   0.18   2.58 .018    "*"  
+ 8 Transparency    D-B        0.495 -0.717  1.71 .705    ""   
+ 9 Transparency    D-C        1.01  -0.287  2.3  .180    ""   
+10 Agency          D-A        0.804 -0.356  1.96 .271    ""   
+11 Agency          D-B        0.545 -0.627  1.72 .613    ""   
+12 Agency          D-C        0.465 -0.784  1.72 .760    ""   
+13 Personalisation D-A        0.676 -0.482  1.83 .420    ""   
+14 Personalisation D-B        0.506 -0.664  1.68 .666    ""   
+15 Personalisation D-C        0.299 -0.948  1.55 .921    ""   
+
+=== 7. LEVENE TEST FOR HOMOGENEITY OF VARIANCE ===
+
+# A tibble: 5 × 4
+  Construct       F_Levene p_Levene Note                                 
+  <chr>              <dbl> <chr>    <chr>                                
+1 Trust              0.899 .446     No evidence of variance heterogeneity
+2 Satisfaction       0.079 .971     No evidence of variance heterogeneity
+3 Transparency       1.62  .192     No evidence of variance heterogeneity
+4 Agency             0.729 .538     No evidence of variance heterogeneity
+5 Personalisation    1.60  .197     No evidence of variance heterogeneity
+
+=== 8. DESCRIPTIVE MARGINAL EFFECT SIZES ===
+
+# A tibble: 5 × 9
+  Construct     Exp_yes_M Exp_no_M Exp_diff Exp_d Ctrl_yes_M Ctrl_no_M Ctrl_diff
+  <chr>             <dbl>    <dbl>    <dbl> <dbl>      <dbl>     <dbl>     <dbl>
+1 Trust              4.59     3.93    0.658 0.613       4.46      4.10     0.353
+2 Satisfaction       4.62     4.09    0.535 0.349       4.66      4.13     0.536
+3 Transparency       5.47     4.54    0.934 0.708       5.24      4.81     0.428
+4 Agency             4.91     4.57    0.342 0.268       4.99      4.56     0.437
+5 Personalisat…      4.39     4.17    0.222 0.174       4.53      4.09     0.438
+# ℹ 1 more variable: Ctrl_d <dbl>
+
+=== 9. WELCH PAIRWISE COMPARISONS ===
+
+Key Welch pairwise comparisons (full sample):
+# A tibble: 15 × 12
+   Construct    Comparison    n1    n2    M1    M2  Diff     t  df_t p         d
+   <chr>        <chr>      <int> <int> <dbl> <dbl> <dbl> <dbl> <dbl> <chr> <dbl>
+ 1 Trust        D vs A        14    21  4.68  3.70 0.976 2.94   33.0 .006  0.938
+ 2 Trust        D vs B        14    20  4.68  4.53 0.154 0.488  31.8 .629  0.162
+ 3 Trust        D vs C        14    15  4.68  4.25 0.429 1.17   24.7 .253  0.429
+ 4 Satisfaction D vs A        14    21  4.93  3.86 1.07  2.11   28.8 .044  0.722
+ 5 Satisfaction D vs B        14    20  4.93  4.41 0.516 0.968  30.2 .341  0.33 
+ 6 Satisfaction D vs C        14    15  4.93  4.42 0.512 0.941  26.9 .355  0.349
+ 7 Transparency D vs A        14    21  5.76  4.38 1.38  3.68   30.0 <.001 1.11 
+ 8 Transparency D vs B        14    20  5.76  5.27 0.495 1.36   29.1 .184  0.423
+ 9 Transparency D vs C        14    15  5.76  4.76 1.01  2.52   20.9 .020  0.918
+10 Agency       D vs A        14    21  5.23  4.43 0.804 1.95   30.2 .060  0.657
+11 Agency       D vs B        14    20  5.23  4.69 0.545 1.20   31.8 .238  0.398
+12 Agency       D vs C        14    15  5.23  4.77 0.465 1.15   26.3 .261  0.428
+13 Personalisa… D vs A        14    21  4.69  4.01 0.676 1.81   33.0 .079  0.573
+14 Personalisa… D vs B        14    20  4.69  4.18 0.506 1.25   31.2 .219  0.399
+15 Personalisa… D vs C        14    15  4.69  4.39 0.299 0.785  25.6 .440  0.289
+# ℹ 1 more variable: sig <chr>
+
+=== 10. FDR-CORRECTED WELCH PAIRWISE COMPARISONS ===
+
+Key FDR-corrected comparisons:
+# A tibble: 15 × 6
+   Construct       Comparison  Diff p_unadjusted p_fdr sig_fdr
+   <chr>           <chr>      <dbl> <chr>        <chr> <chr>  
+ 1 Trust           D vs A     0.976 .006         .036  "*"    
+ 2 Trust           D vs B     0.154 .629         .629  ""     
+ 3 Trust           D vs C     0.429 .253         .380  ""     
+ 4 Satisfaction    D vs A     1.07  .044         .262  ""     
+ 5 Satisfaction    D vs B     0.516 .341         .426  ""     
+ 6 Satisfaction    D vs C     0.512 .355         .426  ""     
+ 7 Transparency    D vs A     1.38  <.001        .005  "**"   
+ 8 Transparency    D vs B     0.495 .184         .277  ""     
+ 9 Transparency    D vs C     1.01  .020         .059  "."    
+10 Agency          D vs A     0.804 .060         .363  ""     
+11 Agency          D vs B     0.545 .238         .522  ""     
+12 Agency          D vs C     0.465 .261         .522  ""     
+13 Personalisation D vs A     0.676 .079         .477  ""     
+14 Personalisation D vs B     0.506 .219         .658  ""     
+15 Personalisation D vs C     0.299 .440         .659  ""     
+
+=== 11. FACTORIAL 2 x 2 ANOVA: TYPE III ===
+
+# A tibble: 5 × 10
+  Construct       Exp_F Exp_p Exp_eta_p2 Ctrl_F Ctrl_p Ctrl_eta_p2 Int_F Int_p
+  <chr>           <dbl> <chr>      <dbl>  <dbl> <chr>        <dbl> <dbl> <chr>
+1 Trust           5.81  .019       0.081   1.82 .182         0.027 0.576 .451 
+2 Satisfaction    2.07  .155       0.03    2.10 .152         0.031 0.003 .954 
+3 Transparency    8.71  .004       0.117   1.84 .179         0.027 0.035 .851 
+4 Agency          1.37  .246       0.02    2.03 .159         0.03  0.111 .740 
+5 Personalisation 0.577 .450       0.009   2.04 .158         0.03  0.043 .836 
+# ℹ 1 more variable: Int_eta_p2 <dbl>
+
+=== 12. CONSOLIDATED EFFECT-SIZE TABLE ===
+
+# A tibble: 5 × 21
+  Construct       ANOVA_F ANOVA_p ANOVA_eta2 ANOVA_effect Exp_d Ctrl_d Exp_p
+  <chr>             <dbl>   <dbl>      <dbl> <chr>        <dbl>  <dbl> <dbl>
+1 Trust             3.02    0.036      0.121 Medium       0.613  0.318 0.019
+2 Satisfaction      1.42    0.246      0.06  Medium       0.349  0.35  0.155
+3 Transparency      3.54    0.019      0.138 Medium       0.708  0.309 0.004
+4 Agency            1.12    0.345      0.049 Small        0.268  0.344 0.246
+5 Personalisation   0.865   0.464      0.038 Small        0.174  0.348 0.45 
+# ℹ 13 more variables: Exp_eta_p2 <dbl>, Ctrl_p <dbl>, Ctrl_eta_p2 <dbl>,
+#   Int_p <dbl>, Int_eta_p2 <dbl>, DA_diff <dbl>, DA_d <dbl>, DA_welch_p <dbl>,
+#   DA_tukey_diff <dbl>, DA_tukey_lwr <dbl>, DA_tukey_upr <dbl>,
+#   DA_tukey_p <dbl>, DA_fdr_p <dbl>
+
+=== 13. ADDITIVE PREDICTION CHECK ===
+
+# A tibble: 5 × 8
+  Construct         M_A   M_B   M_C   M_D Additive_pred Synergy Direction       
+  <chr>           <dbl> <dbl> <dbl> <dbl>         <dbl>   <dbl> <chr>           
+1 Trust            3.70  4.53  4.25  4.68          5.07  -0.394 D at or below a…
+2 Satisfaction     3.86  4.41  4.42  4.93          4.97  -0.043 D at or below a…
+3 Transparency     4.38  5.27  4.76  5.76          5.64   0.121 D above additiv…
+4 Agency           4.43  4.69  4.77  5.23          5.03   0.207 D above additiv…
+5 Personalisation  4.01  4.18  4.39  4.69          4.56   0.129 D above additiv…
+
+=== 14. SENSITIVITY ANALYSES ===
+
+One-way ANOVA results across analysis samples:
+# A tibble: 15 × 5
+   Sample              Construct           F p      eta2
+   <chr>               <chr>           <dbl> <chr> <dbl>
+ 1 Full (N=70)         Trust           3.02  .036  0.121
+ 2 Full (N=70)         Satisfaction    1.42  .246  0.06 
+ 3 Full (N=70)         Transparency    3.54  .019  0.138
+ 4 Full (N=70)         Agency          1.12  .345  0.049
+ 5 Full (N=70)         Personalisation 0.865 .464  0.038
+ 6 MC1 filtered (N=59) Trust           2.64  .059  0.126
+ 7 MC1 filtered (N=59) Satisfaction    1.58  .205  0.079
+ 8 MC1 filtered (N=59) Transparency    4.85  .005  0.209
+ 9 MC1 filtered (N=59) Agency          1.33  .275  0.068
+10 MC1 filtered (N=59) Personalisation 0.946 .425  0.049
+11 ATT filtered (N=59) Trust           2.72  .053  0.129
+12 ATT filtered (N=59) Satisfaction    1.92  .136  0.095
+13 ATT filtered (N=59) Transparency    3.94  .013  0.177
+14 ATT filtered (N=59) Agency          1.82  .155  0.09 
+15 ATT filtered (N=59) Personalisation 1.84  .151  0.091
+
+D vs A Welch comparisons across analysis samples:
+# A tibble: 15 × 5
+   Sample              Construct        Diff     d p    
+   <chr>               <chr>           <dbl> <dbl> <chr>
+ 1 Full (N=70)         Trust           0.976 0.938 .006 
+ 2 Full (N=70)         Satisfaction    1.07  0.722 .044 
+ 3 Full (N=70)         Transparency    1.38  1.11  <.001
+ 4 Full (N=70)         Agency          0.804 0.657 .060 
+ 5 Full (N=70)         Personalisation 0.676 0.573 .079 
+ 6 MC1 filtered (N=59) Trust           1.06  1.08  .005 
+ 7 MC1 filtered (N=59) Satisfaction    1.10  0.785 .045 
+ 8 MC1 filtered (N=59) Transparency    1.66  1.46  <.001
+ 9 MC1 filtered (N=59) Agency          0.951 0.83  .036 
+10 MC1 filtered (N=59) Personalisation 0.722 0.623 .082 
+11 ATT filtered (N=59) Trust           1.08  1.10  .004 
+12 ATT filtered (N=59) Satisfaction    1.10  0.765 .045 
+13 ATT filtered (N=59) Transparency    1.66  1.40  <.001
+14 ATT filtered (N=59) Agency          1.07  0.857 .025 
+15 ATT filtered (N=59) Personalisation 0.828 0.692 .055 
+
+=== 15. HYPOTHESIS EVALUATION ===
+
+Confirmatory mediator hypotheses:
+Agency — Control: M_yes=4.99, M_no=4.55, d=0.344; F(1,66)=2.032, p=.159, partial eta2=0.030
+H1 verdict: NOT SUPPORTED
+
+Transparency — Explanation: M_yes=5.47, M_no=4.54, d=0.708; F(1,66)=8.712, p=.004, partial eta2=0.117
+H2a verdict: SUPPORTED
+
+Personalisation — Explanation: M_yes=4.39, M_no=4.17, d=0.174; F(1,66)=0.577, p=.450, partial eta2=0.009
+H2b verdict: NOT SUPPORTED
+
+Direct effects on outcome variables:
+Trust — Explanation: M_yes=4.59, M_no=3.93, d=0.613; F(1,66)=5.806, p=.019, partial eta2=0.081
+Trust — Control: M_yes=4.46, M_no=4.10, d=0.318; F(1,66)=1.824, p=.182, partial eta2=0.027
+
+Satisfaction — Explanation: M_yes=4.62, M_no=4.09, d=0.349; F(1,66)=2.066, p=.155, partial eta2=0.030
+Satisfaction — Control: M_yes=4.66, M_no=4.13, d=0.350; F(1,66)=2.098, p=.152, partial eta2=0.031
+
+Interaction hypotheses:
+Agency — Explanation x Control: F(1,66)=0.111, p=.740, partial eta2=0.002
+Transparency — Explanation x Control: F(1,66)=0.035, p=.851, partial eta2=0.001
+Personalisation — Explanation x Control: F(1,66)=0.043, p=.836, partial eta2=0.001
+
+Combined condition versus baseline (primary Tukey comparisons):
+# A tibble: 5 × 8
+  Construct         M_D   M_A Difference     d CI            p_Tukey p_FDR_Welch
+  <chr>           <dbl> <dbl>      <dbl> <dbl> <chr>         <chr>   <chr>      
+1 Trust            4.68  3.7       0.976 0.938 [0.004, 1.94… .049    .036       
+2 Satisfaction     4.93  3.86      1.07  0.722 [-0.319, 2.4… .187    .262       
+3 Transparency     5.76  4.38      1.38  1.11  [0.180, 2.58… .018    .005       
+4 Agency           5.23  4.43      0.804 0.657 [-0.356, 1.9… .271    .363       
+5 Personalisation  4.69  4.01      0.676 0.573 [-0.482, 1.8… .420    .477       
+
+=== 16. GENERATING FIGURES ===
+
+Saved marginal-effects forest plot.
+Saved D-vs-A effect-size plot.
+Saved interaction plot.
+
+=== Script 03 complete ===
+Project directory: [project root path removed for review]
+
+Tables saved:
+  09_anova_results.csv             — one-way ANOVA across samples
+  09a_normality_residuals.csv       — Shapiro-Wilk tests of ANOVA residuals
+  09b_tukey_hsd.csv                 — Tukey HSD post-hoc comparisons
+  10_levene_tests.csv               — homogeneity-of-variance checks
+  11_marginal_effect_sizes.csv       — descriptive marginal means and Cohen's d
+  11b_effect_sizes.csv               — consolidated effect-size/inference table
+  12_pairwise_comparisons.csv        — Welch pairwise comparisons across samples
+  13_pairwise_fdr.csv                — BH-corrected Welch comparisons
+  14_factorial_anova_type3.csv       — Type III 2 x 2 factorial ANOVA
+  15_additive_check.csv              — descriptive additivity check
+  16_sensitivity_anova.csv           — one-way ANOVA sensitivity analysis
+  16b_sensitivity_DA.csv             — D-vs-A sensitivity analysis
+
+Figures saved:
+  qq_<construct>.png
+  fig_marginal_effects_forest.pdf/png
+  fig_DA_comparison.pdf/png
+  fig_interaction.pdf/png
+
+Next: run Script 04 — Mediation Analysis

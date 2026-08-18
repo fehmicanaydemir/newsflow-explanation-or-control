@@ -1,0 +1,387 @@
+── Attaching core tidyverse packages ──────────────────────── tidyverse 2.0.0 ──
+✔ dplyr     1.1.4     ✔ readr     2.1.5
+✔ forcats   1.0.0     ✔ stringr   1.5.2
+✔ ggplot2   3.5.2     ✔ tibble    3.3.0
+✔ lubridate 1.9.5     ✔ tidyr     1.3.1
+✔ purrr     1.1.0     
+── Conflicts ────────────────────────────────────────── tidyverse_conflicts() ──
+✖ dplyr::filter() masks stats::filter()
+✖ dplyr::lag()    masks stats::lag()
+ℹ Use the conflicted package (<http://conflicted.r-lib.org/>) to force all conflicts to become errors
+Warning message:
+package ‘lubridate’ was built under R version 4.5.2 
+
+Attaching package: ‘jsonlite’
+
+The following object is masked from ‘package:purrr’:
+
+    flatten
+
+Loading raw data...
+Total events post-launch: 6609
+Valid sessions (completed + consented): 71
+
+Event catalogue:
+# A tibble: 20 × 2
+   event                         n
+   <chr>                     <int>
+ 1 article_seen               3012
+ 2 article_click               303
+ 3 article_read_time           303
+ 4 recommendations_fetched     113
+ 5 feed_refreshed               78
+ 6 completion_code_generated    71
+ 7 retro_consent                71
+ 8 session_start                71
+ 9 survey_complete              71
+10 task_complete                71
+11 demographics                 70
+12 survey_order                 70
+13 topics_selected              70
+14 warmup_complete              70
+15 explanation_viewed           54
+16 warmup_refresh               52
+17 history_remove               37
+18 explanation_closed           24
+19 cf_history_link_clicked       2
+20 history_restore               2
+
+Parsing survey responses...
+
+Item recovery check (n non-NA per item):
+# A tibble: 24 × 2
+   item  n_nonmissing
+   <chr>        <int>
+ 1 tr1             71
+ 2 tr2             71
+ 3 tr3             71
+ 4 tr4             71
+ 5 ss1             71
+ 6 ss2             71
+ 7 ss3             71
+ 8 ss4             71
+ 9 t1              71
+10 t2              71
+11 t3              71
+12 a1              71
+13 a2              71
+14 a3              71
+15 a4              71
+16 pp1             71
+17 pp2             71
+18 pp3             71
+19 pp4             71
+20 pp5             71
+21 nfc1            71
+22 nfc2            71
+23 att1            71
+24 att2            71
+
+Complete construct scores: 71 / 71
+
+Manipulation check pass rates by condition:
+# A tibble: 4 × 8
+  cond      n mc1_pass mc1_pct att_pass att_pct comp_e_pass comp_c_pass
+  <chr> <int>    <int> <chr>      <int> <chr>         <int>       <int>
+1 A        21       18 1800%         17 1700%             0           0
+2 B        20       17 1700%         14 1400%            18           0
+3 C        15       12 1200%         15 1500%             0          13
+4 D        15       13 1300%         13 1300%            12          15
+
+MC1 response distribution by condition:
+# A tibble: 4 × 4
+  cond     no notsure   yes
+  <chr> <int>   <int> <int>
+1 A         9       9     3
+2 B         2       1    17
+3 C         7       5     3
+4 D         1       1    13
+
+MC2 response distribution by condition:
+# A tibble: 4 × 3
+  cond     no   yes
+  <chr> <int> <int>
+1 A        19     2
+2 B        18     2
+3 C         7     8
+4 D        12     3
+
+Attention check pass rates:
+# A tibble: 4 × 4
+  att1_pass att2_pass att_pass     n
+  <lgl>     <lgl>     <lgl>    <int>
+1 FALSE     FALSE     FALSE        3
+2 FALSE     TRUE      FALSE        1
+3 TRUE      FALSE     FALSE        8
+4 TRUE      TRUE      TRUE        59
+
+Parsing demographics...
+
+Participants missing demographics entirely:
+# A tibble: 1 × 2
+  sid      cond 
+  <chr>    <chr>
+1 9ac970ca D    
+
+Participants with partial demographics (missing news_freq):
+# A tibble: 0 × 3
+# ℹ 3 variables: sid <chr>, familiarity <dbl>, english_comfort <dbl>
+
+Raw news_freq values that did not match recode:
+# A tibble: 4 × 2
+  news_freq_str     n
+  <chr>         <int>
+1 daily            31
+2 several-week     29
+3 rarely            6
+4 weekly            4
+
+Parsing behavioural events...
+
+Participants with article clicks but missing rank values:
+# A tibble: 0 × 2
+# ℹ 2 variables: sid <chr>, raw <chr>
+
+Explanation events: 78 total (viewed=54, closed=24)
+Note: viewed > closed is expected — participants may view without closing
+
+Removal events: 37 removes, 2 restores
+
+Warmup: 70 sessions with warmup_complete event
+Warmup selection summary:
+# A tibble: 1 × 4
+  M_selected SD_selected M_refreshes n_refreshed_at_all
+       <dbl>       <dbl>       <dbl>              <int>
+1       12.9         3.8        0.74                 28
+
+Joining all data...
+
+=== PARTICIPANT EXCLUSIONS ===
+Before exclusions: N = 71
+Excluded: 1 participant(s)
+  9ac970ca — condition D, failed ATT, no demographics,
+             zero engagement (n_clicks=0, n_seen=0),
+             near-ceiling survey responses
+After exclusions: N = 70
+
+Condition breakdown after exclusions:
+# A tibble: 4 × 3
+  condition     n pct  
+  <fct>     <int> <chr>
+1 A            21 30%  
+2 B            20 29%  
+3 C            15 21%  
+4 D            14 20%  
+
+df_full: N = 70
+df_mc:   N = 59 (MC1 filtered)
+df_att:  N = 59 (attention filtered)
+
+By condition (full sample):
+
+ A  B  C  D 
+21 20 15 14 
+
+By condition (MC1 filtered):
+
+ A  B  C  D 
+18 17 12 12 
+
+By condition (attention filtered):
+
+ A  B  C  D 
+17 14 15 13 
+
+=== MISSING VALUE REPORT ===
+# A tibble: 10 × 2
+   variable            n_missing
+   <chr>                   <int>
+ 1 comp_c                     41
+ 2 comp_c_pass                41
+ 3 comp_e                     36
+ 4 comp_e_pass                36
+ 5 mean_rank                   1
+ 6 first_rank                  1
+ 7 max_rank                    1
+ 8 pct_top3                    1
+ 9 pct_top5                    1
+10 clicked_article_ids         1
+
+Expected missing values (not data quality issues):
+  comp_e/comp_e_pass: NA for conditions A and C — not shown to these conditions
+  comp_c/comp_c_pass: NA for conditions A and B — not shown to these conditions
+  mean_rank etc:      NA for participants with zero article clicks
+  Demographic fields: NA for the one participant missing demographics event
+
+Participants with missing click ranks:
+# A tibble: 1 × 3
+  sid      cond  n_clicks
+  <chr>    <chr>    <int>
+1 a3622d6b D            0
+n_clicks=0 means no article clicks recorded — rank is genuinely undefined
+
+=== DEMOGRAPHICS SUMMARY ===
+
+Full sample:
+  N = 70
+  Age: M=31.2, SD=9.1, range=21-67, n=70
+
+Gender distribution:
+# A tibble: 2 × 3
+  gender     n pct  
+  <chr>  <int> <chr>
+1 female    42 60.0%
+2 male      28 40.0%
+
+Education distribution:
+# A tibble: 3 × 4
+  edu_num     n label         pct  
+    <dbl> <int> <chr>         <chr>
+1       6    26 EQF6 Bachelor 37.1%
+2       7    30 EQF7 Master   42.9%
+3       8    14 EQF8 PhD      20.0%
+
+News frequency (1=never, 5=daily): M=4.21, SD=0.90, n=70
+RS familiarity (1-7): M=4.07, SD=1.83, n=70
+English comfort (1-7): M=6.26, SD=1.15, n=70
+NFC (1-7): M=4.91, SD=1.12, n=70
+Personalisation importance (1-7): M=4.70, SD=1.21, n=70
+
+Reading style distribution:
+# A tibble: 4 × 3
+  reading_style     n pct  
+  <chr>         <int> <chr>
+1 mixed            29 41.4%
+2 broad            19 27.1%
+3 quick            12 17.1%
+4 deep             10 14.3%
+
+News type preference distribution:
+# A tibble: 4 × 3
+  news_type     n pct  
+  <chr>     <int> <chr>
+1 breaking     31 44.3%
+2 analysis     19 27.1%
+3 nopref       14 20.0%
+4 features      6 8.6% 
+
+Prior RS control experience:
+# A tibble: 4 × 3
+  prior_rs_control     n pct  
+  <chr>            <int> <chr>
+1 sometimes           36 51.4%
+2 regularly           25 35.7%
+3 never                6 8.6% 
+4 unaware              3 4.3% 
+
+=== RANDOMISATION BALANCE CHECKS ===
+
+Construct means by condition:
+# A tibble: 4 × 12
+  condition     n Trust_M Trust_SD Satisfaction_M Satisfaction_SD Transparency_M
+  <fct>     <int>   <dbl>    <dbl>          <dbl>           <dbl>          <dbl>
+1 A            21    3.7      1.18           3.86            1.51           4.38
+2 B            20    4.53     1.05           4.41            1.64           5.27
+3 C            15    4.25     1.16           4.42            1.48           4.76
+4 D            14    4.68     0.79           4.93            1.45           5.76
+  Transparency_SD Agency_M Agency_SD Person_M Person_SD
+            <dbl>    <dbl>     <dbl>    <dbl>     <dbl>
+1            1.5      4.43      1.28     4.01      1.35
+2            1.41     4.69      1.5      4.18      1.48
+3            1.37     4.77      1.04     4.39      1.17
+4            0.68     5.23      1.14     4.69      0.86
+
+Demographics by condition:
+# A tibble: 4 × 11
+  condition     n age_M age_SD pct_female edu_M news_freq_M familiarity_M
+  <fct>     <int> <dbl>  <dbl> <chr>      <dbl>       <dbl>         <dbl>
+1 A            21  33.3    9.7 62%          7          4.38          4.1 
+2 B            20  30.4   10.7 60%          6.8        3.95          4.35
+3 C            15  32.5    9.4 60%          6.7        4.27          3.53
+4 D            14  27.9    3.4 57%          6.8        4.29          4.21
+  eng_comfort_M nfc_M pers_imp_M
+          <dbl> <dbl>      <dbl>
+1          6.33  5.21       4.48
+2          6.1   4.4        5.15
+3          6     4.93       4.6 
+4          6.64  5.18       4.5 
+
+ANOVA balance checks (p > .05 = balanced):
+# A tibble: 7 × 4
+  variable            F     p balanced
+  <chr>           <dbl> <dbl> <chr>   
+1 age             1.14  0.338 OK      
+2 edu_num         0.294 0.83  OK      
+3 news_freq       0.858 0.468 OK      
+4 familiarity     0.607 0.613 OK      
+5 english_comfort 0.926 0.433 OK      
+6 NFC             2.29  0.086 OK      
+7 pers_importance 1.35  0.267 OK      
+
+Chi-square balance checks for categorical variables:
+Gender:
+  chi2=0.079, df=3, p=0.994
+Reading style:
+  chi2=15.071, df=9, p=0.089
+Warning message:
+In chisq.test(table(df_full$condition, df_full$reading_style)) :
+  Chi-squared approximation may be incorrect
+News type:
+  chi2=7.999, df=9, p=0.534
+Warning message:
+In chisq.test(table(df_full$condition, df_full$news_type)) :
+  Chi-squared approximation may be incorrect
+
+=== DATA VALIDATION SUMMARY ===
+N total:            70
+By condition: A=21, B=20, C=15, D=14
+MC1 pass:           59/70 (84.3%)
+ATT pass:           59/70 (84.3%)
+COMP-E pass (B+D):  29/34
+COMP-C pass (C+D):  27/29
+
+Construct score descriptives (full sample):
+# A tibble: 5 × 6
+  construct           M    SD   Min   Max  Miss
+  <chr>           <dbl> <dbl> <dbl> <dbl> <int>
+1 Trust            4.25  1.12  1.75   6.5     0
+2 Satisfaction     4.35  1.54  1      7       0
+3 Transparency     4.99  1.39  1      7       0
+4 Agency           4.74  1.28  1.25   7       0
+5 Personalisation  4.27  1.27  1.4    6.6     0
+
+Behavioural descriptives by condition:
+# A tibble: 4 × 8
+  condition     n exp_views removals refreshes clicks dwell_s task_s
+  <fct>     <int>     <dbl>    <dbl>     <dbl>  <dbl>   <dbl>  <dbl>
+1 A            21       0       0         1.14   4.95    0      298 
+2 B            20       1.3     0         0.75   3.6     5.62   225.
+3 C            15       0       2.2       1.73   4.93    0      418.
+4 D            14       2       0.29      0.93   3.79    1.46   252.
+
+All construct scores within valid 1-7 range. OK.
+
+Saving outputs...
+
+=== Script 01 complete ===
+Output directory:     output/
+Primary sample:       N = 70
+MC1 filtered:         N = 59
+Attention filtered:   N = 59
+
+Key objects saved:
+  df_full            — primary analysis dataframe (N=70)
+  df_mc              — MC1 filtered dataframe
+  df_att             — attention filtered dataframe
+  df_items           — item-level scores
+  events             — all parsed events
+  explanation_events — article-level explanation data
+  removal_events     — article-level removal/restore data
+  clicked_articles   — click sequences with ranks
+  seen_articles      — exposure sequences
+  warmup_summary     — warmup article selections
+  session_starts     — first event timestamps
+  dwell_data         — explanation dwell times
+  balance_results    — randomisation balance checks
+
+Next: run Script 02 — Descriptives and Reliability

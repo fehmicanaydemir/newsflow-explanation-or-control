@@ -1,0 +1,5 @@
+condition,n,mc1_pass_n,mc1_pass_pct,att1_pass_n,att2_pass_n,att_pass_n,att_pass_pct,comp_e_pass_n,comp_e_pct,comp_c_pass_n,comp_c_pct
+A,65,45,69%,63,61,59,91%,0,NaN%,0,NaN%
+B,67,52,78%,67,64,64,96%,53,80%,0,NaN%
+C,62,46,74%,62,56,56,90%,0,NaN%,52,84%
+D,64,44,69%,64,63,63,98%,47,75%,57,89%

@@ -1,0 +1,634 @@
+Mplus VERSION 9
+MUTHEN & MUTHEN
+07/23/2026  12:00 PM
+
+INPUT INSTRUCTIONS
+
+    TITLE:  EFA Newsflow
+    DATA:
+      FILE IS newsflow_data.txt;
+
+    VARIABLE:
+      names are id	has_explanation	has_control	age	education_eqf	
+      news_frequency	rs_familiarity	english_comfort	
+      nfc1	nfc2	aacr1	aacr2	aacr3	
+      personalization_importance	tr1	tr2	tr3	tr4	ss1	ss2	ss3	ss4	
+      t1	t2	t3	a1	a2	a3	a4	pp1	pp2	pp3	pp4	pp5	
+      attchk	manipchk	
+      view	remove	refresh	clicks	seen	
+      dwellsec	task_completion_seconds	mean_click_rank
+  																						
+  ;
+      USEOBSERVATIONS are attchk EQ 1 and manipchk EQ 1;
+
+      USEVARIABLES are
+      tr1	tr2	tr3	tr4	ss1	ss2	ss3	ss4	
+      t1	t2	t3	a1	a3	a4	!a2	
+      pp1	pp2	pp3	pp4	pp5
+      ;
+
+      MISSING ARE ALL (9999);
+
+      CATEGORICAL = 	tr1	tr2	tr3	tr4	ss1	ss2	ss3	ss4	
+      t1	t2	t3	a1	a3	a4	 !a2	
+      pp1	pp2	pp3	pp4	pp5
+      ;
+
+      !CLUSTER = sess_id;
+
+    !ANALYSIS: type = efa 3 5;
+
+      model:
+      trust by tr1* tr2	tr3	tr4;
+      sat by ss1* ss2	ss3	ss4;	
+      transp by t1* t2	t3;
+      agency by a1*	a3	a4;	!a2
+      pers by   pp1* pp2	pp3	pp4	pp5;
+      trust-pers@1;
+
+
+  OUTPUT:      modindices(3.84)
+
+
+
+INPUT READING TERMINATED NORMALLY
+
+
+
+EFA Newsflow
+
+SUMMARY OF ANALYSIS
+
+Number of groups                                                 1
+Number of observations                                         180
+
+Number of dependent variables                                   19
+Number of independent variables                                  0
+Number of continuous latent variables                            5
+
+Observed dependent variables
+
+  Binary and ordered categorical (ordinal)
+   TR1         TR2         TR3         TR4         SS1         SS2
+   SS3         SS4         T1          T2          T3          A1
+   A3          A4          PP1         PP2         PP3         PP4
+   PP5
+
+Continuous latent variables
+   TRUST       SAT         TRANSP      AGENCY      PERS
+
+
+Estimator                                                    WLSMV
+Maximum number of iterations                                  1000
+Convergence criterion                                    0.500D-04
+Maximum number of steepest descent iterations                   20
+Maximum number of iterations for H1                           2000
+Convergence criterion for H1                             0.100D-03
+Parameterization                                             DELTA
+Link                                                        PROBIT
+
+Input data file(s)
+  newsflow_data.txt
+
+Input data format  FREE
+
+
+SUMMARY OF DATA
+
+     Number of missing data patterns             1
+
+
+COVARIANCE COVERAGE OF DATA
+
+Minimum covariance coverage value   0.100
+
+
+     PROPORTION OF DATA PRESENT
+
+
+           Covariance Coverage
+              TR1           TR2           TR3           TR4           SS1
+              ________      ________      ________      ________      ________
+ TR1            1.000
+ TR2            1.000         1.000
+ TR3            1.000         1.000         1.000
+ TR4            1.000         1.000         1.000         1.000
+ SS1            1.000         1.000         1.000         1.000         1.000
+ SS2            1.000         1.000         1.000         1.000         1.000
+ SS3            1.000         1.000         1.000         1.000         1.000
+ SS4            1.000         1.000         1.000         1.000         1.000
+ T1             1.000         1.000         1.000         1.000         1.000
+ T2             1.000         1.000         1.000         1.000         1.000
+ T3             1.000         1.000         1.000         1.000         1.000
+ A1             1.000         1.000         1.000         1.000         1.000
+ A3             1.000         1.000         1.000         1.000         1.000
+ A4             1.000         1.000         1.000         1.000         1.000
+ PP1            1.000         1.000         1.000         1.000         1.000
+ PP2            1.000         1.000         1.000         1.000         1.000
+ PP3            1.000         1.000         1.000         1.000         1.000
+ PP4            1.000         1.000         1.000         1.000         1.000
+ PP5            1.000         1.000         1.000         1.000         1.000
+
+
+           Covariance Coverage
+              SS2           SS3           SS4           T1            T2
+              ________      ________      ________      ________      ________
+ SS2            1.000
+ SS3            1.000         1.000
+ SS4            1.000         1.000         1.000
+ T1             1.000         1.000         1.000         1.000
+ T2             1.000         1.000         1.000         1.000         1.000
+ T3             1.000         1.000         1.000         1.000         1.000
+ A1             1.000         1.000         1.000         1.000         1.000
+ A3             1.000         1.000         1.000         1.000         1.000
+ A4             1.000         1.000         1.000         1.000         1.000
+ PP1            1.000         1.000         1.000         1.000         1.000
+ PP2            1.000         1.000         1.000         1.000         1.000
+ PP3            1.000         1.000         1.000         1.000         1.000
+ PP4            1.000         1.000         1.000         1.000         1.000
+ PP5            1.000         1.000         1.000         1.000         1.000
+
+
+           Covariance Coverage
+              T3            A1            A3            A4            PP1
+              ________      ________      ________      ________      ________
+ T3             1.000
+ A1             1.000         1.000
+ A3             1.000         1.000         1.000
+ A4             1.000         1.000         1.000         1.000
+ PP1            1.000         1.000         1.000         1.000         1.000
+ PP2            1.000         1.000         1.000         1.000         1.000
+ PP3            1.000         1.000         1.000         1.000         1.000
+ PP4            1.000         1.000         1.000         1.000         1.000
+ PP5            1.000         1.000         1.000         1.000         1.000
+
+
+           Covariance Coverage
+              PP2           PP3           PP4           PP5
+              ________      ________      ________      ________
+ PP2            1.000
+ PP3            1.000         1.000
+ PP4            1.000         1.000         1.000
+ PP5            1.000         1.000         1.000         1.000
+
+
+UNIVARIATE PROPORTIONS AND COUNTS FOR CATEGORICAL VARIABLES
+
+    TR1
+      Category 1    0.022            4.000
+      Category 2    0.089           16.000
+      Category 3    0.144           26.000
+      Category 4    0.206           37.000
+      Category 5    0.294           53.000
+      Category 6    0.189           34.000
+      Category 7    0.056           10.000
+    TR2
+      Category 1    0.017            3.000
+      Category 2    0.083           15.000
+      Category 3    0.128           23.000
+      Category 4    0.211           38.000
+      Category 5    0.300           54.000
+      Category 6    0.217           39.000
+      Category 7    0.044            8.000
+    TR3
+      Category 1    0.022            4.000
+      Category 2    0.056           10.000
+      Category 3    0.128           23.000
+      Category 4    0.217           39.000
+      Category 5    0.306           55.000
+      Category 6    0.228           41.000
+      Category 7    0.044            8.000
+    TR4
+      Category 1    0.061           11.000
+      Category 2    0.072           13.000
+      Category 3    0.139           25.000
+      Category 4    0.250           45.000
+      Category 5    0.278           50.000
+      Category 6    0.156           28.000
+      Category 7    0.044            8.000
+    SS1
+      Category 1    0.022            4.000
+      Category 2    0.056           10.000
+      Category 3    0.106           19.000
+      Category 4    0.122           22.000
+      Category 5    0.322           58.000
+      Category 6    0.283           51.000
+      Category 7    0.089           16.000
+    SS2
+      Category 1    0.011            2.000
+      Category 2    0.039            7.000
+      Category 3    0.100           18.000
+      Category 4    0.122           22.000
+      Category 5    0.328           59.000
+      Category 6    0.306           55.000
+      Category 7    0.094           17.000
+    SS3
+      Category 1    0.033            6.000
+      Category 2    0.067           12.000
+      Category 3    0.100           18.000
+      Category 4    0.161           29.000
+      Category 5    0.239           43.000
+      Category 6    0.317           57.000
+      Category 7    0.083           15.000
+    SS4
+      Category 1    0.017            3.000
+      Category 2    0.017            3.000
+      Category 3    0.067           12.000
+      Category 4    0.189           34.000
+      Category 5    0.272           49.000
+      Category 6    0.317           57.000
+      Category 7    0.122           22.000
+    T1
+      Category 1    0.017            3.000
+      Category 2    0.039            7.000
+      Category 3    0.022            4.000
+      Category 4    0.083           15.000
+      Category 5    0.311           56.000
+      Category 6    0.356           64.000
+      Category 7    0.172           31.000
+    T2
+      Category 1    0.017            3.000
+      Category 2    0.033            6.000
+      Category 3    0.089           16.000
+      Category 4    0.111           20.000
+      Category 5    0.289           52.000
+      Category 6    0.322           58.000
+      Category 7    0.139           25.000
+    T3
+      Category 1    0.028            5.000
+      Category 2    0.044            8.000
+      Category 3    0.078           14.000
+      Category 4    0.133           24.000
+      Category 5    0.311           56.000
+      Category 6    0.283           51.000
+      Category 7    0.122           22.000
+    A1
+      Category 1    0.028            5.000
+      Category 2    0.094           17.000
+      Category 3    0.117           21.000
+      Category 4    0.178           32.000
+      Category 5    0.244           44.000
+      Category 6    0.278           50.000
+      Category 7    0.061           11.000
+    A3
+      Category 1    0.017            3.000
+      Category 2    0.056           10.000
+      Category 3    0.067           12.000
+      Category 4    0.211           38.000
+      Category 5    0.311           56.000
+      Category 6    0.233           42.000
+      Category 7    0.106           19.000
+    A4
+      Category 1    0.050            9.000
+      Category 2    0.133           24.000
+      Category 3    0.111           20.000
+      Category 4    0.167           30.000
+      Category 5    0.283           51.000
+      Category 6    0.183           33.000
+      Category 7    0.072           13.000
+    PP1
+      Category 1    0.011            2.000
+      Category 2    0.050            9.000
+      Category 3    0.061           11.000
+      Category 4    0.111           20.000
+      Category 5    0.378           68.000
+      Category 6    0.300           54.000
+      Category 7    0.089           16.000
+    PP2
+      Category 1    0.022            4.000
+      Category 2    0.106           19.000
+      Category 3    0.122           22.000
+      Category 4    0.139           25.000
+      Category 5    0.306           55.000
+      Category 6    0.239           43.000
+      Category 7    0.067           12.000
+    PP3
+      Category 1    0.017            3.000
+      Category 2    0.061           11.000
+      Category 3    0.089           16.000
+      Category 4    0.122           22.000
+      Category 5    0.367           66.000
+      Category 6    0.267           48.000
+      Category 7    0.078           14.000
+    PP4
+      Category 1    0.022            4.000
+      Category 2    0.044            8.000
+      Category 3    0.083           15.000
+      Category 4    0.167           30.000
+      Category 5    0.311           56.000
+      Category 6    0.294           53.000
+      Category 7    0.078           14.000
+    PP5
+      Category 1    0.022            4.000
+      Category 2    0.050            9.000
+      Category 3    0.061           11.000
+      Category 4    0.156           28.000
+      Category 5    0.361           65.000
+      Category 6    0.256           46.000
+      Category 7    0.094           17.000
+
+
+
+THE MODEL ESTIMATION TERMINATED NORMALLY
+
+
+
+MODEL FIT INFORMATION
+
+Number of Free Parameters                      143
+
+Chi-Square Test of Model Fit
+
+          Value                            167.350*
+          Degrees of Freedom                   142
+          P-Value                           0.0719
+
+*   The chi-square value for MLM, MLMV, MLR, ULSMV, WLSM and WLSMV cannot be used
+    for chi-square difference testing in the regular way.  MLM, MLR and WLSM
+    chi-square difference testing is described on the Mplus website.  MLMV, WLSMV,
+    and ULSMV difference testing is done using the DIFFTEST option.
+
+RMSEA (Root Mean Square Error Of Approximation)
+
+          Estimate                           0.031
+          90 Percent C.I.                    0.000  0.049
+          Probability RMSEA <= .05           0.958
+
+CFI/TLI
+
+          CFI                                0.999
+          TLI                                0.998
+
+Chi-Square Test of Model Fit for the Baseline Model
+
+          Value                          18938.341
+          Degrees of Freedom                   171
+          P-Value                           0.0000
+
+SRMR (Standardized Root Mean Square Residual)
+
+          Value                              0.022
+
+Optimum Function Value for Weighted Least-Squares Estimator
+
+          Value                     0.18807687D+00
+
+
+
+MODEL RESULTS
+
+                                                    Two-Tailed
+                    Estimate       S.E.  Est./S.E.    P-Value
+
+ TRUST    BY
+    TR1                0.953      0.014     69.376      0.000
+    TR2                0.919      0.014     66.676      0.000
+    TR3                0.934      0.013     72.434      0.000
+    TR4                0.802      0.029     27.851      0.000
+
+ SAT      BY
+    SS1                0.959      0.011     85.105      0.000
+    SS2                0.937      0.015     62.047      0.000
+    SS3                0.931      0.013     69.909      0.000
+    SS4                0.904      0.015     60.598      0.000
+
+ TRANSP   BY
+    T1                 0.869      0.027     32.590      0.000
+    T2                 0.883      0.024     36.957      0.000
+    T3                 0.914      0.020     45.724      0.000
+
+ AGENCY   BY
+    A1                 0.748      0.052     14.432      0.000
+    A3                 0.751      0.048     15.557      0.000
+    A4                 0.745      0.051     14.501      0.000
+
+ PERS     BY
+    PP1                0.936      0.011     84.792      0.000
+    PP2                0.892      0.019     47.624      0.000
+    PP3                0.936      0.011     85.741      0.000
+    PP4                0.953      0.010     91.896      0.000
+    PP5                0.959      0.008    119.132      0.000
+
+ SAT      WITH
+    TRUST              0.848      0.024     35.613      0.000
+
+ TRANSP   WITH
+    TRUST              0.645      0.038     16.903      0.000
+    SAT                0.678      0.035     19.354      0.000
+
+ AGENCY   WITH
+    TRUST              0.458      0.058      7.843      0.000
+    SAT                0.460      0.052      8.823      0.000
+    TRANSP             0.616      0.053     11.611      0.000
+
+ PERS     WITH
+    TRUST              0.828      0.025     33.274      0.000
+    SAT                0.875      0.019     46.756      0.000
+    TRANSP             0.656      0.041     16.042      0.000
+    AGENCY             0.438      0.060      7.280      0.000
+
+ Thresholds
+    TR1$1             -2.010      0.208     -9.683      0.000
+    TR1$2             -1.221      0.124     -9.869      0.000
+    TR1$3             -0.657      0.101     -6.498      0.000
+    TR1$4             -0.098      0.094     -1.043      0.297
+    TR1$5              0.692      0.102      6.784      0.000
+    TR1$6              1.593      0.152     10.463      0.000
+    TR2$1             -2.128      0.230     -9.245      0.000
+    TR2$2             -1.282      0.127    -10.058      0.000
+    TR2$3             -0.746      0.104     -7.209      0.000
+    TR2$4             -0.154      0.094     -1.639      0.101
+    TR2$5              0.640      0.101      6.354      0.000
+    TR2$6              1.701      0.164     10.394      0.000
+    TR3$1             -2.010      0.208     -9.683      0.000
+    TR3$2             -1.420      0.137    -10.353      0.000
+    TR3$3             -0.822      0.106     -7.766      0.000
+    TR3$4             -0.196      0.094     -2.086      0.037
+    TR3$5              0.606      0.100      6.065      0.000
+    TR3$6              1.701      0.164     10.394      0.000
+    TR4$1             -1.546      0.148    -10.461      0.000
+    TR4$2             -1.111      0.118     -9.437      0.000
+    TR4$3             -0.606      0.100     -6.065      0.000
+    TR4$4              0.056      0.093      0.596      0.551
+    TR4$5              0.842      0.106      7.903      0.000
+    TR4$6              1.701      0.164     10.394      0.000
+    SS1$1             -2.010      0.208     -9.683      0.000
+    SS1$2             -1.420      0.137    -10.353      0.000
+    SS1$3             -0.903      0.109     -8.308      0.000
+    SS1$4             -0.508      0.098     -5.192      0.000
+    SS1$5              0.326      0.095      3.423      0.001
+    SS1$6              1.348      0.132     10.222      0.000
+    SS2$1             -2.287      0.267     -8.550      0.000
+    SS2$2             -1.645      0.158    -10.443      0.000
+    SS2$3             -1.036      0.114     -9.080      0.000
+    SS2$4             -0.606      0.100     -6.065      0.000
+    SS2$5              0.253      0.095      2.681      0.007
+    SS2$6              1.314      0.130     10.144      0.000
+    SS3$1             -1.834      0.180    -10.175      0.000
+    SS3$2             -1.282      0.127    -10.058      0.000
+    SS3$3             -0.842      0.106     -7.903      0.000
+    SS3$4             -0.355      0.096     -3.719      0.000
+    SS3$5              0.253      0.095      2.681      0.007
+    SS3$6              1.383      0.134     10.292      0.000
+    SS4$1             -2.128      0.230     -9.245      0.000
+    SS4$2             -1.834      0.180    -10.175      0.000
+    SS4$3             -1.282      0.127    -10.058      0.000
+    SS4$4             -0.557      0.099     -5.630      0.000
+    SS4$5              0.154      0.094      1.639      0.101
+    SS4$6              1.164      0.120      9.661      0.000
+    T1$1              -2.128      0.230     -9.245      0.000
+    T1$2              -1.593      0.152    -10.463      0.000
+    T1$3              -1.420      0.137    -10.353      0.000
+    T1$4              -0.990      0.112     -8.830      0.000
+    T1$5              -0.070      0.093     -0.745      0.456
+    T1$6               0.945      0.110      8.572      0.000
+    T2$1              -2.128      0.230     -9.245      0.000
+    T2$2              -1.645      0.158    -10.443      0.000
+    T2$3              -1.085      0.116     -9.321      0.000
+    T2$4              -0.674      0.102     -6.641      0.000
+    T2$5               0.098      0.094      1.043      0.297
+    T2$6               1.085      0.116      9.321      0.000
+    T3$1              -1.915      0.192     -9.976      0.000
+    T3$2              -1.459      0.140    -10.403      0.000
+    T3$3              -1.036      0.114     -9.080      0.000
+    T3$4              -0.573      0.099     -5.775      0.000
+    T3$5               0.239      0.094      2.532      0.011
+    T3$6               1.164      0.120      9.661      0.000
+    A1$1              -1.915      0.192     -9.976      0.000
+    A1$2              -1.164      0.120     -9.661      0.000
+    A1$3              -0.710      0.102     -6.926      0.000
+    A1$4              -0.210      0.094     -2.235      0.025
+    A1$5               0.415      0.096      4.310      0.000
+    A1$6               1.546      0.148     10.461      0.000
+    A3$1              -2.128      0.230     -9.245      0.000
+    A3$2              -1.459      0.140    -10.403      0.000
+    A3$3              -1.085      0.116     -9.321      0.000
+    A3$4              -0.385      0.096     -4.015      0.000
+    A3$5               0.415      0.096      4.310      0.000
+    A3$6               1.251      0.125      9.967      0.000
+    A4$1              -1.645      0.158    -10.443      0.000
+    A4$2              -0.903      0.109     -8.308      0.000
+    A4$3              -0.540      0.099     -5.484      0.000
+    A4$4              -0.098      0.094     -1.043      0.297
+    A4$5               0.657      0.101      6.498      0.000
+    A4$6               1.459      0.140     10.403      0.000
+    PP1$1             -2.287      0.267     -8.550      0.000
+    PP1$2             -1.546      0.148    -10.461      0.000
+    PP1$3             -1.164      0.120     -9.661      0.000
+    PP1$4             -0.728      0.103     -7.068      0.000
+    PP1$5              0.282      0.095      2.978      0.003
+    PP1$6              1.348      0.132     10.222      0.000
+    PP2$1             -2.010      0.208     -9.683      0.000
+    PP2$2             -1.137      0.119     -9.551      0.000
+    PP2$3             -0.674      0.102     -6.641      0.000
+    PP2$4             -0.282      0.095     -2.978      0.003
+    PP2$5              0.508      0.098      5.192      0.000
+    PP2$6              1.501      0.144     10.440      0.000
+    PP3$1             -2.128      0.230     -9.245      0.000
+    PP3$2             -1.420      0.137    -10.353      0.000
+    PP3$3             -0.967      0.111     -8.702      0.000
+    PP3$4             -0.557      0.099     -5.630      0.000
+    PP3$5              0.400      0.096      4.162      0.000
+    PP3$6              1.420      0.137     10.353      0.000
+    PP4$1             -2.010      0.208     -9.683      0.000
+    PP4$2             -1.501      0.144    -10.440      0.000
+    PP4$3             -1.036      0.114     -9.080      0.000
+    PP4$4             -0.477      0.097     -4.899      0.000
+    PP4$5              0.326      0.095      3.423      0.001
+    PP4$6              1.420      0.137     10.353      0.000
+    PP5$1             -2.010      0.208     -9.683      0.000
+    PP5$2             -1.459      0.140    -10.403      0.000
+    PP5$3             -1.111      0.118     -9.437      0.000
+    PP5$4             -0.557      0.099     -5.630      0.000
+    PP5$5              0.385      0.096      4.015      0.000
+    PP5$6              1.314      0.130     10.144      0.000
+
+ Variances
+    TRUST              1.000      0.000    999.000    999.000
+    SAT                1.000      0.000    999.000    999.000
+    TRANSP             1.000      0.000    999.000    999.000
+    AGENCY             1.000      0.000    999.000    999.000
+    PERS               1.000      0.000    999.000    999.000
+
+
+QUALITY OF NUMERICAL RESULTS
+
+     Condition Number for the Information Matrix              0.533E-03
+       (ratio of smallest to largest eigenvalue)
+
+
+R-SQUARE
+
+    Observed                   Residual
+    Variable        Estimate   Variance
+
+    TR1                0.909      0.091
+    TR2                0.845      0.155
+    TR3                0.872      0.128
+    TR4                0.644      0.356
+    SS1                0.920      0.080
+    SS2                0.877      0.123
+    SS3                0.867      0.133
+    SS4                0.818      0.182
+    T1                 0.755      0.245
+    T2                 0.781      0.219
+    T3                 0.835      0.165
+    A1                 0.560      0.440
+    A3                 0.564      0.436
+    A4                 0.556      0.444
+    PP1                0.875      0.125
+    PP2                0.796      0.204
+    PP3                0.877      0.123
+    PP4                0.909      0.091
+    PP5                0.919      0.081
+
+
+MODEL MODIFICATION INDICES
+
+NOTE:  Modification indices for direct effects of observed dependent variables
+regressed on covariates and residual covariances among observed dependent
+variables may not be included.  To include these, request MODINDICES (ALL).
+
+Minimum M.I. value for printing the modification index     3.840
+
+                                   M.I.     E.P.C.  Std E.P.C.  StdYX E.P.C.
+
+BY Statements
+
+TRUST    BY PP2                    5.581     0.157      0.157        0.157
+TRUST    BY PP5                   11.194    -0.222     -0.222       -0.222
+SAT      BY TR1                    6.837     0.206      0.206        0.206
+SAT      BY TR4                    4.430    -0.191     -0.191       -0.191
+SAT      BY PP5                    5.423    -0.173     -0.173       -0.173
+PERS     BY SS3                    4.121    -0.170     -0.170       -0.170
+
+ON/BY Statements
+
+PERS     ON PERS     /
+PERS     BY PERS                 999.000     0.000      0.000        0.000
+
+
+DIAGRAM INFORMATION
+
+  Use View Diagram under the Diagram menu in the Mplus Editor to view the diagram.
+  If running Mplus from the Mplus Diagrammer, the diagram opens automatically.
+
+  Diagram output
+    [file path removed for review]
+
+     Beginning Time:  12:00:24
+        Ending Time:  12:00:25
+       Elapsed Time:  00:00:01
+
+
+
+MUTHEN & MUTHEN
+3463 Stoner Ave.
+Los Angeles, CA  90066
+
+Tel: (310) 391-9971
+Fax: (310) 391-8971
+Web: www.StatModel.com
+Support: Support@StatModel.com
+
+Copyright (c) 1998-2025 Muthen & Muthen

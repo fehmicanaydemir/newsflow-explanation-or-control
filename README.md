@@ -1,0 +1,51 @@
+# NewsFlow — Reproducibility Repository
+
+This repository accompanies the IUI submission *"NewsFlow: Is it Explanation or Control? An Experimental Study of Counterfactual Explanations and User Control in News Recommender Systems"*. It contains the study interfaces, backend code, and analysis scripts for both the pilot study and the main study, along with aggregate result tables and console logs confirming that the analysis code reproduces the numbers reported in the paper.
+
+## What's included
+
+- **`pilot/`**, **`main_study/`** — the study web application (frontend + backend) for each study
+- **`analysis/`** — R scripts implementing the reported statistical analyses
+- **`results/`** — aggregate/summary output tables and console logs from running the analysis scripts, provided so reviewers can verify reported numbers without needing raw data
+
+## What's NOT included, and why
+
+Raw participant-level data is not included in this repository, in line with participant privacy commitments made during data collection (GDPR). This repository provides:
+1. The complete analysis code used to process that data
+2. Aggregate, non-identifying output (condition-level means, model fit statistics, reliability coefficients, etc.) confirming the code produces the reported results
+
+All analysis scripts were verified to run end-to-end against the actual study data prior to this repository's creation; the `results/*/console_logs/` folders contain the real console output from those runs.
+
+## Pilot Study
+
+| Script | Purpose | Corresponds to |
+|---|---|---|
+| `analysis/pilot/01_data_preparation.R` | Loads raw event logs, parses survey responses, scores composite constructs, applies exclusion criteria | Section 4.1 (Recruitment, N=70) |
+| `analysis/pilot/02_anova_pairwise_comparisons.R` | One-way ANOVA, Shapiro-Wilk/Levene assumption checks, Tukey HSD post-hoc, Benjamini-Hochberg FDR correction, 2×2 factorial ANOVA | Section 4.2 (Randomization Check, Manipulation Checks, Main Analyses); Tables 2, 3, 4 |
+
+## Main Study
+
+| Script | Purpose | Corresponds to |
+|---|---|---|
+| `analysis/main_study/01_data_preparation.R` | Loads raw event logs, parses survey responses, scores composite constructs (N=258) | Section 5.1.6 (Recruitment) |
+| `analysis/main_study/02_descriptives_reliability.R` | Demographics, randomization balance checks, reliability (Cronbach's α), AVE, convergent/discriminant validity, MC1/MC2 self-report vs. behavioral validation, WHY-E/WHY-C branching-reason analysis | Section 5.2.1–5.2.2 (Preliminary Analyses) |
+| `analysis/main_study/04_structural_model.R` | Final structural equation model (WLSMV), plus two reported robustness checks (direct Agency paths; Control × Warm-up moderation) | Section 5.2.3 (Structural Model); Appendix (robustness checks) |
+| `analysis/main_study/mplus/` | Mplus input/output for the reported EFA and CFA | Appendix (EFA/CFA) |
+
+## Running the pipeline
+
+Each R script auto-detects its data location via a relative path, or (for `02_anova_pairwise_comparisons.R`) via project-root auto-detection. To reproduce the analysis from raw data:
+
+1. Place the raw event-log CSV in `raw_data/` (not included in this repo — contact the authors for access under an appropriate data-sharing agreement)
+2. Run scripts in numerical order within each study's `analysis/` subfolder
+3. Output will be written to `output/` (gitignored)
+
+## Key methodological notes
+
+- **A2 item exclusion**: The Agency construct's fourth item (A2) was included in the pilot study (4-item scale) but excluded from the main study's Agency composite (3-item scale) following EFA evidence of a cross-loading (see `analysis/main_study/mplus/EFA.inp`/`efa.out`). This is a deliberate, evidence-based difference between the two studies, not an inconsistency.
+- **Personalisation exclusion from the SEM**: Personalisation was measured in both studies but excluded from the main study's structural model due to high inter-factor correlations with Satisfaction and Trust in the CFA (see `analysis/main_study/mplus/CFA.inp`/`cfa.out`).
+- **Pilot-to-main-study changes**: Several methodological refinements were made between the pilot and main study based on pilot findings, including counterfactual explanation profile normalization, a branching reason-item (WHY-C) to disambiguate non-use from non-comprehension of the removal feature, and server-side condition-assignment balancing. These are documented in the paper's methods sections.
+
+## Contact
+
+Questions about this repository or requests for raw-data access under an appropriate agreement can be directed to the corresponding author (see paper for contact details).

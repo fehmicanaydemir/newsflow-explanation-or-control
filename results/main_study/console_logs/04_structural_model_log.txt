@@ -1,0 +1,149 @@
+── Attaching core tidyverse packages ──────────────────────── tidyverse 2.0.0 ──
+✔ dplyr     1.1.4     ✔ readr     2.1.5
+✔ forcats   1.0.0     ✔ stringr   1.5.2
+✔ ggplot2   3.5.2     ✔ tibble    3.3.0
+✔ lubridate 1.9.5     ✔ tidyr     1.3.1
+✔ purrr     1.1.0     
+── Conflicts ────────────────────────────────────────── tidyverse_conflicts() ──
+✖ dplyr::filter() masks stats::filter()
+✖ dplyr::lag()    masks stats::lag()
+ℹ Use the conflicted package (<http://conflicted.r-lib.org/>) to force all conflicts to become errors
+Warning message:
+package ‘lubridate’ was built under R version 4.5.2 
+This is lavaan 0.6-21
+lavaan is FREE software! Please report any bugs.
+Warning message:
+package ‘lavaan’ was built under R version 4.5.2 
+Filtered sample (att_pass & mc1_pass): N = 180
+
+--- Main Model ---
+Converged: TRUE | N used: 180
+Fit indices:
+ chisq.scaled     df.scaled pvalue.scaled    cfi.scaled    tli.scaled 
+      154.152       153.000         0.459         1.000         1.000 
+ rmsea.scaled          srmr 
+        0.006         0.031 
+
+--- Structural paths ---
+# A tibble: 21 × 7
+   lhs    op    rhs                  est std.all    se pvalue
+   <chr>  <chr> <chr>              <dbl>   <dbl> <dbl>  <dbl>
+ 1 agency ~     expl_c             0.43    0.194 0.194  0.027
+ 2 agency ~     contr_c            0.091   0.041 0.184  0.622
+ 3 agency ~     contXexp           0.483   0.109 0.359  0.178
+ 4 agency ~     refresh_combined   0.252   0.384 0.085  0.003
+ 5 agency ~     contXref          -0.338  -0.26  0.176  0.054
+ 6 agency ~     explXref           0.026   0.019 0.169  0.876
+ 7 agency ~     warmup_selected_z  0.281   0.253 0.095  0.003
+ 8 transp ~     agency             0.829   0.641 0.12   0    
+ 9 transp ~     expl_c             0.362   0.126 0.215  0.091
+10 transp ~     contr_c           -0.551  -0.192 0.211  0.009
+11 transp ~     contXexp          -0.296  -0.051 0.431  0.492
+12 transp ~     refresh_combined  -0.027  -0.031 0.107  0.802
+13 transp ~     contXref          -0.301  -0.179 0.207  0.146
+14 transp ~     explXref           0.417   0.237 0.165  0.012
+15 transp ~     warmup_selected_z  0.028   0.019 0.092  0.764
+16 sat    ~     transp             0.719   0.71  0.081  0    
+17 sat    ~     expl_c            -0.378  -0.13  0.168  0.024
+18 sat    ~     contr_c           -0.103  -0.035 0.178  0.563
+19 sat    ~     contXexp          -0.652  -0.112 0.297  0.028
+20 sat    ~     warmup_selected_z  0.143   0.099 0.087  0.099
+21 trust  ~     transp             0.621   0.666 0.072  0    
+
+--- Indirect effects ---
+# A tibble: 12 × 8
+   lhs                   est std.all    se pvalue sig   ci.lower ci.upper
+   <chr>               <dbl>   <dbl> <dbl>  <dbl> <chr>    <dbl>    <dbl>
+ 1 sat_ind_expl        0.517   0.178 0.172  0.003 "**"     0.179    0.855
+ 2 sat_ind_contr      -0.342  -0.118 0.178  0.055 "."     -0.691    0.007
+ 3 sat_ind_contXexp    0.075   0.013 0.332  0.822 ""      -0.576    0.726
+ 4 sat_ind_refresh     0.131   0.152 0.095  0.167 ""      -0.055    0.317
+ 5 sat_ind_contXref   -0.417  -0.246 0.188  0.027 "*"     -0.786   -0.049
+ 6 sat_ind_explXref    0.315   0.178 0.137  0.022 "*"      0.046    0.585
+ 7 trust_ind_expl      0.446   0.167 0.152  0.003 "**"     0.148    0.745
+ 8 trust_ind_contr    -0.295  -0.11  0.156  0.058 "."     -0.601    0.011
+ 9 trust_ind_contXexp  0.065   0.012 0.287  0.822 ""      -0.497    0.626
+10 trust_ind_refresh   0.113   0.143 0.082  0.169 ""      -0.048    0.274
+11 trust_ind_contXref -0.36   -0.23  0.164  0.028 "*"     -0.683   -0.038
+12 trust_ind_explXref  0.272   0.166 0.116  0.019 "*"      0.045    0.5  
+
+--- Total effects on Satisfaction ---
+# A tibble: 3 × 8
+  lhs                   est std.all    se pvalue sig   ci.lower ci.upper
+  <chr>               <dbl>   <dbl> <dbl>  <dbl> <chr>    <dbl>    <dbl>
+1 total_sat_expl      0.139   0.048 0.226  0.538 ""      -0.304    0.582
+2 total_sat_contr    -0.445  -0.153 0.253  0.078 "."     -0.941    0.051
+3 total_sat_contXexp -0.577  -0.099 0.45   0.2   ""      -1.46     0.305
+
+--- Agency Robustness Check (direct paths added) ---
+Converged: TRUE | N used: 180
+Fit indices:
+ chisq.scaled     df.scaled pvalue.scaled    cfi.scaled    tli.scaled 
+      152.306       151.000         0.455         1.000         1.000 
+ rmsea.scaled          srmr 
+        0.007         0.029 
+
+--- Key test: direct Agency -> Satisfaction / Trust paths ---
+# A tibble: 2 × 7
+  lhs   rhs      est std.all    se pvalue sig  
+  <chr> <chr>  <dbl>   <dbl> <dbl>  <dbl> <chr>
+1 sat   agency 0.063   0.048 0.092  0.496 ""   
+2 trust agency 0.124   0.104 0.097  0.201 ""   
+
+--- Nested comparison: Main Model vs. Agency Robustness Check ---
+
+Scaled Chi-Squared Difference Test (method = “satorra.2000”)
+
+lavaan->lavTestLRT():  
+   lavaan NOTE: The “Chisq” column contains standard test statistics, not the 
+   robust test that should be reported per model. A robust difference test is 
+   a function of two standard (not robust) statistics.
+
+                   Df AIC BIC  Chisq Chisq diff    RMSEA Df diff Pr(>Chisq)
+fit_agency_direct 151         75.604                                       
+fit_main          153         78.566     1.8214 0.051705       2     0.4022
+
+--- Control x Warm-up Moderation (free) ---
+Converged: TRUE | N used: 180
+Fit indices:
+ chisq.scaled     df.scaled pvalue.scaled    cfi.scaled    tli.scaled 
+      156.541       164.000         0.649         1.000         1.000 
+ rmsea.scaled          srmr 
+        0.000         0.031 
+
+--- Control x Warm-up interaction (key test) ---
+# A tibble: 3 × 7
+  lhs    rhs             est std.all    se pvalue sig  
+  <chr>  <chr>         <dbl>   <dbl> <dbl>  <dbl> <chr>
+1 agency contrXwarmup  0.495   0.217 0.197  0.012 "*"  
+2 transp contrXwarmup -0.058  -0.02  0.203  0.775 ""   
+3 sat    contrXwarmup  0.094   0.033 0.192  0.624 ""   
+
+--- Control x Warm-up Moderation (restricted, contrXwarmup = 0) ---
+Converged: TRUE | N used: 180
+Fit indices:
+ chisq.scaled     df.scaled pvalue.scaled    cfi.scaled    tli.scaled 
+      172.995       167.000         0.359         0.999         1.000 
+ rmsea.scaled          srmr 
+        0.014         0.031 
+
+--- Nested comparison: free vs. restricted (the reported finding) ---
+
+Scaled Chi-Squared Difference Test (method = “satorra.2000”)
+
+lavaan->lavTestLRT():  
+   lavaan NOTE: The “Chisq” column contains standard test statistics, not the 
+   robust test that should be reported per model. A robust difference test is 
+   a function of two standard (not robust) statistics.
+
+                             Df AIC BIC   Chisq Chisq diff   RMSEA Df diff
+fit_contrXwarmup            164          77.643                           
+fit_contrXwarmup_restricted 167         100.983     7.1852 0.19408       3
+                            Pr(>Chisq)  
+fit_contrXwarmup                        
+fit_contrXwarmup_restricted    0.06622 .
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+=== Done ===

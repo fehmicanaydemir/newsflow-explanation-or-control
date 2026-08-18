@@ -1,0 +1,43 @@
+# ============================================================
+# Raw participant data — never commit, regardless of location.
+# This repo contains only aggregate/summary results (see results/).
+# Individual-level data is excluded per participant privacy/GDPR.
+# ============================================================
+raw_data/
+**/raw_data/
+output/
+**/output/
+*.rds
+data/*.csv
+!results/**/*.csv
+
+# ============================================================
+# OS / editor artifacts
+# ============================================================
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+
+# ============================================================
+# R session / project files
+# ============================================================
+.Rhistory
+.RData
+.Rproj.user/
+*.Rproj
+
+# ============================================================
+# Python cache (if any helper scripts are added later)
+# ============================================================
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# ============================================================
+# Local environment files
+# ============================================================
+.env
+.env.local

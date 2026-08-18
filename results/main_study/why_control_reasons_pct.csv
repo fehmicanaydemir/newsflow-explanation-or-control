@@ -1,0 +1,18 @@
+branch,reason_code,n_selected,n_respondents,reason_label,pct
+Did not remove (MC2 = no),satisfied_as_is,48,96,I was satisfied with my recommendations as they were,50
+Did not remove (MC2 = no),focused_reading,27,96,I was mainly focused on reading the articles themselves,28.1
+Did not remove (MC2 = no),unsure_why_remove,19,96,I wasn't sure why I would want to remove something I had already picked myself,19.8
+Did not remove (MC2 = no),not_notice,15,96,I didn't notice this feature was available,15.6
+Did not remove (MC2 = no),not_useful,15,96,I didn't think it would be useful to me,15.6
+Did not remove (MC2 = no),button_unclear,14,96,The button didn't seem clear or obvious to me,14.6
+Did not remove (MC2 = no),didnt_want_undo,14,96,I didn't want to undo a choice I'd already made,14.6
+Did not remove (MC2 = no),worried_worse,11,96,I was worried removing something might make my recommendations worse,11.5
+Did not remove (MC2 = no),forgot,6,96,I forgot the feature was there,6.2
+Did not remove (MC2 = no),no_particular_reason,6,96,No particular reason,6.2
+Did not remove (MC2 = no),too_much_effort,6,96,It seemed like it would take too much time or effort,6.2
+Did not remove (MC2 = no),other,2,96,Other,2.1
+Removed articles (MC2 = yes),test_change,14,28,I wanted to see if it would change my recommendations,50
+Removed articles (MC2 = yes),more_control,11,28,I wanted more control over what I was being shown,39.3
+Removed articles (MC2 = yes),curiosity,9,28,"I clicked it out of curiosity, to see what would happen",32.1
+Removed articles (MC2 = yes),no_longer_relevant,9,28,An article I had picked earlier no longer felt relevant,32.1
+Removed articles (MC2 = yes),no_longer_wanted_topic,9,28,I no longer wanted that topic recommended to me,32.1

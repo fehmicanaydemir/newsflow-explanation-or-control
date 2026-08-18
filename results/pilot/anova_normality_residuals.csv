@@ -1,0 +1,6 @@
+Construct,SW_W_residuals,SW_p_residuals,max_abs_std_residual,n_abs_std_residual_gt3
+Trust,0.98556,0.601177,2.177617,0
+Satisfaction,0.960456,0.02653,1.95388,0
+Transparency,0.946477,0.004762,2.797344,0
+Agency,0.941279,0.002601,2.765122,0
+Personalisation,0.973692,0.147278,2.24003,0

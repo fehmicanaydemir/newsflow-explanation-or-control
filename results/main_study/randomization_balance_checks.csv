@@ -1,0 +1,10 @@
+variable,F,p,balanced
+age,0.734,0.532,OK
+edu_num,1.573,0.196,OK
+news_freq,0.545,0.652,OK
+familiarity,0.399,0.754,OK
+english_comfort,0.246,0.864,OK
+NFC,0.545,0.652,OK
+pers_importance,0.309,0.819,OK
+aacr,0.244,0.865,OK
+mc3,0.95,0.417,OK

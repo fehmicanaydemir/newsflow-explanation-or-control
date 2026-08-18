@@ -1,0 +1,3 @@
+branch,n_eligible,n_responded,pct_responded
+Did not remove (MC2 = no),98,96,98
+Removed articles (MC2 = yes),28,28,100
