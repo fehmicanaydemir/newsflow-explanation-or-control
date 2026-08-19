@@ -242,6 +242,34 @@ Combined condition versus baseline (primary Tukey comparisons):
 Saved marginal-effects forest plot.
 Saved D-vs-A effect-size plot.
 Saved interaction plot.
+=== 16.5. DESCRIPTIVE COMPARISON ACROSS CONDITIONS ===
+
+Descriptive means by construct and condition:
+# A tibble: 20 × 6
+   Construct       Condition        n     M    SD CI          
+   <fct>           <fct>        <int> <dbl> <dbl> <chr>       
+ 1 Agency          Baseline        21  4.43  1.28 [3.85, 5.01]
+ 2 Agency          Explanations    20  4.69  1.5  [3.98, 5.39]
+ 3 Agency          Control         15  4.77  1.04 [4.19, 5.34]
+ 4 Agency          Both            14  5.23  1.14 [4.58, 5.89]
+ 5 Personalisation Baseline        21  4.01  1.35 [3.40, 4.62]
+ 6 Personalisation Explanations    20  4.18  1.48 [3.49, 4.87]
+ 7 Personalisation Control         15  4.39  1.17 [3.74, 5.04]
+ 8 Personalisation Both            14  4.69  0.86 [4.19, 5.18]
+ 9 Satisfaction    Baseline        21  3.86  1.51 [3.17, 4.54]
+10 Satisfaction    Explanations    20  4.41  1.64 [3.65, 5.18]
+11 Satisfaction    Control         15  4.42  1.48 [3.60, 5.24]
+12 Satisfaction    Both            14  4.93  1.45 [4.09, 5.77]
+13 Transparency    Baseline        21  4.38  1.5  [3.70, 5.06]
+14 Transparency    Explanations    20  5.27  1.41 [4.61, 5.93]
+15 Transparency    Control         15  4.76  1.37 [4.00, 5.51]
+16 Transparency    Both            14  5.76  0.68 [5.37, 6.16]
+17 Trust           Baseline        21  3.7   1.18 [3.17, 4.24]
+18 Trust           Explanations    20  4.53  1.05 [4.03, 5.02]
+19 Trust           Control         15  4.25  1.16 [3.61, 4.89]
+20 Trust           Both            14  4.68  0.79 [4.22, 5.13]
+
+Saved descriptive means plot: fig_descriptive_means.pdf/png
 
 === Script 03 complete ===
 Project directory: [project root path removed for review]
@@ -259,11 +287,11 @@ Tables saved:
   15_additive_check.csv              — descriptive additivity check
   16_sensitivity_anova.csv           — one-way ANOVA sensitivity analysis
   16b_sensitivity_DA.csv             — D-vs-A sensitivity analysis
+  17_descriptive_means_by_condition.csv — construct means/SDs/CIs by condition
 
 Figures saved:
   qq_<construct>.png
   fig_marginal_effects_forest.pdf/png
   fig_DA_comparison.pdf/png
   fig_interaction.pdf/png
-
-Next: run Script 04 — Mediation Analysis
+  fig_descriptive_means.pdf/png

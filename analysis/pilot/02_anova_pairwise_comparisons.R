@@ -1730,6 +1730,123 @@ ggsave(
 cat("Saved interaction plot.\n")
 
 # ============================================================
+# 16.5. DESCRIPTIVE COMPARISON ACROSS CONDITIONS
+#       (for reporting purposes: supervisor requested a descriptive
+#       summary figure for the paper's pilot section, in place of
+#       inferential ANOVA reporting there — the ANOVA analyses above
+#       are retained in this script and remain available for
+#       supplementary/robustness reporting if needed.)
+# ============================================================
+
+cat("=== 16.5. DESCRIPTIVE COMPARISON ACROSS CONDITIONS ===\n\n")
+
+descriptive_means <- df_full %>%
+  select(condition, all_of(CONSTRUCT_LIST)) %>%
+  pivot_longer(
+    cols = all_of(CONSTRUCT_LIST),
+    names_to = "Construct",
+    values_to = "score"
+  ) %>%
+  group_by(Construct, condition) %>%
+  summarise(
+    n  = sum(!is.na(score)),
+    M  = mean(score, na.rm = TRUE),
+    SD = sd(score, na.rm = TRUE),
+    SE = SD / sqrt(n),
+    CI_low  = M - qt(0.975, df = n - 1) * SE,
+    CI_high = M + qt(0.975, df = n - 1) * SE,
+    .groups = "drop"
+  ) %>%
+  mutate(
+    Construct = factor(Construct, levels = CONSTRUCT_LIST),
+    condition_label = factor(
+      COND_LABELS[as.character(condition)],
+      levels = COND_LABELS[CONDITIONS]
+    )
+  )
+
+cat("Descriptive means by construct and condition:\n")
+print(
+  descriptive_means %>%
+    transmute(
+      Construct,
+      Condition = condition_label,
+      n,
+      M = round(M, 2),
+      SD = round(SD, 2),
+      CI = sprintf("[%.2f, %.2f]", CI_low, CI_high)
+    ),
+  n = Inf
+)
+
+write_results_csv(
+  descriptive_means,
+  "17_descriptive_means_by_condition.csv"
+)
+
+# ---- Figure: grouped bar chart, constructs x conditions ----
+
+fig_descriptive_means <- ggplot(
+  descriptive_means,
+  aes(
+    x = Construct,
+    y = M,
+    fill = condition_label
+  )
+) +
+  geom_col(
+    position = position_dodge(width = 0.75),
+    width = 0.7,
+    color = "black",
+    linewidth = 0.3
+  ) +
+  geom_errorbar(
+    aes(ymin = CI_low, ymax = CI_high),
+    position = position_dodge(width = 0.75),
+    width = 0.2,
+    linewidth = 0.5
+  ) +
+  scale_fill_manual(
+    values = CONDITION_COLORS,
+    name = "Condition"
+  ) +
+  coord_cartesian(ylim = c(1, 7.5)) +
+  labs(
+    title = "Construct Means by Condition",
+    subtitle = "Error bars show 95% confidence intervals.",
+    x = NULL,
+    y = "Mean score (1-7 scale)"
+  ) +
+  theme_newsflow +
+  theme(
+    legend.position = "bottom",
+    axis.text.x = element_text(angle = 0)
+  )
+
+ggsave(
+  file.path(FIGURE_DIR, "fig_descriptive_means.pdf"),
+  fig_descriptive_means,
+  width = 9,
+  height = 5.5,
+  device = "pdf"
+)
+
+ggsave(
+  file.path(FIGURE_DIR, "fig_descriptive_means.png"),
+  fig_descriptive_means,
+  width = 9,
+  height = 5.5,
+  dpi = 300
+)
+
+cat("\nSaved descriptive means plot: fig_descriptive_means.pdf/png\n")
+
+saveRDS(
+  descriptive_means,
+  file.path(DATA_DIR, "descriptive_means.rds")
+)
+
+# ============================================================
 # 17. SAVE ANALYSIS OBJECTS
 # ============================================================
 
@@ -1828,11 +1945,12 @@ cat("  14_factorial_anova_type3.csv       — Type III 2 x 2 factorial ANOVA\n")
 cat("  15_additive_check.csv              — descriptive additivity check\n")
 cat("  16_sensitivity_anova.csv           — one-way ANOVA sensitivity analysis\n")
 cat("  16b_sensitivity_DA.csv             — D-vs-A sensitivity analysis\n")
+cat("  17_descriptive_means_by_condition.csv — construct means/SDs/CIs by condition\n")
 
 cat("\nFigures saved:\n")
 cat("  qq_<construct>.png\n")
 cat("  fig_marginal_effects_forest.pdf/png\n")
 cat("  fig_DA_comparison.pdf/png\n")
 cat("  fig_interaction.pdf/png\n")
+cat("  fig_descriptive_means.pdf/png\n")
 
-cat("\nNext: run Script 04 — Mediation Analysis\n")
