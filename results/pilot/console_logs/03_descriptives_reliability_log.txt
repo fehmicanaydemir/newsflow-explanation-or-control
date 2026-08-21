@@ -1,0 +1,999 @@
+── Attaching core tidyverse packages ──────────────────────── tidyverse 2.0.0 ──
+✔ dplyr     1.1.4     ✔ readr     2.1.5
+✔ forcats   1.0.0     ✔ stringr   1.5.2
+✔ ggplot2   3.5.2     ✔ tibble    3.3.0
+✔ lubridate 1.9.5     ✔ tidyr     1.3.1
+✔ purrr     1.1.0     
+── Conflicts ────────────────────────────────────────── tidyverse_conflicts() ──
+✖ dplyr::filter() masks stats::filter()
+✖ dplyr::lag()    masks stats::lag()
+ℹ Use the conflicted package (<http://conflicted.r-lib.org/>) to force all conflicts to become errors
+Warning message:
+package ‘lubridate’ was built under R version 4.5.2 
+
+Attaching package: ‘psych’
+
+The following objects are masked from ‘package:ggplot2’:
+
+    %+%, alpha
+
+Warning message:
+package ‘psych’ was built under R version 4.5.2 
+
+Attaching package: ‘effectsize’
+
+The following object is masked from ‘package:psych’:
+
+    phi
+
+Warning message:
+package ‘ggpubr’ was built under R version 4.5.2 
+This is lavaan 0.6-21
+lavaan is FREE software! Please report any bugs.
+
+Attaching package: ‘lavaan’
+
+The following object is masked from ‘package:psych’:
+
+    cor2cov
+
+Warning message:
+package ‘lavaan’ was built under R version 4.5.2 
+Script 02 — Descriptives, Reliability, and Factor Structure
+============================================================
+Full sample: N = 70
+MC1 filtered: N = 59
+
+=== 1b. DEMOGRAPHICS SUMMARY ===
+
+Full sample demographics:
+  N = 70
+  Age: M=31.2, SD=9.1, range=21-67
+
+Gender:
+# A tibble: 2 × 3
+  gender     n pct  
+  <chr>  <int> <chr>
+1 female    42 60.0%
+2 male      28 40.0%
+
+Education:
+# A tibble: 3 × 4
+  edu_num     n label         pct  
+    <dbl> <int> <chr>         <chr>
+1       6    26 EQF6 Bachelor 37.1%
+2       7    30 EQF7 Master   42.9%
+3       8    14 EQF8 PhD      20.0%
+
+News frequency (1-5): M=4.21, SD=0.90
+RS familiarity (1-7): M=4.07, SD=1.83
+English comfort (1-7): M=6.26, SD=1.15
+NFC (1-7): M=4.91, SD=1.12
+Personalisation importance (1-7): M=4.70, SD=1.21
+
+Reading style:
+# A tibble: 4 × 3
+  reading_style     n pct  
+  <chr>         <int> <chr>
+1 mixed            29 41.4%
+2 broad            19 27.1%
+3 quick            12 17.1%
+4 deep             10 14.3%
+
+News type preference:
+# A tibble: 4 × 3
+  news_type     n pct  
+  <chr>     <int> <chr>
+1 breaking     31 44.3%
+2 analysis     19 27.1%
+3 nopref       14 20.0%
+4 features      6 8.6% 
+
+Prior RS control experience:
+# A tibble: 4 × 3
+  prior_rs_control     n pct  
+  <chr>            <int> <chr>
+1 sometimes           36 51.4%
+2 regularly           25 35.7%
+3 never                6 8.6% 
+4 unaware              3 4.3% 
+
+Demographics by condition:
+# A tibble: 4 × 10
+  condition     n age_M age_SD pct_female edu_M news_freq_M familiarity_M
+  <fct>     <int> <dbl>  <dbl> <chr>      <dbl>       <dbl>         <dbl>
+1 A            21  33.3    9.7 62%          7          4.38          4.1 
+2 B            20  30.4   10.7 60%          6.8        3.95          4.35
+3 C            15  32.5    9.4 60%          6.7        4.27          3.53
+4 D            14  27.9    3.4 57%          6.8        4.29          4.21
+  eng_comfort_M nfc_M
+          <dbl> <dbl>
+1          6.33  5.21
+2          6.1   4.4 
+3          6     4.93
+4          6.64  5.18
+
+ANOVA balance checks (p > .05 = balanced):
+# A tibble: 8 × 4
+  variable            F     p balanced
+  <chr>           <dbl> <dbl> <chr>   
+1 age             1.14  0.338 OK      
+2 edu_num         0.294 0.83  OK      
+3 news_freq       0.858 0.468 OK      
+4 familiarity     0.607 0.613 OK      
+5 english_comfort 0.926 0.433 OK      
+6 NFC             2.29  0.086 OK      
+7 pers_importance 1.35  0.267 OK      
+8 mc3             2.09  0.11  OK      
+
+Chi-square balance checks:
+  gender: chi2=0.079, df=3, p=0.994 OK
+  reading_style: chi2=15.071, df=9, p=0.089 OK
+  news_type: chi2=7.999, df=9, p=0.534 OK
+
+=== 2b. DEMOGRAPHICS AND DESCRIPTIVES ===
+
+--- OVERALL SAMPLE (N=70) ---
+
+Age:
+  M=31.20, SD=9.14, Mdn=29, range=21-67
+
+Gender:
+  female               n=42 (60.0%)
+  male                 n=28 (40.0%)
+
+Education (numeric scale):
+  M=6.83, SD=0.74, Mdn=7
+
+AI/News familiarity:
+  5                                        n=20 (28.6%)
+  4                                        n=11 (15.7%)
+  1                                        n=10 (14.3%)
+  3                                        n=10 (14.3%)
+  6                                        n=7 (10.0%)
+  7                                        n=7 (10.0%)
+  2                                        n=5 (7.1%)
+
+News frequency (1-7):
+  M=4.21, SD=0.90, Mdn=4
+
+English comfort (1-7):
+  M=6.26, SD=1.15, Mdn=7
+
+Need for Cognition (1-7):
+  M=4.91, SD=1.12, Mdn=5
+
+Personalisation importance (1-7):
+  M=4.70, SD=1.21, Mdn=5
+
+Prior RS control experience (numeric):
+  M=1.81, SD=0.77, Mdn=2
+
+Topics selected:
+  M=4.36, SD=1.86, Mdn=4, range=3-10
+
+--- QUALITY FLAGS ---
+
+  Attention checks passed (att_pass):  59 / 70 (84.3%)
+  MC1 passed (mc1_pass):               59 / 70 (84.3%)
+  MC2 correct (mc2_correct):           48 / 70 (68.6%)
+  Comp_E passed (comp_e_pass):         29 / 70 (85.3%)
+  Comp_C passed (comp_c_pass):         27 / 70 (93.1%)
+
+--- OVERALL BEHAVIOURAL DESCRIPTIVES ---
+
+Variable                           M      SD     Mdn     Min     Max
+----------------------------------------------------------------- 
+Task time (s)                 293.59  241.15  204.50  122.00 1654.00
+Total dwell time (s)            2.57    6.70    0.00    0.00   34.00
+Mean dwell per exp (s)          1.90    5.75    0.00    0.00   34.00
+Articles seen (feed)           43.03   25.33   37.50    8.00  106.00
+Unique articles seen           43.03   25.33   37.50    8.00  106.00
+Article clicks                  4.33    2.28    4.00    0.00   14.00
+Unique articles clicked         4.21    2.23    4.00    0.00   14.00
+Explanation views               0.77    1.50    0.00    0.00    8.00
+Explanations closed             0.34    0.81    0.00    0.00    5.00
+History removals                0.53    1.80    0.00    0.00   12.00
+History restores                0.03    0.17    0.00    0.00    1.00
+Feed refreshes                  1.11    1.40    1.00    0.00    5.00
+CF link clicks                  0.03    0.17    0.00    0.00    1.00
+Mean click rank                10.82   10.08    7.80    1.00   41.64
+First click rank                3.91    4.46    2.00    1.00   25.00
+Max click rank                 23.39   22.94   16.00    1.00   99.00
+% clicks in top 3               0.43    0.30    0.33    0.00    1.00
+% clicks in top 5               0.54    0.31    0.50    0.00    1.00
+Warmup articles selected       12.86    3.85   11.50   10.00   28.00
+Warmup refreshes                0.74    1.07    0.00    0.00    3.00
+Warmup articles shown          87.14   53.63   50.00   50.00  200.00
+
+--- BEHAVIOURAL DESCRIPTIVES BY CONDITION ---
+
+Task time (s):
+  Cond             M      SD     Mdn       n
+  ----------------------------------------
+  A           298.05  238.36  184.00      21
+  B           224.85  102.49  183.00      20
+  C           418.07  392.94  302.00      15
+  D           251.71  112.05  219.50      14
+
+Total dwell time (s):
+  Cond             M      SD     Mdn       n
+  ----------------------------------------
+  A             0.00    0.00    0.00      21
+  B             7.25   10.40    3.50      20
+  C             0.00    0.00    0.00      15
+  D             2.50    5.30    0.00      14
+
+Mean dwell per exp (s):
+  Cond             M      SD     Mdn       n
+  ----------------------------------------
+  A             0.00    0.00    0.00      21
+  B             5.62    9.65    2.75      20
+  C             0.00    0.00    0.00      15
+  D             1.46    2.75    0.00      14
+
+Articles seen (feed):
+  Cond             M      SD     Mdn       n
+  ----------------------------------------
+  A            41.29   23.77   40.00      21
+  B            35.10   21.00   27.00      20
+  C            58.07   30.25   51.00      15
+  D            40.86   23.17   37.00      14
+
+Unique articles seen:
+  Cond             M      SD     Mdn       n
+  ----------------------------------------
+  A            41.29   23.77   40.00      21
+  B            35.10   21.00   27.00      20
+  C            58.07   30.25   51.00      15
+  D            40.86   23.17   37.00      14
+
+Article clicks:
+  Cond             M      SD     Mdn       n
+  ----------------------------------------
+  A             4.95    2.09    5.00      21
+  B             3.60    1.54    3.00      20
+  C             4.93    3.22    4.00      15
+  D             3.79    2.04    4.00      14
+
+Unique articles clicked:
+  Cond             M      SD     Mdn       n
+  ----------------------------------------
+  A             4.90    2.10    4.00      21
+  B             3.40    1.35    3.00      20
+  C             4.87    3.20    4.00      15
+  D             3.64    1.82    4.00      14
+
+Explanation views:
+  Cond             M      SD     Mdn       n
+  ----------------------------------------
+  A             0.00    0.00    0.00      21
+  B             1.30    1.42    1.00      20
+  C             0.00    0.00    0.00      15
+  D             2.00    2.29    1.00      14
+
+Explanations closed:
+  Cond             M      SD     Mdn       n
+  ----------------------------------------
+  A             0.00    0.00    0.00      21
+  B             0.90    1.21    1.00      20
+  C             0.00    0.00    0.00      15
+  D             0.43    0.76    0.00      14
+
+History removals:
+  Cond             M      SD     Mdn       n
+  ----------------------------------------
+  A             0.00    0.00    0.00      21
+  B             0.00    0.00    0.00      20
+  C             2.20    3.41    0.00      15
+  D             0.29    0.73    0.00      14
+
+History restores:
+  Cond             M      SD     Mdn       n
+  ----------------------------------------
+  A             0.00    0.00    0.00      21
+  B             0.00    0.00    0.00      20
+  C             0.13    0.35    0.00      15
+  D             0.00    0.00    0.00      14
+
+Feed refreshes:
+  Cond             M      SD     Mdn       n
+  ----------------------------------------
+  A             1.14    1.65    0.00      21
+  B             0.75    1.02    0.00      20
+  C             1.73    1.71    1.00      15
+  D             0.93    0.92    1.00      14
+
+CF link clicks:
+  Cond             M      SD     Mdn       n
+  ----------------------------------------
+  A             0.00    0.00    0.00      21
+  B             0.05    0.22    0.00      20
+  C             0.00    0.00    0.00      15
+  D             0.07    0.27    0.00      14
+
+Mean click rank:
+  Cond             M      SD     Mdn       n
+  ----------------------------------------
+  A            12.52   11.00    8.40      21
+  B             9.58    9.93    6.38      20
+  C            11.73   11.70    6.00      15
+  D             8.91    6.80    9.75      13
+
+First click rank:
+  Cond             M      SD     Mdn       n
+  ----------------------------------------
+  A             3.29    2.51    3.00      21
+  B             5.30    6.38    2.50      20
+  C             4.00    4.78    2.00      15
+  D             2.69    2.32    2.00      13
+
+Max click rank:
+  Cond             M      SD     Mdn       n
+  ----------------------------------------
+  A            27.62   24.22   22.00      21
+  B            16.80   18.01   11.50      20
+  C            28.80   29.29   16.00      15
+  D            20.46   18.44   16.00      13
+
+% clicks in top 3:
+  Cond             M      SD     Mdn       n
+  ----------------------------------------
+  A             0.33    0.24    0.30      21
+  B             0.46    0.32    0.37      20
+  C             0.47    0.33    0.50      15
+  D             0.50    0.30    0.40      13
+
+% clicks in top 5:
+  Cond             M      SD     Mdn       n
+  ----------------------------------------
+  A             0.51    0.29    0.50      21
+  B             0.53    0.36    0.50      20
+  C             0.57    0.30    0.57      15
+  D             0.57    0.32    0.50      13
+
+Warmup articles selected:
+  Cond             M      SD     Mdn       n
+  ----------------------------------------
+  A            13.33    3.98   12.00      21
+  B            12.60    2.91   12.00      20
+  C            12.60    4.64   11.00      15
+  D            12.79    4.25   12.00      14
+
+Warmup refreshes:
+  Cond             M      SD     Mdn       n
+  ----------------------------------------
+  A             0.86    1.06    0.00      21
+  B             0.65    1.04    0.00      20
+  C             0.80    1.21    0.00      15
+  D             0.64    1.08    0.00      14
+
+Warmup articles shown:
+  Cond             M      SD     Mdn       n
+  ----------------------------------------
+  A            92.86   53.12   50.00      21
+  B            82.50   52.00   50.00      20
+  C            90.00   60.36   50.00      15
+  D            82.14   54.09   50.00      14
+
+--- SURVEY CONSTRUCT DESCRIPTIVES ---
+
+Construct                M      SD     Mdn     Min     Max
+------------------------------------------------------- 
+Trust                 4.25    1.12    4.25    1.75    6.50
+Satisfaction          4.35    1.54    4.75    1.00    7.00
+Transparency          4.99    1.39    5.33    1.00    7.00
+Agency                4.74    1.28    5.00    1.25    7.00
+Personalisation       4.27    1.27    4.40    1.40    6.60
+
+Survey constructs by condition:
+
+Construct               M_A      M_B      M_C      M_D
+-------------------------------------------------- 
+Trust                  3.70     4.53     4.25     4.68
+Satisfaction           3.86     4.41     4.42     4.93
+Transparency           4.38     5.27     4.76     5.76
+Agency                 4.43     4.69     4.77     5.23
+Personalisation        4.01     4.18     4.39     4.69
+
+--- DEMOGRAPHICS BY CONDITION ---
+
+Cond           n   M_age SD_age   M_edu    M_EC   M_NFC  M_news  M_pers
+------------------------------------------------------------------------ 
+A             21   33.29   9.74    6.95    6.33    5.21    4.38    4.48
+B             20   30.40  10.71    6.80    6.10    4.40    3.95    5.15
+C             15   32.47   9.45    6.73    6.00    4.93    4.27    4.60
+D             14   27.86   3.37    6.79    6.64    5.18    4.29    4.50
+
+Gender by condition:
+# A tibble: 4 × 3
+  condition female   male   
+  <fct>     <chr>    <chr>  
+1 A         13 (62%) 8 (38%)
+2 B         12 (60%) 8 (40%)
+3 C         9 (60%)  6 (40%)
+4 D         8 (57%)  6 (43%)
+
+--- BALANCE CHECKS (one-way ANOVA across conditions) ---
+
+Variable                             F       p   sig
+---------------------------------------------------- 
+Age                              1.144   0.338      
+Education (numeric)              0.294   0.830      
+English comfort                  0.926   0.433      
+Need for Cognition               2.293   0.086     .
+News frequency                   0.858   0.468      
+Personalisation importance       1.348   0.267      
+Prior RS control exp.            1.702   0.175      
+Topics selected                  0.131   0.941      
+Warmup articles selected         0.155   0.926      
+Warmup articles shown            0.178   0.911      
+
+Note: non-significant balance checks confirm successful randomisation.
+
+--- QUALITY FLAGS BY CONDITION ---
+
+Cond           n   att_pass   mc1_pass   mc2_corr     comp_e     comp_c
+----------------------------------------------------------------- 
+A             21   17 (81%)   18 (86%)   19 (90%)   0 (NaN%)   0 (NaN%)
+B             20   14 (70%)   17 (85%)   18 (90%)   18 (90%)   0 (NaN%)
+C             15  15 (100%)   12 (80%)    8 (53%)   0 (NaN%)   13 (87%)
+D             14   13 (93%)   12 (86%)    3 (21%)   11 (79%)  14 (100%)
+
+Saved: tables/22_descriptives_by_condition.csv
+
+=== 2. ITEM-LEVEL DESCRIPTIVES ===
+
+Item-level descriptive statistics:
+# A tibble: 20 × 9
+   Construct       Item      M    SD   Min   Max  Skew  Kurt  Miss
+   <chr>           <chr> <dbl> <dbl> <dbl> <dbl> <dbl> <dbl> <int>
+ 1 Trust           tr1    4.07  1.53     1     7 -0.28 -0.86     0
+ 2 Trust           tr2    4.3   1.3      1     7 -0.28 -0.15     0
+ 3 Trust           tr3    4.42  1.34     1     6 -0.61 -0.48     0
+ 4 Trust           tr4    4.32  1.37     1     7 -0.49 -0.55     0
+ 5 Satisfaction    ss1    4.24  1.71     1     7 -0.15 -1.05     0
+ 6 Satisfaction    ss2    4.48  1.61     1     7 -0.41 -1        0
+ 7 Satisfaction    ss3    4.03  1.8      1     7 -0.23 -1.2      0
+ 8 Satisfaction    ss4    4.77  1.45     1     7 -0.73 -0.33     0
+ 9 Transparency    t1     5.31  1.4      1     7 -1.2   1.07     0
+10 Transparency    t2     4.8   1.62     1     7 -0.76 -0.36     0
+11 Transparency    t3     4.92  1.54     1     7 -0.72 -0.43     0
+12 Agency          a1     4.49  1.66     1     7 -0.43 -0.87     0
+13 Agency          a2     4.8   1.54     1     7 -0.63 -0.36     0
+14 Agency          a3     5.04  1.43     1     7 -0.88  0.42     0
+15 Agency          a4     4.72  1.6      1     7 -0.81 -0.52     0
+16 Personalisation pp1    4.54  1.44     1     7 -0.63 -0.25     0
+17 Personalisation pp2    4.11  1.54     1     7 -0.16 -1.14     0
+18 Personalisation pp3    4.14  1.53     1     7 -0.3  -0.96     0
+19 Personalisation pp4    4.38  1.56     1     7 -0.37 -0.86     0
+20 Personalisation pp5    4.37  1.5      1     7 -0.63 -0.45     0
+
+=== 3. CONSTRUCT-LEVEL DESCRIPTIVES BY CONDITION ===
+
+Construct means and SDs by condition (full sample):
+# A tibble: 4 × 12
+  condition     n Trust_M Trust_SD Satisfaction_M Satisfaction_SD Transparency_M
+  <fct>     <int>   <dbl>    <dbl>          <dbl>           <dbl>          <dbl>
+1 A            21    3.7      1.18           3.86            1.51           4.38
+2 B            20    4.53     1.05           4.41            1.64           5.27
+3 C            15    4.25     1.16           4.42            1.48           4.76
+4 D            14    4.68     0.79           4.93            1.45           5.76
+  Transparency_SD Agency_M Agency_SD Personalisation_M Personalisation_SD
+            <dbl>    <dbl>     <dbl>             <dbl>              <dbl>
+1            1.5      4.43      1.28              4.01               1.35
+2            1.41     4.69      1.5               4.18               1.48
+3            1.37     4.77      1.04              4.39               1.17
+4            0.68     5.23      1.14              4.69               0.86
+
+Construct summary with 95% CIs:
+# A tibble: 20 × 8
+   construct       condition     n     M    SD    SE CI_low CI_high
+   <chr>           <fct>     <int> <dbl> <dbl> <dbl>  <dbl>   <dbl>
+ 1 Agency          A            21  4.43  1.28 0.278   3.88    4.97
+ 2 Agency          B            20  4.69  1.5  0.336   4.03    5.35
+ 3 Agency          C            15  4.77  1.04 0.268   4.24    5.29
+ 4 Agency          D            14  5.23  1.14 0.304   4.64    5.83
+ 5 Personalisation A            21  4.01  1.35 0.294   3.43    4.59
+ 6 Personalisation B            20  4.18  1.48 0.331   3.53    4.83
+ 7 Personalisation C            15  4.39  1.17 0.303   3.79    4.98
+ 8 Personalisation D            14  4.69  0.86 0.23    4.23    5.14
+ 9 Satisfaction    A            21  3.86  1.51 0.328   3.21    4.5 
+10 Satisfaction    B            20  4.41  1.64 0.366   3.69    5.13
+11 Satisfaction    C            15  4.42  1.48 0.382   3.67    5.17
+12 Satisfaction    D            14  4.93  1.45 0.387   4.17    5.69
+13 Transparency    A            21  4.38  1.5  0.327   3.74    5.02
+14 Transparency    B            20  5.27  1.41 0.315   4.65    5.88
+15 Transparency    C            15  4.76  1.37 0.354   4.06    5.45
+16 Transparency    D            14  5.76  0.68 0.183   5.4     6.12
+17 Trust           A            21  3.7   1.18 0.257   3.2     4.21
+18 Trust           B            20  4.53  1.05 0.234   4.07    4.98
+19 Trust           C            15  4.25  1.16 0.3     3.66    4.84
+20 Trust           D            14  4.68  0.79 0.21    4.27    5.09
+=== RS EXPERIENCE DESCRIPTIVES ===
+
+Overall distribution:
+# A tibble: 4 × 3
+  prior_rs_control     n pct  
+  <chr>            <int> <chr>
+1 never                6 8.6% 
+2 regularly           25 35.7%
+3 sometimes           36 51.4%
+4 unaware              3 4.3% 
+
+By condition (mean RS experience score):
+# A tibble: 4 × 7
+  condition     n  M_rs SD_rs pct_reg pct_som pct_nev
+  <fct>     <int> <dbl> <dbl> <chr>   <chr>   <chr>  
+1 A            21  1.81  0.87 38%     52%     10%    
+2 B            20  1.8   0.7  35%     50%     15%    
+3 C            15  2.13  0.83 20%     53%     27%    
+4 D            14  1.5   0.52 50%     50%     0%     
+
+Balance ANOVA: F=1.654, p=.186 — conditions balanced on RS experience.
+87%% of participants have at least some RS experience.
+Condition D has slightly less experienced participants (M=1.50)
+which if anything would attenuate D effects.
+
+=== 4. RELIABILITY ANALYSIS ===
+
+
+Trust (4 items):
+  Cronbach alpha = 0.825 (Good)
+# A tibble: 4 × 9
+  Construct Item  Alpha Level Item_Mean Item_SD   ITC Alpha_if_del Flag 
+  <chr>     <chr> <dbl> <chr>     <dbl>   <dbl> <dbl>        <dbl> <chr>
+1 Trust     tr1   0.825 Good       4.04    1.53 0.735        0.739 OK   
+2 Trust     tr2   0.825 Good       4.26    1.27 0.632        0.789 OK   
+3 Trust     tr3   0.825 Good       4.4     1.33 0.755        0.732 OK   
+4 Trust     tr4   0.825 Good       4.3     1.37 0.499        0.845 OK   
+
+Satisfaction (4 items):
+  Cronbach alpha = 0.957 (Excellent)
+# A tibble: 4 × 9
+  Construct    Item  Alpha Level     Item_Mean Item_SD   ITC Alpha_if_del Flag 
+  <chr>        <chr> <dbl> <chr>         <dbl>   <dbl> <dbl>        <dbl> <chr>
+1 Satisfaction ss1   0.957 Excellent      4.2     1.69 0.931        0.932 OK   
+2 Satisfaction ss2   0.957 Excellent      4.46    1.61 0.931        0.933 OK   
+3 Satisfaction ss3   0.957 Excellent      4       1.8  0.921        0.937 OK   
+4 Satisfaction ss4   0.957 Excellent      4.74    1.43 0.813        0.968 OK   
+
+Transparency (3 items):
+  Cronbach alpha = 0.901 (Excellent)
+# A tibble: 3 × 9
+  Construct    Item  Alpha Level     Item_Mean Item_SD   ITC Alpha_if_del Flag 
+  <chr>        <chr> <dbl> <chr>         <dbl>   <dbl> <dbl>        <dbl> <chr>
+1 Transparency t1    0.901 Excellent      5.29    1.4  0.783        0.878 OK   
+2 Transparency t2    0.901 Excellent      4.79    1.62 0.846        0.821 OK   
+3 Transparency t3    0.901 Excellent      4.9     1.54 0.791        0.868 OK   
+
+Agency (4 items):
+  Cronbach alpha = 0.843 (Good)
+# A tibble: 4 × 9
+  Construct Item  Alpha Level Item_Mean Item_SD   ITC Alpha_if_del Flag 
+  <chr>     <chr> <dbl> <chr>     <dbl>   <dbl> <dbl>        <dbl> <chr>
+1 Agency    a1    0.843 Good       4.46    1.65 0.647        0.817 OK   
+2 Agency    a2    0.843 Good       4.77    1.52 0.667        0.806 OK   
+3 Agency    a3    0.843 Good       5.01    1.42 0.676        0.804 OK   
+4 Agency    a4    0.843 Good       4.7     1.6  0.731        0.778 OK   
+
+Personalisation (5 items):
+  Cronbach alpha = 0.902 (Excellent)
+# A tibble: 5 × 9
+  Construct       Item  Alpha Level   Item_Mean Item_SD   ITC Alpha_if_del Flag 
+  <chr>           <chr> <dbl> <chr>       <dbl>   <dbl> <dbl>        <dbl> <chr>
+1 Personalisation pp1   0.902 Excell…      4.5     1.42 0.827        0.865 OK   
+2 Personalisation pp2   0.902 Excell…      4.09    1.53 0.528        0.928 OK   
+3 Personalisation pp3   0.902 Excell…      4.1     1.51 0.784        0.874 OK   
+4 Personalisation pp4   0.902 Excell…      4.34    1.54 0.814        0.867 OK   
+5 Personalisation pp5   0.902 Excell…      4.34    1.49 0.845        0.86  OK   
+
+NFC (2 items, nfc2 reversed):
+  Cronbach alpha = 0.458
+  Use as covariate only, interpret with caution
+
+=== 4b. MANIPULATION AND ATTENTION CHECKS ===
+
+Manipulation and attention check pass rates by condition:
+# A tibble: 4 × 12
+  condition     n mc1_pass_n mc1_pass_pct att1_pass_n att2_pass_n att_pass_n
+  <fct>     <int>      <int> <chr>              <int>       <int>      <int>
+1 A            21         18 86%                   19          17         17
+2 B            20         17 85%                   19          15         14
+3 C            15         12 80%                   15          15         15
+4 D            14         12 86%                   14          13         13
+  att_pass_pct comp_e_pass_n comp_e_pct comp_c_pass_n comp_c_pct
+  <chr>                <int> <chr>              <int> <chr>     
+1 81%                      0 NaN%                   0 NaN%      
+2 70%                     18 90%                    0 NaN%      
+3 100%                     0 NaN%                  13 87%       
+4 93%                     11 79%                   14 100%      
+
+MC1 response distribution by condition:
+# A tibble: 4 × 4
+  condition    no notsure   yes
+  <fct>     <int>   <int> <int>
+1 A             9       9     3
+2 B             2       1    17
+3 C             7       5     3
+4 D             1       1    12
+
+MC2 response distribution by condition:
+# A tibble: 4 × 3
+  condition    no   yes
+  <fct>     <int> <int>
+1 A            19     2
+2 B            18     2
+3 C             7     8
+4 D            11     3
+
+MC3 (warmup diagnostic) by condition:
+# A tibble: 4 × 3
+  condition mc3_M mc3_SD
+  <fct>     <dbl>  <dbl>
+1 A          5.48   1.12
+2 B          5.75   1.55
+3 C          5.87   0.64
+4 D          6.43   0.65
+
+Note: MC2 is behavioural, not an exclusion criterion.
+Participants in C/D may answer 'no' if they chose not to remove.
+MC1 is the only manipulation check used for exclusion.
+
+=== 5. INTER-ITEM CORRELATION MATRICES ===
+
+Trust inter-item correlations:
+  tr1 x tr2: r = 0.540*
+  tr1 x tr3: r = 0.703*
+  tr1 x tr4: r = 0.543*
+  tr2 x tr1: r = 0.540*
+  tr2 x tr3: r = 0.717*
+  tr2 x tr4: r = 0.339*
+  tr3 x tr1: r = 0.703*
+  tr3 x tr2: r = 0.717*
+  tr3 x tr4: r = 0.410*
+  tr4 x tr1: r = 0.543*
+  tr4 x tr2: r = 0.339*
+  tr4 x tr3: r = 0.410*
+
+Satisfaction inter-item correlations:
+  ss1 x ss2: r = 0.902*
+  ss1 x ss3: r = 0.918*
+  ss1 x ss4: r = 0.800*
+  ss2 x ss1: r = 0.902*
+  ss2 x ss3: r = 0.913*
+  ss2 x ss4: r = 0.805*
+  ss3 x ss1: r = 0.918*
+  ss3 x ss2: r = 0.913*
+  ss3 x ss4: r = 0.764*
+  ss4 x ss1: r = 0.800*
+  ss4 x ss2: r = 0.805*
+  ss4 x ss3: r = 0.764*
+
+Transparency inter-item correlations:
+  t1 x t2: r = 0.776*
+  t1 x t3: r = 0.700*
+  t2 x t1: r = 0.776*
+  t2 x t3: r = 0.784*
+  t3 x t1: r = 0.700*
+  t3 x t2: r = 0.784*
+
+Agency inter-item correlations:
+  a1 x a2: r = 0.521*
+  a1 x a3: r = 0.524*
+  a1 x a4: r = 0.613*
+  a2 x a1: r = 0.521*
+  a2 x a3: r = 0.584*
+  a2 x a4: r = 0.601*
+  a3 x a1: r = 0.524*
+  a3 x a2: r = 0.584*
+  a3 x a4: r = 0.615*
+  a4 x a1: r = 0.613*
+  a4 x a2: r = 0.601*
+  a4 x a3: r = 0.615*
+
+Personalisation inter-item correlations:
+  pp1 x pp2: r = 0.546*
+  pp1 x pp3: r = 0.789*
+  pp1 x pp4: r = 0.701*
+  pp1 x pp5: r = 0.758*
+  pp2 x pp1: r = 0.546*
+  pp2 x pp3: r = 0.355*
+  pp2 x pp4: r = 0.522*
+  pp2 x pp5: r = 0.495*
+  pp3 x pp1: r = 0.789*
+  pp3 x pp2: r = 0.355*
+  pp3 x pp4: r = 0.741*
+  pp3 x pp5: r = 0.797*
+  pp4 x pp1: r = 0.701*
+  pp4 x pp2: r = 0.522*
+  pp4 x pp3: r = 0.741*
+  pp4 x pp5: r = 0.793*
+  pp5 x pp1: r = 0.758*
+  pp5 x pp2: r = 0.495*
+  pp5 x pp3: r = 0.797*
+  pp5 x pp4: r = 0.793*
+
+=== 6. CONSTRUCT CORRELATION MATRIX ===
+Discriminant validity: all correlations should be < .85
+
+Construct correlation matrix:
+                Trust Satisfaction Transparency Agency Personalisation
+Trust           1.000        0.734        0.622  0.616           0.716
+Satisfaction    0.734        1.000        0.481  0.594           0.788
+Transparency    0.622        0.481        1.000  0.622           0.506
+Agency          0.616        0.594        0.622  1.000           0.653
+Personalisation 0.716        0.788        0.506  0.653           1.000
+# A tibble: 10 × 6
+   Construct1      Construct2          r    p_val sig   flag 
+   <chr>           <chr>           <dbl>    <dbl> <chr> <chr>
+ 1 Satisfaction    Trust           0.734 4.86e-13 ***   OK   
+ 2 Satisfaction    Transparency    0.481 2.51e- 5 ***   OK   
+ 3 Transparency    Trust           0.622 9.23e- 9 ***   OK   
+ 4 Agency          Trust           0.616 1.34e- 8 ***   OK   
+ 5 Agency          Satisfaction    0.594 5.87e- 8 ***   OK   
+ 6 Agency          Transparency    0.622 9.27e- 9 ***   OK   
+ 7 Agency          Personalisation 0.653 9.21e-10 ***   OK   
+ 8 Personalisation Trust           0.716 3.14e-12 ***   OK   
+ 9 Personalisation Satisfaction    0.788 5.99e-16 ***   OK   
+10 Personalisation Transparency    0.506 7.72e- 6 ***   OK   
+
+=== 7. AVERAGE VARIANCE EXTRACTED (AVE) ===
+AVE > .50 = acceptable convergent validity
+
+Warning message:
+lavaan->lav_model_vcov():  
+   The variance-covariance matrix of the estimated parameters (vcov) does not 
+   appear to be positive definite! The smallest eigenvalue (= -3.403538e-16) 
+   is smaller than zero. This may be a symptom that the model is not 
+   identified. 
+Reliability and AVE summary:
+# A tibble: 5 × 7
+  Construct           K Alpha   AVE Min_Loading Max_Loading Status
+  <chr>           <int> <dbl> <dbl>       <dbl>       <dbl> <chr> 
+1 Trust               4 0.825 0.633       0.641       0.929 OK    
+2 Satisfaction        4 0.957 0.914       0.897       0.981 OK    
+3 Transparency        3 0.901 0.801       0.852       0.916 OK    
+4 Agency              4 0.843 0.604       0.654       0.883 OK    
+5 Personalisation     5 0.902 0.718       0.522       0.937 OK    
+
+=== 8. CONVERGENT VALIDITY ===
+Each item should load highest on its own construct
+
+Item-construct correlations:
+# A tibble: 20 × 10
+   Construct       Item  Trust_r Satisfaction_r Transparency_r Agency_r
+   <chr>           <chr>   <dbl>          <dbl>          <dbl>    <dbl>
+ 1 Trust           tr1     0.872          0.796          0.512    0.559
+ 2 Trust           tr2     0.787          0.499          0.439    0.513
+ 3 Trust           tr3     0.869          0.603          0.603    0.519
+ 4 Trust           tr4     0.711          0.455          0.462    0.405
+ 5 Satisfaction    ss1     0.684          0.963          0.436    0.539
+ 6 Satisfaction    ss2     0.715          0.961          0.48     0.55 
+ 7 Satisfaction    ss3     0.676          0.959          0.42     0.593
+ 8 Satisfaction    ss4     0.701          0.884          0.489    0.56 
+ 9 Transparency    t1      0.624          0.468          0.895    0.616
+10 Transparency    t2      0.578          0.476          0.938    0.597
+11 Transparency    t3      0.509          0.377          0.909    0.497
+12 Agency          a1      0.55           0.52           0.438    0.815
+13 Agency          a2      0.511          0.643          0.486    0.816
+14 Agency          a3      0.469          0.352          0.472    0.813
+15 Agency          a4      0.501          0.439          0.654    0.86 
+16 Personalisation pp1     0.594          0.657          0.42     0.524
+17 Personalisation pp2     0.372          0.359          0.298    0.441
+18 Personalisation pp3     0.688          0.812          0.397    0.509
+19 Personalisation pp4     0.662          0.746          0.52     0.67 
+20 Personalisation pp5     0.722          0.768          0.511    0.619
+# ℹ 4 more variables: Personalisation_r <dbl>, Own_Construct_r <dbl>,
+#   Highest_Loading <chr>, Status <chr>
+
+=== 9. FACTOR STRUCTURE ===
+
+Eigenvalues:
+# A tibble: 8 × 5
+  Component Eigenvalue VarPct CumVarPct Retain
+      <int>      <dbl>  <dbl>     <dbl> <lgl> 
+1         1     10.9     54.5      54.5 TRUE  
+2         2      2.00    10        64.5 TRUE  
+3         3      1.21     6        70.5 TRUE  
+4         4      0.927    4.6      75.2 FALSE 
+5         5      0.9      4.5      79.7 FALSE 
+6         6      0.718    3.6      83.3 FALSE 
+7         7      0.645    3.2      86.5 FALSE 
+8         8      0.478    2.4      88.9 FALSE 
+
+Retaining 3 components
+
+Varimax-rotated PCA loadings:
+# A tibble: 20 × 5
+   Construct Item                RC1      RC2    RC3
+   <chr>     <chr>             <dbl>    <dbl>  <dbl>
+ 1 Unknown   Trust1           0.764   0.379   0.186 
+ 2 Unknown   Trust2           0.467   0.417   0.216 
+ 3 Unknown   Trust3           0.537   0.579   0.161 
+ 4 Unknown   Trust4           0.422   0.483   0.0553
+ 5 Unknown   Satisfaction1    0.893   0.174   0.216 
+ 6 Unknown   Satisfaction2    0.896   0.250   0.168 
+ 7 Unknown   Satisfaction3    0.865   0.147   0.312 
+ 8 Unknown   Satisfaction4    0.753   0.364   0.126 
+ 9 Unknown   Transparency1    0.247   0.773   0.326 
+10 Unknown   Transparency2    0.229   0.829   0.226 
+11 Unknown   Transparency3    0.129   0.850   0.151 
+12 Unknown   Agency1          0.352   0.318   0.556 
+13 Unknown   Agency2          0.410   0.258   0.649 
+14 Unknown   Agency3          0.0850  0.411   0.673 
+15 Unknown   Agency4          0.140   0.564   0.641 
+16 Unknown   Personalisation1 0.660   0.108   0.477 
+17 Unknown   Personalisation2 0.259  -0.00329 0.702 
+18 Unknown   Personalisation3 0.858   0.129   0.265 
+19 Unknown   Personalisation4 0.651   0.253   0.530 
+20 Unknown   Personalisation5 0.730   0.255   0.430 
+# A tibble: 3 × 4
+  Component SS_Loading Var_Pct Cum_Pct
+  <chr>          <dbl>   <dbl>   <dbl>
+1 PC1             6.83    34.1    34.1
+2 PC2             3.95    19.8    53.9
+3 PC3             3.33    16.6    70.5
+
+=== 9b. EFA — PERCEIVED PERSONALISATION ===
+
+Items:
+  pp1: The recommendations felt personally relevant to me
+  pp2: The system seemed to understand my interests
+  pp3: The recommendations matched my reading preferences
+  pp4: I understood why these articles were recommended to me
+  pp5: I could see how my preferences influenced the recommendations
+
+Sample size: N = 70
+Items: pp1, pp2, pp3, pp4, pp5
+
+--- FACTORABILITY CHECKS ---
+
+KMO overall: 0.825
+KMO per item:
+  pp1: 0.830
+  pp2: 0.754
+  pp3: 0.782
+  pp4: 0.869
+  pp5: 0.861
+
+Bartlett's test of sphericity:
+  chi2(10) = 247.564, p = 0.0000
+
+  -> Factorability confirmed. Proceeding with EFA.
+
+--- EIGENVALUES ---
+
+Factor     Eigenvalue       Var%      CumVar%
+--------------------------------------------- 
+1               3.639       72.8         72.8
+2               0.698       14.0         86.7
+3               0.313        6.3         93.0
+4               0.192        3.8         96.8
+5               0.158        3.2        100.0
+
+Factors with eigenvalue >= 1: 1
+
+--- PARALLEL ANALYSIS ---
+
+Parallel analysis suggests that the number of factors =  1  and the number of components =  NA 
+Parallel analysis suggests: 1 factor(s)
+
+--- EFA: 1 FACTOR (full scale assumption) ---
+
+Factor loadings (1-factor solution):
+Item      Loading         h2         u2
+---------------------------------------- 
+pp1         0.858      0.736      0.264
+pp2         0.542      0.294      0.706
+pp3         0.878      0.771      0.229
+pp4         0.854      0.730      0.270
+pp5         0.907      0.822      0.178
+
+Variance explained: 67.1%
+RMSEA: 0.173
+TLI:   0.911
+BIC:   -5.752
+
+--- EFA: 2 FACTORS (quality vs felt understanding) ---
+
+Theory: pp1-pp3 = recommendation quality perception
+        pp4-pp5 = felt understanding / transparency
+
+Loading required namespace: GPArotation
+Factor loadings (2-factor oblimin solution):
+Item          ML1        ML2         h2         u2
+-------------------------------------------------- 
+pp1         0.605      0.348      0.741      0.259  [ML1] Cross-loads
+pp2        -0.040      0.734      0.506      0.494  [ML2] OK
+pp3         1.053     -0.097      0.995      0.005  [ML1] OK
+pp4         0.492      0.469      0.740      0.260  [ML1] Cross-loads
+pp5         0.579      0.412      0.792      0.208  [ML1] Cross-loads
+
+Variance explained (total): 75.5%
+RMSEA: 0.216
+TLI:   0.859
+BIC:   0.042
+
+Factor intercorrelation: r = 0.603
+
+--- MODEL FIT COMPARISON ---
+
+Model                   RMSEA      TLI      BIC  VarExp%
+-------------------------------------------------------- 
+1 factor                0.173    0.911     -5.8     67.1
+2 factors (oblimin)     0.216    0.859      0.0     75.5
+
+--- SUBSCALE RELIABILITY (2-factor split) ---
+
+pp1-pp3 (Recommendation quality): alpha = 0.791
+pp4-pp5 (Felt understanding):      alpha = 0.884
+
+--- SUBSCALE MEANS BY CONDITION ---
+
+Cond           n  M_quality  M_underst  r(qual,und)
+-------------------------------------------------- 
+A             21       4.03       3.98        0.904
+B             20       4.17       4.20        0.875
+C             15       4.20       4.67        0.799
+D             14       4.64       4.75        0.683
+
+--- INTERPRETATION GUIDE ---
+
+BIC difference (1f - 2f): -5.8
+  -> 1-factor solution not clearly worse (delta BIC < 2)
+
+1-factor RMSEA < .08: NO — poor fit
+2-factor RMSEA < .08: NO — poor fit
+
+Decision guidance:
+  If 2-factor solution fits better AND pp4-pp5 load clearly
+  on a separate factor: use pp1-pp3 as Recommendation Quality
+  and pp4-pp5 as Felt Understanding in subsequent models.
+  If 1-factor solution fits adequately: retain Personalisation
+  as a single composite across all five items.
+
+Saved: efa_personalisation_1f.rds, efa_personalisation_2f.rds
+Saved: 09_efa_personalisation_1f.csv
+Saved: 09b_efa_personalisation_2f.csv
+Saved: 09c_efa_personalisation_scree.csv
+Saved: df_full_aug.rds (updated with pp_quality and pp_understanding)
+
+
+=== 10. GENERATING FIGURES ===
+
+Figure 5 saved: item distributions
+
+=== 11. RESULTS SUMMARY ===
+
+RELIABILITY SUMMARY:
+# A tibble: 5 × 7
+  Construct           K Alpha   AVE Min_Loading Max_Loading Status
+  <chr>           <int> <dbl> <dbl>       <dbl>       <dbl> <chr> 
+1 Trust               4 0.825 0.633       0.641       0.929 OK    
+2 Satisfaction        4 0.957 0.914       0.897       0.981 OK    
+3 Transparency        3 0.901 0.801       0.852       0.916 OK    
+4 Agency              4 0.843 0.604       0.654       0.883 OK    
+5 Personalisation     5 0.902 0.718       0.522       0.937 OK    
+
+NFC alpha = 0.458
+
+CONVERGENT VALIDITY:
+  20/20 items load highest on own construct
+
+DISCRIMINANT VALIDITY:
+  Maximum construct correlation: r = 0.788
+  Status: OK
+
+FACTOR STRUCTURE:
+  3 components retained
+  Variance explained: 70.5%
+
+=== Script 02 complete ===
+  00_demographics_summary.csv
+  01_demographics_by_condition.csv
+  01b_balance_checks.csv
+  03_manipulation_checks.csv
+Output directory: output/
+
+Next: run Script 03 — ANOVA and Pairwise Comparisons
