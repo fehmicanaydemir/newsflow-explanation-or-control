@@ -14,7 +14,7 @@ library(effectsize)
 library(knitr)
 library(ggplot2)
 library(patchwork)
-
+library(lavaan)
 # ---- 0b. HELPER FUNCTIONS (copied from 01_data_preparation.R) ----
 # Script 02 needs these for the WHY-E/WHY-C branching-reason
 # extraction. Copied here rather than re-sourcing Script 01, since
@@ -1554,14 +1554,43 @@ cat(sprintf("\nAlpha change from dropping a2 (CFA subsample): %.3f -> %.3f\n",
 # ============================================================
 cat("\n=== 7c. AVERAGE VARIANCE EXTRACTED (CFA SUBSAMPLE, N = 180) ===\n\n")
 
+cfa_categorical_items <- c(
+  "tr1","tr2","tr3","tr4","ss1","ss2","ss3","ss4",
+  "t1","t2","t3","a1","a3","a4","pp1","pp2","pp3","pp4","pp5"
+)
+
+cfa_model_ave <- '
+  trust  =~ tr1 + tr2 + tr3 + tr4
+  sat    =~ ss1 + ss2 + ss3 + ss4
+  transp =~ t1 + t2 + t3
+  agency =~ a1 + a3 + a4
+  pers   =~ pp1 + pp2 + pp3 + pp4 + pp5
+'
+
+fit_cfa_ave <- lavaan::cfa(
+  cfa_model_ave, data = df_cfa_sample,
+  ordered = cfa_categorical_items, std.lv = TRUE, estimator = "WLSMV"
+)
+
+cfa_loadings <- lavaan::standardizedSolution(fit_cfa_ave) %>%
+  dplyr::filter(op == "=~") %>%
+  dplyr::mutate(
+    Construct = dplyr::case_when(
+      lhs == "trust"  ~ "Trust",
+      lhs == "sat"    ~ "Satisfaction",
+      lhs == "transp" ~ "Transparency",
+      lhs == "agency" ~ "Agency",
+      lhs == "pers"   ~ "Personalisation"
+    )
+  )
+
 ave_results_cfa <- map_dfr(names(CONSTRUCT_ITEMS), function(construct) {
   items <- CONSTRUCT_ITEMS[[construct]]
   mat   <- get_item_matrix(df_cfa_sample, items)
 
-  totals <- rowSums(mat, na.rm = TRUE)
-
-  loadings <- map_dbl(seq_len(ncol(mat)),
-                      ~cor(mat[, .x], totals, use = "pairwise.complete.obs"))
+  loadings <- cfa_loadings %>%
+    dplyr::filter(Construct == construct) %>%
+    dplyr::pull(est.std)
 
   ave <- mean(loadings^2)
   alpha_val <- psych::alpha(mat, check.keys = FALSE)$total$raw_alpha
@@ -1671,19 +1700,47 @@ write_csv(corr_table,
 cat("\n=== 7. AVERAGE VARIANCE EXTRACTED (AVE) ===\n")
 cat("AVE > .50 = acceptable convergent validity\n\n")
 
+cfa_categorical_items_full <- c(
+  "tr1","tr2","tr3","tr4","ss1","ss2","ss3","ss4",
+  "t1","t2","t3","a1","a3","a4","pp1","pp2","pp3","pp4","pp5"
+)
+
+cfa_model_ave_full <- '
+  trust  =~ tr1 + tr2 + tr3 + tr4
+  sat    =~ ss1 + ss2 + ss3 + ss4
+  transp =~ t1 + t2 + t3
+  agency =~ a1 + a3 + a4
+  pers   =~ pp1 + pp2 + pp3 + pp4 + pp5
+'
+
+fit_cfa_ave_full <- lavaan::cfa(
+  cfa_model_ave_full, data = df_for_items,
+  ordered = cfa_categorical_items_full, std.lv = TRUE, estimator = "WLSMV"
+)
+
+cfa_loadings_full <- lavaan::standardizedSolution(fit_cfa_ave_full) %>%
+  dplyr::filter(op == "=~") %>%
+  dplyr::mutate(
+    Construct = dplyr::case_when(
+      lhs == "trust"  ~ "Trust",
+      lhs == "sat"    ~ "Satisfaction",
+      lhs == "transp" ~ "Transparency",
+      lhs == "agency" ~ "Agency",
+      lhs == "pers"   ~ "Personalisation"
+    )
+  )
+
 ave_results <- map_dfr(names(CONSTRUCT_ITEMS), function(construct) {
   items <- CONSTRUCT_ITEMS[[construct]]
   mat   <- get_item_matrix(df_for_items, items)
-  
-  totals <- rowSums(mat, na.rm=TRUE)
-  
-  loadings <- map_dbl(seq_len(ncol(mat)),
-                      ~cor(mat[,.x], totals, use="pairwise.complete.obs"))
-  
+
+  loadings <- cfa_loadings_full %>%
+    dplyr::filter(Construct == construct) %>%
+    dplyr::pull(est.std)
+
   ave <- mean(loadings^2)
-  
-  alpha_val <- psych::alpha(mat, check.keys=FALSE)$total$raw_alpha
-  
+  alpha_val <- psych::alpha(mat, check.keys = FALSE)$total$raw_alpha
+
   tibble(
     Construct    = construct,
     K            = length(items),
@@ -1706,18 +1763,47 @@ write_csv(ave_results,
 # ============================================================
 cat("\n=== 7c. AVERAGE VARIANCE EXTRACTED (CFA SUBSAMPLE, N = 180) ===\n\n")
 
+cfa_categorical_items <- c(
+  "tr1","tr2","tr3","tr4","ss1","ss2","ss3","ss4",
+  "t1","t2","t3","a1","a3","a4","pp1","pp2","pp3","pp4","pp5"
+)
+
+cfa_model_ave <- '
+  trust  =~ tr1 + tr2 + tr3 + tr4
+  sat    =~ ss1 + ss2 + ss3 + ss4
+  transp =~ t1 + t2 + t3
+  agency =~ a1 + a3 + a4
+  pers   =~ pp1 + pp2 + pp3 + pp4 + pp5
+'
+
+fit_cfa_ave <- lavaan::cfa(
+  cfa_model_ave, data = df_cfa_sample,
+  ordered = cfa_categorical_items, std.lv = TRUE, estimator = "WLSMV"
+)
+
+cfa_loadings <- lavaan::standardizedSolution(fit_cfa_ave) %>%
+  dplyr::filter(op == "=~") %>%
+  dplyr::mutate(
+    Construct = dplyr::case_when(
+      lhs == "trust"  ~ "Trust",
+      lhs == "sat"    ~ "Satisfaction",
+      lhs == "transp" ~ "Transparency",
+      lhs == "agency" ~ "Agency",
+      lhs == "pers"   ~ "Personalisation"
+    )
+  )
+
 ave_results_cfa <- map_dfr(names(CONSTRUCT_ITEMS), function(construct) {
   items <- CONSTRUCT_ITEMS[[construct]]
   mat   <- get_item_matrix(df_cfa_sample, items)
-  
-  totals <- rowSums(mat, na.rm = TRUE)
-  
-  loadings <- map_dbl(seq_len(ncol(mat)),
-                      ~cor(mat[, .x], totals, use = "pairwise.complete.obs"))
-  
+
+  loadings <- cfa_loadings %>%
+    dplyr::filter(Construct == construct) %>%
+    dplyr::pull(est.std)
+
   ave <- mean(loadings^2)
   alpha_val <- psych::alpha(mat, check.keys = FALSE)$total$raw_alpha
-  
+
   tibble(
     Construct   = construct,
     K           = length(items),

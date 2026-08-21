@@ -1,6 +1,6 @@
 Construct,K,Alpha,AVE,Min_Loading,Max_Loading,Status
-Trust,4,0.937,0.844,0.894,0.931,OK
-Satisfaction,4,0.947,0.867,0.915,0.948,OK
-Transparency,3,0.903,0.839,0.9,0.929,OK
-Agency,3,0.767,0.685,0.806,0.858,OK
-Personalisation,5,0.958,0.861,0.899,0.944,OK
+Trust,4,0.937,0.829,0.835,0.955,OK
+Satisfaction,4,0.947,0.872,0.909,0.951,OK
+Transparency,3,0.903,0.798,0.868,0.922,OK
+Agency,3,0.767,0.562,0.724,0.78,OK
+Personalisation,5,0.958,0.874,0.884,0.959,OK

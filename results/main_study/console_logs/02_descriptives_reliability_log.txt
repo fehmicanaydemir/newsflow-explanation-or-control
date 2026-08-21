@@ -26,6 +26,17 @@ The following object is masked from ‘package:psych’:
 
     phi
 
+This is lavaan 0.6-21
+lavaan is FREE software! Please report any bugs.
+
+Attaching package: ‘lavaan’
+
+The following object is masked from ‘package:psych’:
+
+    cor2cov
+
+Warning message:
+package ‘lavaan’ was built under R version 4.5.2 
 Warning message:
 package ‘ggpubr’ was built under R version 4.5.2 
 Script 02 — Descriptives, Reliability, and Factor Structure
@@ -958,11 +969,11 @@ Reliability and AVE summary (CFA subsample, N = 180):
 # A tibble: 5 × 7
   Construct           K Alpha   AVE Min_Loading Max_Loading Status
   <chr>           <int> <dbl> <dbl>       <dbl>       <dbl> <chr> 
-1 Trust               4 0.933 0.835       0.874       0.93  OK    
-2 Satisfaction        4 0.946 0.864       0.911       0.943 OK    
-3 Transparency        3 0.903 0.838       0.905       0.927 OK    
-4 Agency              3 0.77  0.686       0.806       0.856 OK    
-5 Personalisation     5 0.957 0.857       0.892       0.948 OK    
+1 Trust               4 0.933 0.817       0.802       0.953 OK    
+2 Satisfaction        4 0.946 0.87        0.904       0.959 OK    
+3 Transparency        3 0.903 0.79        0.869       0.914 OK    
+4 Agency              3 0.77  0.56        0.745       0.751 OK    
+5 Personalisation     5 0.957 0.875       0.892       0.959 OK    
 
 === 5. INTER-ITEM CORRELATION MATRICES ===
 
@@ -1063,11 +1074,11 @@ Reliability and AVE summary:
 # A tibble: 5 × 7
   Construct           K Alpha   AVE Min_Loading Max_Loading Status
   <chr>           <int> <dbl> <dbl>       <dbl>       <dbl> <chr> 
-1 Trust               4 0.937 0.844       0.894       0.931 OK    
-2 Satisfaction        4 0.947 0.867       0.915       0.948 OK    
-3 Transparency        3 0.903 0.839       0.9         0.929 OK    
-4 Agency              3 0.767 0.685       0.806       0.858 OK    
-5 Personalisation     5 0.958 0.861       0.899       0.944 OK    
+1 Trust               4 0.937 0.829       0.835       0.955 OK    
+2 Satisfaction        4 0.947 0.872       0.909       0.951 OK    
+3 Transparency        3 0.903 0.798       0.868       0.922 OK    
+4 Agency              3 0.767 0.562       0.724       0.78  OK    
+5 Personalisation     5 0.958 0.874       0.884       0.959 OK    
 
 === 7c. AVERAGE VARIANCE EXTRACTED (CFA SUBSAMPLE, N = 180) ===
 
@@ -1075,22 +1086,22 @@ Reliability and AVE summary (CFA subsample, N = 180):
 # A tibble: 5 × 7
   Construct           K Alpha   AVE Min_Loading Max_Loading Status
   <chr>           <int> <dbl> <dbl>       <dbl>       <dbl> <chr> 
-1 Trust               4 0.933 0.835       0.874       0.93  OK    
-2 Satisfaction        4 0.946 0.864       0.911       0.943 OK    
-3 Transparency        3 0.903 0.838       0.905       0.927 OK    
-4 Agency              3 0.77  0.686       0.806       0.856 OK    
-5 Personalisation     5 0.957 0.857       0.892       0.948 OK    
+1 Trust               4 0.933 0.817       0.802       0.953 OK    
+2 Satisfaction        4 0.946 0.87        0.904       0.959 OK    
+3 Transparency        3 0.903 0.79        0.869       0.914 OK    
+4 Agency              3 0.77  0.56        0.745       0.751 OK    
+5 Personalisation     5 0.957 0.875       0.892       0.959 OK    
 
 === SIDE-BY-SIDE: FULL SAMPLE (N=258) vs CFA SUBSAMPLE (N=180) ===
 
 # A tibble: 5 × 5
   Construct       Alpha_full AVE_full Alpha_cfa AVE_cfa
   <chr>                <dbl>    <dbl>     <dbl>   <dbl>
-1 Trust                0.937    0.844     0.933   0.835
-2 Satisfaction         0.947    0.867     0.946   0.864
-3 Transparency         0.903    0.839     0.903   0.838
-4 Agency               0.767    0.685     0.77    0.686
-5 Personalisation      0.958    0.861     0.957   0.857
+1 Trust                0.937    0.829     0.933   0.817
+2 Satisfaction         0.947    0.872     0.946   0.87 
+3 Transparency         0.903    0.798     0.903   0.79 
+4 Agency               0.767    0.562     0.77    0.56 
+5 Personalisation      0.958    0.874     0.957   0.875
 
 === 8. CONVERGENT VALIDITY ===
 Each item should load highest on its own construct
@@ -1127,15 +1138,15 @@ Figure 5 saved: item distributions
 
 === 11. RESULTS SUMMARY ===
 
-RELIABILITY SUMMARY:
+RELIABILITY SUMMARY (FULL SAMPLE, N=258 -- NOT the N=180 CFA-subsample figures reported in the paper; see Section 4c above for those):
 # A tibble: 5 × 7
   Construct           K Alpha   AVE Min_Loading Max_Loading Status
   <chr>           <int> <dbl> <dbl>       <dbl>       <dbl> <chr> 
-1 Trust               4 0.937 0.844       0.894       0.931 OK    
-2 Satisfaction        4 0.947 0.867       0.915       0.948 OK    
-3 Transparency        3 0.903 0.839       0.9         0.929 OK    
-4 Agency              3 0.767 0.685       0.806       0.858 OK    
-5 Personalisation     5 0.958 0.861       0.899       0.944 OK    
+1 Trust               4 0.937 0.829       0.835       0.955 OK    
+2 Satisfaction        4 0.947 0.872       0.909       0.951 OK    
+3 Transparency        3 0.903 0.798       0.868       0.922 OK    
+4 Agency              3 0.767 0.562       0.724       0.78  OK    
+5 Personalisation     5 0.958 0.874       0.884       0.959 OK    
 
 NFC alpha = 0.652
 aacr alpha = 0.925 (late addition, 3 items)
