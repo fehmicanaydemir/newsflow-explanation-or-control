@@ -1,12 +1,12 @@
 # NewsFlow — Reproducibility Repository
 
-This repository accompanies the IUI submission *"NewsFlow: Is it Explanation or Control? An Experimental Study of Counterfactual Explanations and User Control in News Recommender Systems"*. It contains the study interfaces, backend code, and analysis scripts for both the pilot study and the main study, along with aggregate result tables and console logs confirming that the analysis code reproduces the numbers reported in the paper.
+This repository accompanies the paper *"Is it Explanation or Control? An Experimental Study of Counterfactual Explanations and User Control in News Recommender Systems"* by Fehmican Aydemir, Jasmin Kareem, and Martijn C. Willemsen (ACM IUI '27). It contains the study interfaces, backend code, and analysis scripts for both the pilot study and the main study, along with aggregate result tables and console logs confirming that the analysis code reproduces the numbers reported in the paper.
 
 ## What's included
 
-- **`pilot/`**, **`main_study/`** — the study web application (frontend + backend) for each study
+- **`pilot/`**, **`main_study/`** — the study web application (frontend + backend) for each study, including the scripts that generate article embeddings
 - **`analysis/`** — R scripts implementing the reported statistical analyses
-- **`results/`** — aggregate/summary output tables and console logs from running the analysis scripts, provided so reviewers can verify reported numbers without needing raw data
+- **`results/`** — aggregate/summary output tables and console logs from running the analysis scripts, provided so readers can verify reported numbers without needing raw data
 
 ## What's NOT included, and why
 
@@ -15,6 +15,17 @@ Raw participant-level data is not included in this repository, in line with part
 2. Aggregate, non-identifying output (condition-level means, model fit statistics, reliability coefficients, etc.) confirming the code produces the reported results
 
 All analysis scripts were verified to run end-to-end against the actual study data prior to this repository's creation; the `results/*/console_logs/` folders contain the real console output from those runs.
+
+## External datasets
+
+The article embedding scripts need two public news datasets, which are not redistributed here. The pilot study uses MIND and the main study uses IDEA. Place them in a `data/` folder in the repository root:
+
+| Study | Dataset | Used by | Expected path | Source |
+|---|---|---|---|---|
+| Pilot | MIND-small (training split) | `pilot/generate_embeddings_384.py` | `data/MINDsmall_train/news.tsv` | https://msnews.github.io/ |
+| Main | IDEA article file | `main_study/generate_embeddings_384_idea.py` | `data/IDEA/articles.json` | Informfully datasets: https://github.com/Informfully/Datasets |
+
+Adjust the path constants at the top of each script if you store the files elsewhere.
 
 ## Pilot Study
 
@@ -40,7 +51,7 @@ All analysis scripts were verified to run end-to-end against the actual study da
 
 Each R script auto-detects its data location via a relative path, or (for `02_anova_pairwise_comparisons.R`) via project-root auto-detection. To reproduce the analysis from raw data:
 
-1. Place the raw event-log CSV in `raw_data/` (not included in this repo — contact the authors for access under an appropriate data-sharing agreement)
+1. Place the raw event-log CSV in `raw_data/` (not included in this repo — see Contact below for access)
 2. Run scripts in numerical order within each study's `analysis/` subfolder
 3. Output will be written to `output/` (gitignored)
 
@@ -52,4 +63,4 @@ Each R script auto-detects its data location via a relative path, or (for `02_an
 
 ## Contact
 
-Questions about this repository or requests for raw-data access under an appropriate agreement can be directed to the corresponding author (see paper for contact details).
+Questions about this repository, or requests for raw-data access for replication or other research purposes (which may require a data-sharing agreement), can be directed to Jasmin Kareem (j.kareem@tue.nl, corresponding author) or Fehmican Aydemir (f.aydemir@student.tue.nl).
