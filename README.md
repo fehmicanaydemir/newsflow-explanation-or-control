@@ -61,6 +61,33 @@ Each R script auto-detects its data location via a relative path, or (for `02_an
 - **Personalisation exclusion from the SEM**: Personalisation was measured in both studies but excluded from the main study's structural model due to high inter-factor correlations with Satisfaction and Trust in the CFA (see `analysis/main_study/mplus/CFA.inp`/`cfa.out`).
 - **Pilot-to-main-study changes**: Several methodological refinements were made between the pilot and main study based on pilot findings, including counterfactual explanation profile normalization, a branching reason-item (WHY-C) to disambiguate non-use from non-comprehension of the removal feature, and server-side condition-assignment balancing. These are documented in the paper's methods sections.
 
+
+## Citation
+
+This repository contains the code and materials for the recently accepted paper:
+
+> **Paper Title**  
+> Fehmican Aydemir, Jasmin Kareem, and Martijn C. Willemsen 
+> Proceedings of the Conference Name (IUI '27)*, 2027
+> [Paper](to be published soon)
+
+If you use this code or build on this work, please cite the following. Note that the proceedings are not published yet:
+
+```bibtex
+@inproceedings{Aydemir2027Is,
+  author    = {Aydemir, Fehmican and Kareem, Jasmin and Willemsen, Martijn},
+  title     = {Is it Explanation or Control? An Experimental Study of Counterfactual Explanations and User Control in News Recommender Systems},
+  booktitle = {Proceedings of the 32nd International Conference on Intelligent User Interfaces},
+  series    = {IUI '27},
+  year      = {2027},
+  pages     = {XXX},
+  publisher = {Association for Computing Machinery},
+  address   = {XXX},
+  doi       = {10.1145/XXXXXXX.XXXXXXX},
+  url       = {https://doi.org/10.1145/XXXXXXX.XXXXXXX}
+}
+```
+
 ## Contact
 
 Questions about this repository, or requests for raw-data access for replication or other research purposes (which may require a data-sharing agreement), can be directed to Jasmin Kareem (j.kareem@tue.nl, corresponding author) or Fehmican Aydemir (f.aydemir@student.tue.nl).
