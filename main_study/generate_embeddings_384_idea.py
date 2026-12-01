@@ -3,7 +3,7 @@ import pandas as pd
 from sentence_transformers import SentenceTransformer
 
 OUT_CSV       = "data/raw/idea_embeddings_384.csv"
-ARTICLES_JSON = "/Users/Fehmican/Desktop/JADS/Research in Action/informfully-datasets/IDEA/dataset/articles.json"
+ARTICLES_JSON = "data/IDEA/articles.json"
 BATCH_SIZE    = 512
 
 print("Loading articles.json...")

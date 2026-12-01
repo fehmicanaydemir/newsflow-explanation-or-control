@@ -2,7 +2,7 @@ import pandas as pd
 from sentence_transformers import SentenceTransformer
 
 OUT_CSV  = "data/raw/mind_embeddings_full_384.csv"
-NEWS_TSV = "/Users/Fehmican/Downloads/MINDsmall_train/news.tsv"
+NEWS_TSV = "data/MINDsmall_train/news.tsv"
 BATCH_SIZE = 512
 
 print("Loading news.tsv...")
