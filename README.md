@@ -68,7 +68,7 @@ This repository contains the code and materials for the recently accepted paper:
 
 > **Is it Explanation or Control? An Experimental Study of Counterfactual Explanations and User Control in News Recommender Systems**  
 > Fehmican Aydemir, Jasmin Kareem, and Martijn C. Willemsen, 
-> Proceedings of the Conference Name (IUI '27)*, 2027,
+> Proceedings of the 32nd International Conference on Intelligent User Interfaces (IUI '27)*, 2027,
 > [Paper](to be published soon)
 
 If you use this code or build on this work, please cite the following. Note that the proceedings are not published yet:
