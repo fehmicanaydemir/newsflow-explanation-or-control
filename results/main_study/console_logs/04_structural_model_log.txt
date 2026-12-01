@@ -75,6 +75,45 @@ Fit indices:
 2 total_sat_contr    -0.445  -0.153 0.253  0.078 "."     -0.941    0.051
 3 total_sat_contXexp -0.577  -0.099 0.45   0.2   ""      -1.46     0.305
 
+--- Transparency (via Agency) and Trust totals ---
+# A tibble: 5 × 8
+  lhs                     est std.all    se pvalue sig   ci.lower ci.upper
+  <chr>                 <dbl>   <dbl> <dbl>  <dbl> <chr>    <dbl>    <dbl>
+1 transp_ind_expl       0.357   0.124 0.167  0.033 "*"      0.029    0.684
+2 transp_total_expl     0.719   0.25  0.238  0.003 "**"     0.253    1.18 
+3 total_trust_expl      0.446   0.167 0.152  0.003 "**"     0.148    0.745
+4 total_trust_contr    -0.295  -0.11  0.156  0.058 "."     -0.601    0.011
+5 total_trust_contXexp  0.065   0.012 0.287  0.822 ""      -0.497    0.626
+
+--- Factor loadings ---
+# A tibble: 14 × 6
+   lhs    rhs     est std.all    se pvalue
+   <chr>  <chr> <dbl>   <dbl> <dbl>  <dbl>
+ 1 trust  tr1   0.741   0.955 0.032      0
+ 2 trust  tr2   0.711   0.92  0.031      0
+ 3 trust  tr3   0.727   0.939 0.031      0
+ 4 trust  tr4   0.617   0.804 0.03       0
+ 5 sat    ss1   0.69    0.95  0.031      0
+ 6 sat    ss2   0.682   0.94  0.03       0
+ 7 sat    ss3   0.688   0.947 0.031      0
+ 8 sat    ss4   0.663   0.916 0.03       0
+ 9 transp t1    0.647   0.863 0.043      0
+10 transp t2    0.671   0.891 0.043      0
+11 transp t3    0.717   0.942 0.044      0
+12 agency a1    0.693   0.73  0.05       0
+13 agency a3    0.732   0.767 0.048      0
+14 agency a4    0.757   0.789 0.052      0
+
+--- Residual covariance: Trust and Satisfaction ---
+# A tibble: 1 × 6
+  lhs   rhs     est std.all    se pvalue
+  <chr> <chr> <dbl>   <dbl> <dbl>  <dbl>
+1 trust sat    0.74    0.74 0.035      0
+
+--- R-squared (latent outcomes) ---
+agency transp    sat  trust 
+ 0.190  0.516  0.527  0.443 
+
 --- Agency Robustness Check (direct paths added) ---
 Converged: TRUE | N used: 180
 Fit indices:

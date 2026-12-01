@@ -1820,22 +1820,27 @@ fig_descriptive_means <- ggplot(
   theme_newsflow +
   theme(
     legend.position = "bottom",
-    axis.text.x = element_text(angle = 0)
+    legend.text     = element_text(size = 16),
+    legend.title    = element_text(size = 16, face = "bold"),
+    legend.key.size = unit(1, "cm"),
+    axis.text.x     = element_text(angle = 0, size = 14),
+    axis.text.y     = element_text(size = 14),
+    axis.title.y    = element_text(size = 14)
   )
 
 ggsave(
   file.path(FIGURE_DIR, "fig_descriptive_means.pdf"),
   fig_descriptive_means,
-  width = 9,
-  height = 5.5,
+  width = 7,
+  height = 4.6,
   device = "pdf"
 )
 
 ggsave(
   file.path(FIGURE_DIR, "fig_descriptive_means.png"),
   fig_descriptive_means,
-  width = 9,
-  height = 5.5,
+  width = 7,
+  height = 4.6,
   dpi = 300
 )
 

@@ -30,6 +30,10 @@ All analysis scripts were verified to run end-to-end against the actual study da
 | `analysis/main_study/01_data_preparation.R` | Loads raw event logs, parses survey responses, scores composite constructs (N=258) | Section 5.1.6 (Recruitment) |
 | `analysis/main_study/02_descriptives_reliability.R` | Demographics, randomization balance checks, reliability (Cronbach's α), AVE, convergent/discriminant validity, MC1/MC2 self-report vs. behavioral validation, WHY-E/WHY-C branching-reason analysis | Section 5.2.1–5.2.2 (Preliminary Analyses) |
 | `analysis/main_study/04_structural_model.R` | Final structural equation model (WLSMV), plus two reported robustness checks (direct Agency paths; Control × Warm-up moderation) | Section 5.2.3 (Structural Model); Appendix (robustness checks) |
+| `analysis/main_study/04b_sem_time_on_task.R` | Structural model re-estimated in time-restricted subsamples (task time and reading-time thresholds) | Time on Task section; Appendix, Table `tab:time` |
+| `analysis/main_study/05_time_on_task.R` | Time-on-task sensitivity analyses (median and fixed thresholds) | Time on Task section |
+| `analysis/main_study/09_time_decomposition.R` | Decomposition of task time from the raw event logs (requires raw data) | Time on Task appendix |
+| `analysis/main_study/15_time_engagement_robustness.R` | Median-split comparisons of behavior and ratings, continuous moderation by task time, and explanation use (requires raw data) | Time on Task section; Appendix, Tables `app-time-*` |
 | `analysis/main_study/mplus/` | Mplus input/output for the reported EFA and CFA | Appendix (EFA/CFA) |
 
 ## Running the pipeline

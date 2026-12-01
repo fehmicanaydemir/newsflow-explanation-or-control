@@ -1,0 +1,543 @@
+Warning messages:
+1: package ‘lubridate’ was built under R version 4.5.2 
+2: package ‘lavaan’ was built under R version 4.5.2 
+Samples: Full N=258, Attention_passed N=242, analytic N=180
+
+
+==============================================================
+1. Does time on task differ by condition?
+==============================================================
+
+--- Full (N = 258) ---
+# A tibble: 4 × 7
+  condition     n mean_sec median_sec sd_sec   q25   q75
+  <fct>     <dbl>    <dbl>      <dbl>  <dbl> <dbl> <dbl>
+1 A            65     295.        236   153.  186   324 
+2 B            67     267.        223   112.  186.  308 
+3 C            62     343.        269   208.  190.  421.
+4 D            64     296.        255   136.  189   359.
+# A tibble: 3 × 6
+  Term               F     p partial_eta2  b_log pct_difference
+  <chr>          <dbl> <dbl>        <dbl>  <dbl>          <dbl>
+1 expl_c          2.57 0.11         0.01  -0.081          -7.79
+2 contr_c         3.97 0.047        0.015  0.101          10.6 
+3 expl_c:contr_c  0.1  0.752        0     -0.032          -3.16
+Kruskal-Wallis across A to D: p = 0.184
+
+--- Attention_passed (N = 242) ---
+# A tibble: 4 × 7
+  condition     n mean_sec median_sec sd_sec   q25   q75
+  <fct>     <dbl>    <dbl>      <dbl>  <dbl> <dbl> <dbl>
+1 A            59     302.       237    159.  186   330.
+2 B            64     268.       224.   113.  187.  304.
+3 C            56     331.       269    196.  189.  400.
+4 D            63     297.       263    137.  190.  360.
+# A tibble: 3 × 6
+  Term               F     p partial_eta2  b_log pct_difference
+  <chr>          <dbl> <dbl>        <dbl>  <dbl>          <dbl>
+1 expl_c         1.95  0.164        0.008 -0.073          -7.01
+2 contr_c        2.44  0.119        0.01   0.081           8.46
+3 expl_c:contr_c 0.028 0.867        0      0.018           1.76
+Kruskal-Wallis across A to D: p = 0.343
+
+--- Analytic N=180 (N = 180) ---
+# A tibble: 4 × 7
+  condition     n mean_sec median_sec sd_sec   q25   q75
+  <fct>     <dbl>    <dbl>      <dbl>  <dbl> <dbl> <dbl>
+1 A            43     306.        236   174.  185   316.
+2 B            51     267.        236   106.  195   292.
+3 C            42     337.        314   157.  196.  404.
+4 D            44     280.        245   108.  190.  336.
+# A tibble: 3 × 6
+  Term               F     p partial_eta2  b_log pct_difference
+  <chr>          <dbl> <dbl>        <dbl>  <dbl>          <dbl>
+1 expl_c         3.87  0.051        0.022 -0.114         -10.8 
+2 contr_c        1.69  0.195        0.01   0.075           7.80
+3 expl_c:contr_c 0.464 0.497        0.003 -0.079          -7.59
+Kruskal-Wallis across A to D: p = 0.216
+
+(pct_difference: how much longer, in percent, the offered group took than the not-offered group,
+ averaged over the other factor; effect-coded, so the interaction row is on the log scale.)
+
+--- 1b. Total article reading time by condition ---
+
+--- Full (N = 258 with reading time; 0 missing) ---
+# A tibble: 4 × 7
+  condition     n mean_sec median_sec sd_sec   q25   q75
+  <fct>     <dbl>    <dbl>      <dbl>  <dbl> <dbl> <dbl>
+1 A            65     185.       151    152.  94    228 
+2 B            67     163.       143    114. 102.   216.
+3 C            62     237.       178.   211.  95.2  338.
+4 D            64     192.       162.   150.  90.5  282 
+# A tibble: 3 × 3
+  Term               F     p
+  <chr>          <dbl> <dbl>
+1 expl_c         0.687 0.408
+2 contr_c        2.81  0.095
+3 expl_c:contr_c 0.467 0.495
+Kruskal-Wallis across A to D: p = 0.273
+
+--- Analytic N=180 (N = 180 with reading time; 0 missing) ---
+# A tibble: 4 × 7
+  condition     n mean_sec median_sec sd_sec   q25   q75
+  <fct>     <dbl>    <dbl>      <dbl>  <dbl> <dbl> <dbl>
+1 A            43     214.       163    169. 128.   254.
+2 B            51     164.       146    101. 111    203 
+3 C            42     228.       200.   153. 113    328.
+4 D            44     172.       152.   120.  70.8  229 
+# A tibble: 3 × 3
+  Term               F     p
+  <chr>          <dbl> <dbl>
+1 expl_c         2.89  0.091
+2 contr_c        0.126 0.723
+3 expl_c:contr_c 0.729 0.394
+Kruskal-Wallis across A to D: p = 0.161
+
+If any p above is below about .10, reading time depends on condition: it is post-treatment and
+should be described, not used to define 'engaged' users (see section 3d).
+
+
+==============================================================
+2. The paper's SEM (M0_main) on engaged subsamples of N=180
+==============================================================
+
+Task time in N=180: mean 296 s, median 246 s, 25th percentile 188 s
+A mean split would put 68 people (38%) above the mean and 112 below, so the groups are unequal;
+the median split below gives near-equal halves.
+
+-- 2a. Who is in each subsample (counts by condition) and does inclusion depend on condition? --
+# A tibble: 7 × 6
+  Subsample                                n     A     B     C     D
+  <chr>                                <int> <int> <int> <int> <int>
+1 N180 (all)                             180    43    51    42    44
+2 Slower half (above median task time)    90    19    23    26    22
+3 Faster half (at or below median)        90    24    28    16    22
+4 Drop fastest quartile                  138    29    40    32    37
+5 Reading time >= 30 s                   171    39    50    41    41
+6 Reading time >= 60 s                   157    37    46    37    37
+7 Reading time >= 90 s                   143    36    43    33    31
+Inclusion x condition, Slower half (above median task time)     p = 0.330
+Inclusion x condition, Faster half (at or below median)         p = 0.330
+Inclusion x condition, Drop fastest quartile                    p = 0.326
+Inclusion x condition, Reading time >= 30 s                     p = 0.337
+Inclusion x condition, Reading time >= 60 s                     p = 0.870
+Inclusion x condition, Reading time >= 90 s                     p = 0.337
+
+-- 2b. Fits --
+Fitting N180 (all) (N = 180) ...
+  CFI 1.000 | TLI 1.000 | RMSEA 0.006 | SRMR 0.031
+Fitting Slower half (above median task time) (N = 90) ...
+  not converged
+  FAILED
+Fitting Faster half (at or below median) (N = 90) ...
+  CFI 0.998 | TLI 0.999 | RMSEA 0.028 | SRMR 0.058
+Fitting Drop fastest quartile (N = 138) ...
+  CFI 1.000 | TLI 1.001 | RMSEA 0.000 | SRMR 0.035
+Fitting Reading time >= 30 s (N = 171) ...
+  CFI 0.999 | TLI 1.000 | RMSEA 0.015 | SRMR 0.032
+Fitting Reading time >= 60 s (N = 157) ...
+  CFI 0.999 | TLI 1.000 | RMSEA 0.015 | SRMR 0.034
+Fitting Reading time >= 90 s (N = 143) ...
+  CFI 0.999 | TLI 1.000 | RMSEA 0.015 | SRMR 0.035
+
+-- 2c. Key paths: estimate [standardized] (p) by subsample --
+# A tibble: 18 × 7
+   Param             `N180 (all)`          `Faster half (at or below median)`
+   <fct>             <chr>                 <chr>                             
+ 1 agency ~ expl_c   0.43 [0.19] (0.027)   0.38 [0.17] (0.180)               
+ 2 agency ~ contr_c  0.09 [0.04] (0.622)   -0.13 [-0.06] (0.664)             
+ 3 agency ~ contXexp 0.48 [0.11] (0.178)   0.20 [0.04] (0.753)               
+ 4 transp ~ agency   0.83 [0.64] (0.000)   0.79 [0.57] (0.000)               
+ 5 transp ~ expl_c   0.36 [0.13] (0.091)   0.83 [0.27] (0.013)               
+ 6 transp ~ contr_c  -0.55 [-0.19] (0.009) -0.74 [-0.23] (0.050)             
+ 7 transp ~ contXexp -0.30 [-0.05] (0.492) 0.09 [0.01] (0.920)               
+ 8 sat ~ transp      0.72 [0.71] (0.000)   0.78 [0.77] (0.000)               
+ 9 sat ~ expl_c      -0.38 [-0.13] (0.024) -0.31 [-0.10] (0.240)             
+10 sat ~ contr_c     -0.10 [-0.04] (0.563) -0.26 [-0.08] (0.328)             
+11 sat ~ contXexp    -0.65 [-0.11] (0.028) -0.78 [-0.12] (0.122)             
+12 trust ~ transp    0.62 [0.67] (0.000)   0.60 [0.68] (0.000)               
+13 sat_ind_expl      0.52 [0.18] (0.003)   0.89 [0.28] (0.002)               
+14 sat_ind_contr     -0.34 [-0.12] (0.055) -0.66 [-0.21] (0.048)             
+15 trust_ind_expl    0.45 [0.17] (0.003)   0.68 [0.25] (0.003)               
+16 trust_ind_contr   -0.30 [-0.11] (0.058) -0.50 [-0.18] (0.050)             
+17 total_sat_expl    0.14 [0.05] (0.538)   0.58 [0.18] (0.108)               
+18 total_sat_contr   -0.45 [-0.15] (0.078) -0.92 [-0.29] (0.029)             
+   `Drop fastest quartile` `Reading time >= 30 s` `Reading time >= 60 s`
+   <chr>                   <chr>                  <chr>                 
+ 1 0.66 [0.28] (0.007)     0.40 [0.18] (0.038)    0.48 [0.22] (0.019)   
+ 2 0.22 [0.10] (0.324)     0.12 [0.05] (0.520)    0.19 [0.09] (0.322)   
+ 3 0.39 [0.08] (0.350)     0.48 [0.11] (0.182)    0.57 [0.13] (0.140)   
+ 4 0.81 [0.66] (0.000)     0.88 [0.66] (0.000)    0.82 [0.65] (0.000)   
+ 5 0.04 [0.02] (0.885)     0.30 [0.10] (0.167)    0.24 [0.09] (0.313)   
+ 6 -0.33 [-0.12] (0.211)   -0.52 [-0.17] (0.017)  -0.48 [-0.18] (0.035) 
+ 7 -0.06 [-0.01] (0.900)   -0.40 [-0.07] (0.377)  -0.51 [-0.09] (0.286) 
+ 8 0.70 [0.70] (0.000)     0.71 [0.71] (0.000)    0.71 [0.69] (0.000)   
+ 9 -0.35 [-0.12] (0.086)   -0.40 [-0.14] (0.012)  -0.46 [-0.16] (0.009) 
+10 -0.05 [-0.02] (0.832)   -0.12 [-0.04] (0.481)  -0.06 [-0.02] (0.772) 
+11 -0.63 [-0.11] (0.076)   -0.53 [-0.09] (0.079)  -0.55 [-0.10] (0.091) 
+12 0.57 [0.63] (0.000)     0.60 [0.66] (0.000)    0.60 [0.64] (0.000)   
+13 0.40 [0.14] (0.052)     0.46 [0.16] (0.009)    0.45 [0.16] (0.015)   
+14 -0.11 [-0.04] (0.595)   -0.29 [-0.10] (0.106)  -0.23 [-0.08] (0.197) 
+15 0.33 [0.13] (0.055)     0.39 [0.15] (0.010)    0.38 [0.15] (0.016)   
+16 -0.09 [-0.03] (0.597)   -0.25 [-0.09] (0.112)  -0.20 [-0.08] (0.203) 
+17 0.05 [0.02] (0.853)     0.06 [0.02] (0.801)    -0.01 [-0.00] (0.972) 
+18 -0.15 [-0.05] (0.590)   -0.41 [-0.14] (0.099)  -0.29 [-0.10] (0.252) 
+   `Reading time >= 90 s`
+   <chr>                 
+ 1 0.43 [0.20] (0.042)   
+ 2 0.29 [0.13] (0.158)   
+ 3 0.68 [0.15] (0.089)   
+ 4 0.78 [0.64] (0.000)   
+ 5 0.13 [0.05] (0.583)   
+ 6 -0.39 [-0.15] (0.100) 
+ 7 -0.58 [-0.11] (0.237) 
+ 8 0.71 [0.68] (0.000)   
+ 9 -0.48 [-0.17] (0.005) 
+10 0.08 [0.03] (0.635)   
+11 -0.37 [-0.07] (0.257) 
+12 0.60 [0.63] (0.000)   
+13 0.33 [0.12] (0.076)   
+14 -0.12 [-0.04] (0.526) 
+15 0.28 [0.11] (0.076)   
+16 -0.10 [-0.04] (0.529) 
+17 -0.15 [-0.05] (0.552) 
+18 -0.03 [-0.01] (0.894) 
+
+-- 2d. Does the pattern hold? Same sign and significance as the full N=180 model --
+# A tibble: 40 × 7
+   Subsample                        Param            est_ref    est p_ref     p
+   <chr>                            <chr>              <dbl>  <dbl> <dbl> <dbl>
+ 1 Faster half (at or below median) agency ~ expl_c    0.43   0.382 0.027 0.18 
+ 2 Faster half (at or below median) transp ~ agency    0.829  0.79  0     0    
+ 3 Faster half (at or below median) transp ~ contr_c  -0.551 -0.737 0.009 0.05 
+ 4 Faster half (at or below median) sat ~ transp       0.719  0.783 0     0    
+ 5 Faster half (at or below median) sat ~ expl_c      -0.378 -0.312 0.024 0.24 
+ 6 Faster half (at or below median) trust ~ transp     0.621  0.595 0     0    
+ 7 Faster half (at or below median) sat_ind_expl       0.517  0.89  0.003 0.002
+ 8 Faster half (at or below median) trust_ind_expl     0.446  0.676 0.003 0.003
+ 9 Drop fastest quartile            agency ~ expl_c    0.43   0.656 0.027 0.007
+10 Drop fastest quartile            transp ~ agency    0.829  0.81  0     0    
+11 Drop fastest quartile            transp ~ contr_c  -0.551 -0.334 0.009 0.211
+12 Drop fastest quartile            sat ~ transp       0.719  0.702 0     0    
+13 Drop fastest quartile            sat ~ expl_c      -0.378 -0.352 0.024 0.086
+14 Drop fastest quartile            trust ~ transp     0.621  0.57  0     0    
+15 Drop fastest quartile            sat_ind_expl       0.517  0.403 0.003 0.052
+16 Drop fastest quartile            trust_ind_expl     0.446  0.327 0.003 0.055
+17 Reading time >= 30 s             agency ~ expl_c    0.43   0.399 0.027 0.038
+18 Reading time >= 30 s             transp ~ agency    0.829  0.885 0     0    
+19 Reading time >= 30 s             transp ~ contr_c  -0.551 -0.516 0.009 0.017
+20 Reading time >= 30 s             sat ~ transp       0.719  0.707 0     0    
+21 Reading time >= 30 s             sat ~ expl_c      -0.378 -0.405 0.024 0.012
+22 Reading time >= 30 s             trust ~ transp     0.621  0.601 0     0    
+23 Reading time >= 30 s             sat_ind_expl       0.517  0.464 0.003 0.009
+24 Reading time >= 30 s             trust_ind_expl     0.446  0.394 0.003 0.01 
+25 Reading time >= 60 s             agency ~ expl_c    0.43   0.484 0.027 0.019
+26 Reading time >= 60 s             transp ~ agency    0.829  0.821 0     0    
+27 Reading time >= 60 s             transp ~ contr_c  -0.551 -0.484 0.009 0.035
+28 Reading time >= 60 s             sat ~ transp       0.719  0.714 0     0    
+29 Reading time >= 60 s             sat ~ expl_c      -0.378 -0.463 0.024 0.009
+30 Reading time >= 60 s             trust ~ transp     0.621  0.601 0     0    
+31 Reading time >= 60 s             sat_ind_expl       0.517  0.454 0.003 0.015
+32 Reading time >= 60 s             trust_ind_expl     0.446  0.382 0.003 0.016
+33 Reading time >= 90 s             agency ~ expl_c    0.43   0.435 0.027 0.042
+34 Reading time >= 90 s             transp ~ agency    0.829  0.778 0     0    
+35 Reading time >= 90 s             transp ~ contr_c  -0.551 -0.387 0.009 0.1  
+36 Reading time >= 90 s             sat ~ transp       0.719  0.711 0     0    
+37 Reading time >= 90 s             sat ~ expl_c      -0.378 -0.484 0.024 0.005
+38 Reading time >= 90 s             trust ~ transp     0.621  0.604 0     0    
+39 Reading time >= 90 s             sat_ind_expl       0.517  0.334 0.003 0.076
+40 Reading time >= 90 s             trust_ind_expl     0.446  0.284 0.003 0.076
+   status               
+   <chr>                
+ 1 no longer significant
+ 2 same                 
+ 3 same                 
+ 4 same                 
+ 5 no longer significant
+ 6 same                 
+ 7 same                 
+ 8 same                 
+ 9 same                 
+10 same                 
+11 no longer significant
+12 same                 
+13 no longer significant
+14 same                 
+15 no longer significant
+16 no longer significant
+17 same                 
+18 same                 
+19 same                 
+20 same                 
+21 same                 
+22 same                 
+23 same                 
+24 same                 
+25 same                 
+26 same                 
+27 same                 
+28 same                 
+29 same                 
+30 same                 
+31 same                 
+32 same                 
+33 same                 
+34 same                 
+35 no longer significant
+36 same                 
+37 same                 
+38 same                 
+39 no longer significant
+40 no longer significant
+
+Count of key paths by status per subsample:
+# A tibble: 5 × 5
+  Subsample                        `no longer significant`  same
+  <chr>                                              <int> <int>
+1 Drop fastest quartile                                  5    13
+2 Faster half (at or below median)                       3     9
+3 Reading time >= 30 s                                   1    17
+4 Reading time >= 60 s                                   1    16
+5 Reading time >= 90 s                                   4    12
+  `newly significant` `sign flips`
+                <int>        <int>
+1                   0            0
+2                   4            2
+3                   0            0
+4                   0            1
+5                   0            2
+
+
+==============================================================
+3. Does time on task moderate the paths? (N=180)
+==============================================================
+
+-- 3a. Single-group SEM with MEDIAN-SPLIT time main effect and interactions (slower half = 1; kept for comparison, see 3c for the continuous test) --
+New terms (tXe = time x explanation, tXc = time x control):
+# A tibble: 9 × 5
+  Param                 est    se    std     p
+  <chr>               <dbl> <dbl>  <dbl> <dbl>
+1 agency ~ time_hi_c -0.117 0.2   -0.053 0.557
+2 agency ~ tXe        0.044 0.397  0.01  0.912
+3 agency ~ tXc        0.068 0.41   0.015 0.869
+4 transp ~ time_hi_c  0.336 0.245  0.116 0.171
+5 transp ~ tXe       -0.197 0.468 -0.034 0.674
+6 transp ~ tXc       -0.072 0.504 -0.012 0.887
+7 sat ~ time_hi_c     0.055 0.17   0.019 0.746
+8 sat ~ tXe          -0.347 0.332 -0.059 0.296
+9 sat ~ tXc           0.089 0.349  0.015 0.798
+
+Key paths with the time terms added vs the main model:
+# A tibble: 18 × 5
+   Param             est_tmod p_tmod est_ref p_ref
+   <fct>                <dbl>  <dbl>   <dbl> <dbl>
+ 1 agency ~ expl_c      0.429  0.028   0.43  0.027
+ 2 agency ~ contr_c     0.115  0.547   0.091 0.622
+ 3 agency ~ contXexp    0.466  0.216   0.483 0.178
+ 4 transp ~ agency      0.846  0       0.829 0    
+ 5 transp ~ expl_c      0.372  0.091   0.362 0.091
+ 6 transp ~ contr_c    -0.635  0.005  -0.551 0.009
+ 7 transp ~ contXexp   -0.234  0.611  -0.296 0.492
+ 8 sat ~ transp         0.711  0       0.719 0    
+ 9 sat ~ expl_c        -0.384  0.025  -0.378 0.024
+10 sat ~ contr_c       -0.122  0.503  -0.103 0.563
+11 sat ~ contXexp      -0.569  0.08   -0.652 0.028
+12 trust ~ transp       0.619  0       0.621 0    
+13 sat_ind_expl         0.523  0.003   0.517 0.003
+14 sat_ind_contr       -0.382  0.04   -0.342 0.055
+15 trust_ind_expl       0.455  0.003   0.446 0.003
+16 trust_ind_contr     -0.332  0.041  -0.295 0.058
+17 total_sat_expl       0.139  0.547   0.139 0.538
+18 total_sat_contr     -0.504  0.059  -0.445 0.078
+
+-- 3b. Multi-group SEM, slower vs faster half: formal test that the structural paths are equal --
+(about 90 people per group, with ordered items: treat as exploratory and expect instability)
+  multi-group error: lavaan->lav_samplestats_step1():  
+   some categories of variable `a3' are empty in group 2; frequencies are [4, 
+   5, 20, 26, 25, 10, 0]
+Multi-group models did not converge; rely on 3a.
+
+
+==============================================================
+3c. CONTINUOUS moderation by log task time (N=180) - preferred test
+==============================================================
+
+-- 3c. log task time (N = 180) --
+New terms (mod_c = z-scored log time, mXe = time x explanation, mXc = time x control):
+# A tibble: 9 × 5
+  Param             est    se    std     p
+  <chr>           <dbl> <dbl>  <dbl> <dbl>
+1 agency ~ mod_c -0.011 0.102 -0.01  0.914
+2 agency ~ mXe    0.005 0.198  0.002 0.978
+3 agency ~ mXc   -0.187 0.196 -0.083 0.341
+4 transp ~ mod_c  0.216 0.14   0.146 0.124
+5 transp ~ mXe   -0.157 0.27  -0.053 0.561
+6 transp ~ mXc    0.187 0.249  0.063 0.452
+7 sat ~ mod_c     0.073 0.103  0.05  0.479
+8 sat ~ mXe      -0.054 0.189 -0.019 0.774
+9 sat ~ mXc       0.047 0.152  0.016 0.756
+
+Key paths with the continuous time terms added vs the main model (est = path at average time):
+# A tibble: 18 × 5
+   Param             est_cont p_cont est_ref p_ref
+   <fct>                <dbl>  <dbl>   <dbl> <dbl>
+ 1 agency ~ expl_c      0.426  0.029   0.43  0.027
+ 2 agency ~ contr_c     0.091  0.633   0.091 0.622
+ 3 agency ~ contXexp    0.418  0.276   0.483 0.178
+ 4 transp ~ agency      0.865  0       0.829 0    
+ 5 transp ~ expl_c      0.426  0.053   0.362 0.091
+ 6 transp ~ contr_c    -0.652  0.005  -0.551 0.009
+ 7 transp ~ contXexp   -0.156  0.741  -0.296 0.492
+ 8 sat ~ transp         0.688  0       0.719 0    
+ 9 sat ~ expl_c        -0.361  0.039  -0.378 0.024
+10 sat ~ contr_c       -0.132  0.463  -0.103 0.563
+11 sat ~ contXexp      -0.586  0.068  -0.652 0.028
+12 trust ~ transp       0.604  0       0.621 0    
+13 sat_ind_expl         0.547  0.002   0.517 0.003
+14 sat_ind_contr       -0.395  0.028  -0.342 0.055
+15 trust_ind_expl       0.48   0.002   0.446 0.003
+16 trust_ind_contr     -0.346  0.031  -0.295 0.058
+17 total_sat_expl       0.186  0.419   0.139 0.538
+18 total_sat_contr     -0.527  0.04   -0.445 0.078
+
+Read: mXe / mXc ps well above .05 mean the explanation and control paths do not change with time spent.
+
+
+==============================================================
+3d. CONTINUOUS moderation by log reading time (secondary)
+==============================================================
+Caution: reading time differs by condition in N=180 (smallest p = 0.091 in section 1b).
+It is then post-treatment: report this model as descriptive, not as evidence about 'engaged' users.
+
+-- 3d. log reading time (N = 180) --
+New terms (mod_c = z-scored log time, mXe = time x explanation, mXc = time x control):
+# A tibble: 9 × 5
+  Param             est    se    std     p
+  <chr>           <dbl> <dbl>  <dbl> <dbl>
+1 agency ~ mod_c -0.05  0.109 -0.045 0.646
+2 agency ~ mXe    0.068 0.217  0.031 0.753
+3 agency ~ mXc   -0.044 0.225 -0.02  0.843
+4 transp ~ mod_c  0.284 0.147  0.188 0.054
+5 transp ~ mXe   -0.224 0.29  -0.074 0.44 
+6 transp ~ mXc    0.034 0.262  0.011 0.897
+7 sat ~ mod_c     0.192 0.113  0.128 0.09 
+8 sat ~ mXe      -0.269 0.227 -0.09  0.236
+9 sat ~ mXc      -0.134 0.227 -0.045 0.555
+
+Key paths with the continuous time terms added vs the main model (est = path at average time):
+# A tibble: 18 × 5
+   Param             est_cont p_cont est_ref p_ref
+   <fct>                <dbl>  <dbl>   <dbl> <dbl>
+ 1 agency ~ expl_c      0.42   0.032   0.43  0.027
+ 2 agency ~ contr_c     0.097  0.607   0.091 0.622
+ 3 agency ~ contXexp    0.457  0.228   0.483 0.178
+ 4 transp ~ agency      0.892  0       0.829 0    
+ 5 transp ~ expl_c      0.423  0.056   0.362 0.091
+ 6 transp ~ contr_c    -0.658  0.004  -0.551 0.009
+ 7 transp ~ contXexp   -0.208  0.649  -0.296 0.492
+ 8 sat ~ transp         0.683  0       0.719 0    
+ 9 sat ~ expl_c        -0.34   0.049  -0.378 0.024
+10 sat ~ contr_c       -0.192  0.285  -0.103 0.563
+11 sat ~ contXexp      -0.597  0.073  -0.652 0.028
+12 trust ~ transp       0.597  0       0.621 0    
+13 sat_ind_expl         0.545  0.002   0.517 0.003
+14 sat_ind_contr       -0.39   0.027  -0.342 0.055
+15 trust_ind_expl       0.476  0.002   0.446 0.003
+16 trust_ind_contr     -0.341  0.03   -0.295 0.058
+17 total_sat_expl       0.205  0.381   0.139 0.538
+18 total_sat_contr     -0.582  0.026  -0.445 0.078
+
+
+==============================================================
+4. Ratings and behaviour by time group (N=180)
+==============================================================
+(Ratings = item means on the original 1-7 scale, for readability; the SEM results above use the latent variables.)
+
+=== Task time above vs below the median (about 4 min) (higher-time group n = 90, lower-time group n = 90) ===
+
+-- 4a. Ratings: group difference and group x condition interactions (OLS, effect-coded conditions) --
+# A tibble: 4 × 7
+  Rating       mean_lower_time mean_higher_time d_high_minus_low p_group
+  <chr>                  <dbl>            <dbl>            <dbl>   <dbl>
+1 Trust                   4.42             4.49            0.054   0.524
+2 Satisfaction            4.91             4.99            0.058   0.604
+3 Transparency            5.14             5.21            0.056   0.388
+4 Agency                  4.74             4.46           -0.22    0.152
+  p_group_x_explanation p_group_x_control
+                  <dbl>             <dbl>
+1                 0.182             0.927
+2                 0.212             0.454
+3                 0.641             0.209
+4                 0.973             0.585
+p_group: do the two groups rate differently on average? p_group_x_*: does the explanation / control
+effect on that rating differ between the groups? (all well above .05 = no evidence it does)
+
+-- 4b. Behaviour by group (each row only over the conditions where the behaviour is possible) --
+# A tibble: 5 × 8
+  Behaviour               n_lower n_higher median_lower median_higher mean_lower
+  <chr>                     <dbl>    <dbl>        <dbl>         <dbl>      <dbl>
+1 Article clicks               90       90            4            3       5.28 
+2 Feed refreshes               90       90            0            0       0.689
+3 Explanation views (B/D)      50       45            1            2       2.18 
+4 History removals (C/D)       38       48            0            0       0.947
+5 Total reading time, s        90       90          114          250.    111.   
+  mean_higher p_wilcoxon
+        <dbl>      <dbl>
+1       3.57       0    
+2       0.067      0    
+3       2.18       0.405
+4       0.167      0.056
+5     275.         0    
+
+-- Feature use by group --
+# A tibble: 2 × 4
+  Feature                            pct_lower_time pct_higher_time p_fisher
+  <chr>                                       <dbl>           <dbl>    <dbl>
+1 % who opened an explanation (B/D)            76              82.2    0.615
+2 % who removed a history item (C/D)           28.9            14.6    0.118
+
+=== Reading time >= 60 s vs < 60 s (higher-time group n = 157, lower-time group n = 23) ===
+
+-- 4a. Ratings: group difference and group x condition interactions (OLS, effect-coded conditions) --
+# A tibble: 4 × 7
+  Rating       mean_lower_time mean_higher_time d_high_minus_low p_group
+  <chr>                  <dbl>            <dbl>            <dbl>   <dbl>
+1 Trust                   4.52             4.44           -0.06    0.741
+2 Satisfaction            4.73             4.98            0.195   0.488
+3 Transparency            5.03             5.20            0.134   0.597
+4 Agency                  5.13             4.52           -0.491   0.038
+  p_group_x_explanation p_group_x_control
+                  <dbl>             <dbl>
+1                 0.428             0.6  
+2                 0.094             0.363
+3                 0.413             0.158
+4                 0.969             0.918
+p_group: do the two groups rate differently on average? p_group_x_*: does the explanation / control
+effect on that rating differ between the groups? (all well above .05 = no evidence it does)
+
+-- 4b. Behaviour by group (each row only over the conditions where the behaviour is possible) --
+# A tibble: 5 × 8
+  Behaviour               n_lower n_higher median_lower median_higher mean_lower
+  <chr>                     <dbl>    <dbl>        <dbl>         <dbl>      <dbl>
+1 Article clicks               23      157          7               3       7.30
+2 Feed refreshes               23      157          1               0       1.61
+3 Explanation views (B/D)      12       83          1.5             2       3.42
+4 History removals (C/D)       12       74          0               0       1.5 
+5 Task time, s                 23      157        187             269     233.  
+  mean_higher p_wilcoxon
+        <dbl>      <dbl>
+1       4          0    
+2       0.197      0    
+3       2          0.855
+4       0.351      0.039
+5     305.         0    
+
+-- Feature use by group --
+# A tibble: 2 × 4
+  Feature                            pct_lower_time pct_higher_time p_fisher
+  <chr>                                       <dbl>           <dbl>    <dbl>
+1 % who opened an explanation (B/D)            58.3            81.9    0.121
+2 % who removed a history item (C/D)           41.7            17.6    0.118
+
+
+=== Done ===

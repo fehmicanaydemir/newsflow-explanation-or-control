@@ -112,7 +112,17 @@ model_main <- '
   total_sat_expl     := sat_ind_expl     + e_expl
   total_sat_contr    := sat_ind_contr    + e_contr
   total_sat_contXexp := sat_ind_contXexp + e_int
+
+# H2a: Explanation -> Transparency, via Agency and in total
+transp_ind_expl   := a_expl*b_agency
+transp_total_expl := a_expl*b_agency + c_expl
+
+# Trust has no direct paths, so its totals equal the indirect effects
+total_trust_expl     := trust_ind_expl
+total_trust_contr    := trust_ind_contr
+total_trust_contXexp := trust_ind_contXexp
 '
+
 
 fit_main <- sem(model_main, data = df_mplus,
                 ordered = categorical_items, std.lv = TRUE,
@@ -142,10 +152,38 @@ if (r_main$converged) {
                            pvalue<.05~"*",pvalue<.10~".",TRUE~"")) %>%
     select(lhs, est, std.all, se, pvalue, sig, ci.lower, ci.upper) %>% print(n = Inf)
 
+  cat("\n--- Transparency (via Agency) and Trust totals ---\n")
+  r_main$pe %>%
+    filter(op == ":=", str_detect(lhs, "^(transp_ind|transp_total|total_trust)_")) %>%
+    mutate(across(where(is.numeric), ~round(., 3)),
+           sig = case_when(pvalue<.001~"***",pvalue<.01~"**",
+                           pvalue<.05~"*",pvalue<.10~".",TRUE~"")) %>%
+    select(lhs, est, std.all, se, pvalue, sig, ci.lower, ci.upper) %>% print(n = Inf)
+
+  cat("\n--- Factor loadings ---\n")
+  r_main$pe %>% filter(op == "=~") %>%
+    mutate(across(where(is.numeric), ~round(., 3))) %>%
+    select(lhs, rhs, est, std.all, se, pvalue) %>% print(n = Inf)
+
+  cat("\n--- Residual covariance: Trust and Satisfaction ---\n")
+  r_main$pe %>%
+    filter(op == "~~", lhs %in% c("trust", "sat"), rhs %in% c("trust", "sat"), lhs != rhs) %>%
+    mutate(across(where(is.numeric), ~round(., 3))) %>%
+    select(lhs, rhs, est, std.all, se, pvalue) %>% print(n = Inf)
+
+  r2 <- lavInspect(fit_main, "rsquare")
+  r2 <- r2[intersect(c("agency", "transp", "sat", "trust"), names(r2))]
+  cat("\n--- R-squared (latent outcomes) ---\n")
+  print(round(r2, 3))
+
+  write_csv(tibble(measure = names(r_main$fm), value = as.numeric(r_main$fm)),
+            paste0(OUTPUT_DIR, "main_model_fit.csv"))
+  write_csv(tibble(variable = names(r2), r2 = as.numeric(r2)),
+            paste0(OUTPUT_DIR, "main_model_rsquare.csv"))
+
   saveRDS(fit_main, paste0(OUTPUT_DIR, "fit_main_model.rds"))
   write_csv(r_main$pe, paste0(OUTPUT_DIR, "main_model_estimates.csv"))
 }
-
 # ============================================================
 # MODEL 2: AGENCY ROBUSTNESS CHECK
 # "Robustness check: Does Agency have a direct effect beyond
